@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Kyle Trivia: Year 4</title>
+<meta name="claude:search" content="A Jeopardy-style trivia game with a welcome page that thanks guests and spins a wheel to pick four team captains from a guest list, with drag-and-drop team building, then a game board with categories on Southern Gothic literature, IPOs, clowns and circuses, silent film stars, Polynesian football, golf, American painters, Southern Gothic, dog breeds, defunct American companies and South American politics. Players click dollar tiles on a deep blue board to reveal clues, show answers and award points to teams. Includes daily doubles, wagers, a scoreboard, and a closing odds auction prize wheel where each player has a bank, pays a fixed buy-in each spin, adds extra dollars to grow their slice and spins for numbered prizes. Covers sports, nonsense poetry, wildlife, Latin America, American food, Newfoundland, fallen cities, posthumous fame and Road Runner cartoons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b1460,#050a33);--board:light-dark(#0a1fb0,#0a1890);--gap:light-dark(#000,#000);--gold:#ffcc33;--ink:#fff;--muted:#b9c2ff;--ok:#2fbf71;--no:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;min-height:44px;padding:0 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Oswald,sans-serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{background:#1a2bd6;color:#fff;font-family:Oswald,sans-serif;font-size:16px}
+nav button[aria-pressed=true]{background:var(--gold);color:#0b1460}
+</style>
+<header>
+  <div><h1>Christmas Kyle Trivia: Year 4</h1><p>A Jeopardy-style game built from your channel topic list. Click a tile, read the clue, show the answer, score it.</p></div>
+  <nav id="tabs"></nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:8px 16px}
+#board{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:6px;background:var(--gap);padding:6px;border-radius:10px;min-width:640px}
+.cat{background:var(--board);display:grid;place-items:center;text-align:center;padding:10px 6px;min-height:84px;font:700 clamp(13px,1.4vw,17px)/1.15 Oswald,sans-serif;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+.tile{background:var(--board);color:var(--gold);font:700 clamp(22px,3vw,40px)/1 Oswald,sans-serif;text-shadow:3px 3px 0 #000;min-height:clamp(60px,9vw,96px);border-radius:0;transition:filter .15s}
+.tile:hover{filter:brightness(1.25)}
+.tile.used{color:transparent;text-shadow:none;cursor:default;filter:none;background:#071270}
+.final{background:var(--board);border-radius:10px;padding:32px 20px;text-align:center}
+.final h2{font:700 28px/1.1 Oswald,sans-serif;margin:0 0 12px;text-transform:uppercase}
+.final .clue{font:400 clamp(20px,3vw,30px)/1.35 "Libre Baskerville",serif;text-transform:uppercase;max-width:900px;margin:16px auto}
+.wagers{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.wagers label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.wagers input{width:130px;padding:10px;border-radius:8px;border:0}
+.gold{background:var(--gold);color:#0b1460;font-weight:600}
+.ghost{background:#24339e;color:#fff}
+</style>
+<style>
+#wel{max-width:1240px;margin:0 auto;padding:8px 16px 32px}
+.thanks{background:#b3121f;border-radius:20px;padding:clamp(24px,3vw,44px) clamp(20px,3vw,48px);margin-bottom:20px;box-shadow:inset 0 0 0 4px #0b6b3a}
+.thanks h2{font:700 clamp(34px,5.5vw,64px)/1.05 Oswald,sans-serif;margin:0 0 16px;color:#fff}
+.thanks p{margin:0;font-size:clamp(20px,2.3vw,30px);line-height:1.45;max-width:none}
+#wel .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){#wel .cols{grid-template-columns:minmax(0,1fr)}}
+#wel h3{font:700 24px Oswald,sans-serif;color:var(--gold);margin:0 0 10px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nm{display:flex;align-items:center;gap:4px}
+.nm button{min-width:44px;padding:0;background:#24339e;color:#fff;font-size:20px;line-height:1}
+.nm button:hover{background:#b3121f}
+.names input{flex:1;background:#0b1460;border:2px solid #4655c9;color:#fff;border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.names input.cap{border-color:var(--gold)}
+#capWheel{display:block;width:100%;max-width:520px;aspect-ratio:1;margin:auto}
+#capMsg{color:var(--gold);font-size:15px;font-weight:600;margin:10px 0 0;min-height:1.4em}
+.teamsec{margin-top:28px}
+.teamsec p{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+#teamZones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tz{background:#121c7a;border-radius:12px;padding:10px;min-height:150px;border:2px dashed transparent;cursor:pointer}
+.tz.over,.tz.armed{border-color:var(--gold)}
+.tz.pool{grid-column:1/-1;min-height:0;background:#0b1460;border:2px dashed #4655c9}
+.tz h4{margin:0;font:700 16px Oswald,sans-serif;color:var(--muted)}
+.capslot{background:var(--gold);color:#0b1460;border-radius:10px;padding:8px 12px;font:700 22px/1.15 Oswald,sans-serif;min-height:70px;display:grid;align-content:center}
+.capslot span{display:block;font:600 13px Inter,sans-serif}
+.capslot.empty{background:transparent;color:var(--muted);border:2px dashed #4655c9;font-size:18px}
+.capslot.new{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#fff;color:#0b1460;min-height:40px;border-radius:999px;padding:0 14px;font-weight:600;cursor:grab;touch-action:manipulation}
+.chip.sel{outline:3px solid var(--gold);outline-offset:2px;background:#fff6d6}
+.chip.dragging{opacity:.4}
+.tz .hint{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+</style>
+<section id="wel" hidden>
+  <div class="thanks">
+    <h2>Thank you all for attending the 4th Annual Christmas Kyle!</h2>
+    <p>Christmas is the season of giving, and tonight's game could not be more true to the spirit. The gifts available tonight are available for a good reason: in the final game, you will be able to give other contestants gifts and hope they don't give them to you. Play Jeopardy to get a leg up in the final game, and if all goes well, you'll leave empty-handed. Merry Christmas, and may the odds be ever in your favor.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Who's here</h3>
+      <p style="margin:-4px 0 10px;color:var(--muted);font-size:14px">Tap × to take off anyone who didn't make it. Type extra guests in the blank boxes.</p>
+      <div class="names" id="names"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="gold" id="addGuest">Add another guest</button>
+        <button class="ghost" id="clrNames">Restore guest list</button>
+      </div>
+    </div>
+    <div>
+      <h3>Spin for team captains</h3>
+      <div class="wheelbox"><div class="ptr"></div><canvas id="capWheel"></canvas>
+        <div class="under">
+          <button class="gold" id="capSpin" style="flex:1 1 200px;font:700 20px Oswald,sans-serif;min-height:54px">Spin for a captain</button>
+        </div>
+      </div>
+      <p id="capMsg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="teamsec">
+    <h3>Build the teams</h3>
+    <p>Each captain lands on their team after the spin. Drag everyone else onto a team, or tap a name and then tap a team. Drag a name back to the top to take them off a team.</p>
+    <div id="teamZones"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="capReset">Reset captains</button>
+      <button class="ghost" id="clrTeams">Clear teams</button>
+      <button class="gold" data-r="0">Start the game</button>
+    </div>
+  </div>
+</section>
+<main><div class="scroll"><div id="board"></div></div><div id="finalBox"></div></main>
+<style>
+#auc{max-width:1240px;margin:0 auto;padding:8px 16px 8px}
+#auc .intro{margin:0 0 14px;color:var(--muted);max-width:70ch}
+#auc .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+#auc .wheelbox{position:sticky;top:12px}
+@media(max-width:860px){#auc .wheelbox{position:relative;top:0}}
+@media(max-width:860px){#auc .cols{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{position:relative;background:var(--board);border-radius:20px;padding:30px 18px 18px;box-shadow:inset 0 0 0 4px #000}
+.ptr{position:absolute;left:50%;top:10px;transform:translateX(-50%);border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;z-index:2;filter:drop-shadow(0 3px 2px #0008)}
+#wheel{display:block;width:100%;max-width:560px;aspect-ratio:1;margin:auto}
+.under{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+.pot{font:700 34px/1 Oswald,sans-serif;color:var(--gold)}
+.pot .pc{display:inline-block;margin-left:8px;background:var(--gold);color:#0b1460;border-radius:999px;padding:4px 12px;font-size:.7em;vertical-align:middle}
+.pot small{display:block;font:600 13px Inter,sans-serif;color:var(--muted);margin-bottom:4px}
+#aSpin{flex:1 1 200px;font:700 20px Oswald,sans-serif;min-height:54px}
+#aSpin:disabled{opacity:.5;cursor:not-allowed}
+#aClue{margin:14px 0 0;font:italic 400 clamp(18px,1.8vw,22px)/1.4 "Libre Baskerville",serif;color:#fff;background:#121c7a;border-left:5px solid var(--gold);border-radius:10px;padding:12px 16px}
+#aClue:empty{display:none}
+#aClue .cl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#aClue .cl{font:italic 400 clamp(20px,2vw,26px)/1.3 "Libre Baskerville",serif}
+#aClue .cnt{font:700 clamp(20px,2vw,26px)/1 Oswald,sans-serif;font-style:normal;background:var(--gold);color:#0b1460;border-radius:999px;padding:8px 16px;white-space:nowrap}
+#aClue b{font:700 15px Inter,sans-serif;font-style:normal;color:var(--gold);display:block;margin-bottom:4px}
+#aResult{margin-top:14px;background:var(--gold);color:#0b1460;border-radius:14px;padding:14px 18px}
+#aResult h2{font:700 28px/1.1 Oswald,sans-serif;margin:0}
+#aResult p{margin:4px 0 0}
+#auc input{background:#0b1460;border:2px solid #4655c9;color:#fff;border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.set label{font-size:13px;color:var(--muted);font-weight:600}
+#aBase{font:700 24px Oswald,sans-serif;padding-top:6px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px;color:var(--muted);font-size:14px}
+.stats b{color:#fff}
+.heads,.pl{display:grid;grid-template-columns:12px minmax(0,1fr) 74px auto 44px 112px;gap:6px;align-items:center}
+#aList .pl input{min-height:34px;padding:0 8px;font-size:15px;border-width:1px}
+#aList .pl .q button{min-height:34px;min-width:44px;padding:0 6px}
+.heads{font-size:13px;color:var(--muted);padding-bottom:4px}
+.heads span:last-child{text-align:end}
+.pl{padding:3px 0;border-top:1px solid #2a3aa8}
+.pl.win{background:#ffcc3326}
+.pl.out{opacity:.45}
+.odds .bk{color:var(--gold)}
+.dot{width:14px;height:14px;border-radius:50%}
+.q{display:flex;gap:4px}
+.q button{padding:0 8px;min-width:44px;font-size:13px;background:#24339e;color:#fff}
+.odds{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.odds small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.wins{text-align:center;font:700 20px Oswald,sans-serif;color:#6f7bd6}
+.wins.has{color:var(--gold)}
+.dot{width:12px!important;height:12px!important}
+@media(max-width:520px){.heads{display:none}.pl{grid-template-columns:12px minmax(0,1fr) 70px 36px 104px}.pl .q{grid-column:2/-1}}
+#auc h3{font:700 22px Oswald,sans-serif;color:var(--gold);margin:24px 0 8px}
+#aLog{list-style:none;margin:0;padding:0}
+#aLog li{padding:6px 0;border-bottom:1px solid #2a3aa8;color:var(--muted)}
+#aLog li:first-child{color:#fff}
+</style>
+<style>
+#ccp{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+#ccp[hidden]{display:none}
+.ccpbox{background:#b3121f;border:6px solid var(--gold);border-radius:20px;max-width:620px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px #000a;animation:pop .5s ease-out}
+.ccpbox .soldier{display:block;margin:0 auto 4px;max-width:40%;height:auto}
+.ccpbox h2{font:700 clamp(30px,5vw,44px)/1.05 Oswald,sans-serif;margin:6px 0 12px;color:var(--gold)}
+.ccpbox p{font-size:18px;margin:0 0 12px}
+.ccpbox .amt{font:700 clamp(40px,7vw,64px)/1 Oswald,sans-serif;color:#fff;margin:8px 0 16px}
+.ccpbox button,#ccpDen button{font:700 18px Oswald,sans-serif;min-height:52px;padding:0 24px}
+.ccpbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ccpbox{position:relative;padding-bottom:44px!important}
+.ccpbox .fine{position:absolute;right:12px;bottom:8px;background:none;border:0;color:#ffd9dc;font:400 12px Inter,sans-serif;text-decoration:underline;min-height:28px;padding:0 4px;opacity:.85}
+.ccpbox .fine:hover{opacity:1;color:#fff}
+#ccp{transition:backdrop-filter .8s,background .8s}
+#ccp.denied{background:#000a;backdrop-filter:grayscale(1) brightness(.6);-webkit-backdrop-filter:grayscale(1) brightness(.6)}
+#ccpDen{text-align:center;display:grid;gap:22px;justify-items:center}
+#ccpDen[hidden],.ccpbox[hidden]{display:none}
+.stamp{font:700 clamp(44px,10vw,110px)/1 Oswald,sans-serif;color:#e01b24;border:8px solid #e01b24;border-radius:16px;padding:10px 28px;text-transform:uppercase;transform:rotate(-8deg);animation:stamp .55s cubic-bezier(.2,1.6,.4,1) .5s both;background:#fff1}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(3);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+#ccpDen p{margin:0;font-size:19px;color:#eee;max-width:34ch;animation:fade .4s 1.1s both}
+#ccpDen button{animation:fade .4s 1.4s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#ccpDen .fine2{background:none;border:0;color:#bbb;font:400 13px Inter,sans-serif;text-decoration:underline;min-height:32px;padding:0 4px;animation:fade .4s 1.6s both}
+#ccpUsa[hidden]{display:none}
+#ccpUsa{max-width:620px;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px #000a;animation:pop .5s ease-out;background:#fff;color:#0a1a4a;text-align:center}
+#ccpUsa .flag{height:90px;background:repeating-linear-gradient(#c8102e 0 13px,#fff 13px 26px);position:relative}
+#ccpUsa .flag::before{content:"★ ★ ★ ★ ★";position:absolute;left:0;top:0;width:42%;height:52px;background:#0a2a6b;color:#fff;font-size:16px;display:grid;place-items:center;letter-spacing:4px}
+#ccpUsa .body{padding:22px 24px 26px}
+#ccpUsa h2{font:700 clamp(30px,5vw,44px)/1.05 Oswald,sans-serif;margin:0 0 10px;color:#0a2a6b}
+#ccpUsa p{font-size:18px;margin:0 0 12px;color:#1b2a4a}
+#ccpUsa .bill{font:700 clamp(40px,7vw,60px)/1 Oswald,sans-serif;color:#c8102e;margin:6px 0 14px}
+#ccpUsa button{font:700 18px Oswald,sans-serif;min-height:52px;padding:0 24px;background:#0a2a6b;color:#fff}
+#ccp.usa{background:#000b}
+</style>
+<div id="ccp" role="dialog" aria-modal="true" aria-labelledby="ccpH" hidden>
+  <div class="ccpbox">
+    <svg class="soldier" viewBox="0 0 120 170" width="130" height="184" role="img" aria-label="Cartoon soldier saluting">
+      <ellipse cx="60" cy="164" rx="34" ry="5" fill="#0006"/>
+      <rect x="44" y="122" width="13" height="36" rx="3" fill="#2f3d1c"/>
+      <rect x="63" y="122" width="13" height="36" rx="3" fill="#2f3d1c"/>
+      <path d="M40 156h19v8H36a4 4 0 0 1 4-8zM61 156h19a4 4 0 0 1 4 8H61z" fill="#111"/>
+      <rect x="36" y="68" width="48" height="58" rx="10" fill="#4b5d2a"/>
+      <rect x="36" y="110" width="48" height="7" fill="#2a1d10"/>
+      <rect x="56" y="109" width="9" height="9" rx="1" fill="#ffcc33"/>
+      <circle cx="60" cy="82" r="2.4" fill="#ffcc33"/><circle cx="60" cy="94" r="2.4" fill="#ffcc33"/>
+      <path d="M78 74q14 18 10 46" stroke="#4b5d2a" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="88" cy="122" r="6" fill="#f1c27d"/>
+      <rect x="53" y="58" width="14" height="12" fill="#f1c27d"/>
+      <circle cx="60" cy="45" r="17" fill="#f1c27d"/>
+      <circle cx="54" cy="46" r="2" fill="#222"/><circle cx="66" cy="46" r="2" fill="#222"/>
+      <path d="M54 53q6 5 12 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M40 34q20-22 40 0z" fill="#4b5d2a"/>
+      <rect x="41" y="31" width="38" height="6" fill="#b3121f"/>
+      <path d="M40 37h36q-4 6-18 6t-18-6z" fill="#111"/>
+      <path d="M60 22l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffcc33"/>
+      <path d="M40 76Q16 66 26 50Q32 40 44 38" stroke="#4b5d2a" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M39 33l10 2-1 7-11-1z" fill="#f1c27d"/>
+    </svg>
+    <h2 id="ccpH">Ho-ho-ho!</h2>
+    <p>You all have been great members of the CCP, the "Cool Christmas Party," and as a reward from the state, each of you has been awarded an additional</p>
+    <div class="amt" id="ccpAmt">$2,000</div>
+    <p>to get through these tough times. Thank you, and long live the CCP!</p>
+    <div class="ccpbtns"><button class="gold" id="ccpOk">Accept the state's generosity</button></div>
+    <button class="fine" id="ccpNo">Decline the state's generosity</button>
+  </div>
+  <div id="ccpDen" hidden>
+    <div class="stamp">Beaten</div>
+    <p>You have been beaten for your refusal to take the state's generous gift. The state's offer is now <b id="ccpNow">$1,500</b>, and everyone's starting bank has been lowered to match.</p>
+    <button class="gold" id="ccpYes">Accept the CCP's generosity</button>
+    <button class="fine2" id="ccpNo2">Decline again</button>
+  </div>
+  <div id="ccpUsa" hidden>
+    <div class="flag" aria-hidden="true"></div>
+    <div class="body">
+      <h2>Congratulations, you're an American!</h2>
+      <p>You refused the state's generosity all the way down to $0. Welcome to the land of the free. Your first bill has already arrived: each of you now owes</p>
+      <div class="bill">$1,000</div>
+      <p>This has been taken out of everyone's starting bank.</p>
+      <button id="ccpPay">Pay up</button>
+    </div>
+  </div>
+</div>
+<section id="auc" hidden>
+  <div class="cols">
+    <div class="wheelbox">
+      <div class="ptr"></div>
+      <canvas id="wheel"></canvas>
+      <div class="under">
+        <div class="pot"><small>Up next</small><span id="aPot">Prize 1</span></div>
+        <button class="gold" id="aSpin">Spin the wheel</button>
+      </div>
+      <p id="aClue" aria-live="polite"></p>
+      <div id="aResult" hidden></div>
+    </div>
+    <div>
+      <div class="set">
+        <div><label for="aCount">Players</label><input id="aCount" type="number" min="2" inputmode="numeric"></div>
+        <div><label>Free buy-in each</label><div id="aBuy" style="font:700 24px Oswald,sans-serif;padding-top:6px">$50</div></div>
+        <div><label>Base odds</label><div id="aBase">–</div></div>
+      </div>
+      <div class="row" style="margin-bottom:12px">
+        <button class="ghost" id="aTeams">Load players and set banks</button>
+        <button class="ghost" id="aClear">Clear all extras</button>
+        <button class="ghost" id="ccpAgain">Replay the CCP message</button>
+        <button class="ghost" id="ccpReset">Reset the CCP offer</button>
+      </div>
+      <div class="stats" id="aNote" style="color:var(--gold)"></div><div class="stats" id="aStats"></div>
+      <div class="heads"><span></span><span>Player</span><span>Extra $</span><span>Quick add</span><span style="text-align:center">Wins</span><span>Odds / bank</span></div>
+      <div id="aList"></div>
+    </div>
+  </div>
+  <h3>Spin history</h3>
+  <ul id="aLog"><li>No spins yet.</li></ul>
+</section>
+
+<style>
+[hidden]{display:none!important}
+#teams{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.team{background:#121c7a;border-radius:10px;padding:12px;display:grid;gap:8px}
+.mem{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.mem textarea{font:16px/1.35 Inter,sans-serif;background:#0b1460;color:#fff;border:1px solid #4655c9;border-radius:8px;padding:8px;resize:vertical;width:100%}
+.team input{background:transparent;border:0;border-bottom:1px solid #4655c9;color:#fff;font:700 18px Oswald,sans-serif;padding:4px 0;width:100%}
+.score{font:700 32px/1 Oswald,sans-serif;color:var(--gold)}
+.score.neg{color:#ff8a8d}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row button{flex:1;padding:0 8px;background:#24339e;color:#fff}
+.tools{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:flex;gap:8px;flex-wrap:wrap}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+</style>
+<style>#cornerBtns{position:fixed;right:14px;bottom:14px;z-index:11;display:flex;gap:8px}
+#cornerBtns button{background:#0b1460;color:#fff;border:2px solid var(--gold);font:600 14px Inter,sans-serif;min-height:44px}
+#fsMsg{position:fixed;right:14px;bottom:68px;z-index:11;background:#fff;color:#0b1460;border-radius:10px;padding:10px 14px;max-width:300px;font-size:14px;box-shadow:0 8px 24px #0006}</style>
+<div id="cornerBtns"><button id="fsBtn">Full screen</button><button id="sndBtn" aria-pressed="true">Sound: on</button></div><div id="fsMsg" role="status" hidden></div>
+<section id="teams" aria-label="Scoreboard"></section>
+<div class="tools">
+  <button class="ghost" id="addTeam">Add team</button>
+  <button class="ghost" id="newGame">New game (reset board and scores)</button>
+</div>
+<footer>List each team's players in its box; they carry over to the Odds auction wheel. Keyboard: Space shows the answer, Esc closes a clue. Daily Doubles are hidden on the board (1 in Jeopardy, 2 in Double Jeopardy) and change each new game. The Odds auction tab is the closing wheel spin.</footer>
+
+<style>
+#ov{position:fixed;inset:0;background:#0a1fb0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;z-index:9;text-align:center;overflow:auto}
+#ov.on{display:flex}
+#ovCat{font:700 18px Oswald,sans-serif;color:var(--muted);text-transform:uppercase}
+#ovVal{font:700 28px Oswald,sans-serif;color:var(--gold);margin-bottom:12px}
+#ovClue{font:400 clamp(22px,3.6vw,42px)/1.35 "Libre Baskerville",serif;text-transform:uppercase;text-shadow:2px 2px 0 #000;max-width:1000px}
+#ovAns{font:700 clamp(20px,3vw,34px)/1.3 "Libre Baskerville",serif;color:var(--gold);margin-top:24px;min-height:1.3em}
+#ovDD{font:700 clamp(40px,8vw,90px)/1 Oswald,sans-serif;color:var(--gold);text-shadow:4px 4px 0 #000;margin-bottom:16px}
+#ovCtl{margin-top:28px;display:flex;flex-direction:column;gap:12px;align-items:center;width:100%;max-width:900px}
+.judge{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.judge .t{background:#0b1460;border-radius:10px;padding:8px;display:flex;gap:6px;align-items:center}
+.judge .t span{font:700 16px Oswald,sans-serif;padding:0 6px}
+.yes{background:var(--ok);color:#fff}.nope{background:var(--no);color:#fff}
+</style>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovClue">
+  <div id="ovCat"></div><div id="ovVal"></div><div id="ovDD"></div>
+  <div id="ovClue"></div><div id="ovAns"></div>
+  <div id="ovCtl"></div>
+</div>
+
+<script>
+{
+const R=[
+ {
+  "name": "Jeopardy",
+  "base": 200,
+  "dd": 1,
+  "cats": [
+   {
+    "t": "Golf",
+    "q": [
+     [
+      "The winner of the Masters gets a jacket of this color",
+      "What is green?"
+     ],
+     [
+      "The name for a score of two under par on a single hole",
+      "What is an eagle?"
+     ],
+     [
+      "Golf's oldest major championship, first played in 1860",
+      "What is the Open Championship (British Open)?"
+     ],
+     [
+      "Tiger Woods won the 1997 Masters by this record number of strokes",
+      "What is 12?"
+     ],
+     [
+      "Bobby Jones won golf's original 'Grand Slam' in this year",
+      "What is 1930?"
+     ]
+    ]
+   },
+   {
+    "t": "IPOs",
+    "q": [
+     [
+      "This search engine went public in 2004 through an unusual online Dutch auction",
+      "What is Google?"
+     ],
+     [
+      "This social network's glitchy 2012 IPO priced at $38 a share",
+      "What is Facebook?"
+     ],
+     [
+      "This ride-hailing company's 2019 IPO valued it at about $82 billion",
+      "What is Uber?"
+     ],
+     [
+      "This Chinese e-commerce giant's 2014 NYSE IPO raised about $25 billion, a record at the time",
+      "What is Alibaba?"
+     ],
+     [
+      "The huge first-day pop of this web browser company's 1995 IPO is often said to have kicked off the dot-com boom",
+      "What is Netscape?"
+     ]
+    ]
+   },
+   {
+    "t": "Clowns & circuses",
+    "q": [
+     [
+      "In 1919 the Ringling Bros. merged with the circus of these two men to form 'The Greatest Show on Earth'",
+      "Who are Barnum & Bailey?"
+     ],
+     [
+      "Founded in Quebec in 1984, this company reinvented the circus without animal acts",
+      "What is Cirque du Soleil?"
+     ],
+     [
+      "Emmett Kelly's famous sad-faced hobo clown",
+      "Who is Weary Willie?"
+     ],
+     [
+      "Charles Stratton, P.T. Barnum's tiny star, performed under this stage name",
+      "Who is General Tom Thumb?"
+     ],
+     [
+      "Clowns are still called 'Joeys' after this English clown of the early 1800s",
+      "Who is Joseph Grimaldi?"
+     ]
+    ]
+   },
+   {
+    "t": "Silent film stars",
+    "q": [
+     [
+      "The bowler hat, cane and baggy pants belonged to this star's Little Tramp",
+      "Who is Charlie Chaplin?"
+     ],
+     [
+      "This bespectacled comic famously dangled from a clock face in 'Safety Last!' (1923)",
+      "Who is Harold Lloyd?"
+     ],
+     [
+      "Nicknamed 'The Great Stone Face,' he starred in and co-directed 'The General'",
+      "Who is Buster Keaton?"
+     ],
+     [
+      "Fans reportedly fainted at the 1926 funeral of this 'Latin Lover' of 'The Sheik'",
+      "Who is Rudolph Valentino?"
+     ],
+     [
+      "Known as 'America's Sweetheart,' this Canadian-born star co-founded United Artists in 1919",
+      "Who is Mary Pickford?"
+     ]
+    ]
+   },
+   {
+    "t": "Polynesian football",
+    "q": [
+     [
+      "Head & Shoulders insured this Samoan-American Steelers safety's hair for $1 million",
+      "Who is Troy Polamalu?"
+     ],
+     [
+      "This Chargers linebacker, No. 55, entered the Pro Football Hall of Fame in 2015",
+      "Who is Junior Seau?"
+     ],
+     [
+      "This Alabama quarterback of Samoan heritage came off the bench to throw the winning touchdown in the January 2018 title game",
+      "Who is Tua Tagovailoa?"
+     ],
+     [
+      "This Oregon quarterback won the first Polynesian College Football Player of the Year Award in 2014",
+      "Who is Marcus Mariota?"
+     ],
+     [
+      "The Polynesian Football Hall of Fame sits in this Oahu town, home of the Polynesian Cultural Center",
+      "What is Laie?"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Double Jeopardy",
+  "base": 400,
+  "dd": 2,
+  "cats": [
+   {
+    "t": "American painters",
+    "q": [
+     [
+      "Grant Wood's 1930 painting of a farmer with a pitchfork beside a woman",
+      "What is 'American Gothic'?"
+     ],
+     [
+      "This artist painted the late-night diner scene 'Nighthawks' (1942)",
+      "Who is Edward Hopper?"
+     ],
+     [
+      "This Wisconsin-born artist is famous for giant close-up flowers and New Mexico landscapes",
+      "Who is Georgia O'Keeffe?"
+     ],
+     [
+      "Critics nicknamed this abstract expressionist 'Jack the Dripper'",
+      "Who is Jackson Pollock?"
+     ],
+     [
+      "His 1884 portrait 'Madame X' caused a scandal at the Paris Salon",
+      "Who is John Singer Sargent?"
+     ]
+    ]
+   },
+   {
+    "t": "Southern Gothic",
+    "q": [
+     [
+      "Boo Radley watches the children from the shadows in this 1960 Harper Lee novel",
+      "What is 'To Kill a Mockingbird'?"
+     ],
+     [
+      "This Mississippi author set his novels in the made-up Yoknapatawpha County",
+      "Who is William Faulkner?"
+     ],
+     [
+      "Blanche DuBois arrives at her sister Stella's New Orleans apartment in this Tennessee Williams play",
+      "What is 'A Streetcar Named Desire'?"
+     ],
+     [
+      "This Georgia author, famous for raising peacocks, wrote 'A Good Man Is Hard to Find'",
+      "Who is Flannery O'Connor?"
+     ],
+     [
+      "In this Faulkner short story, the townspeople find a strand of iron-gray hair on a pillow beside a long-dead body",
+      "What is 'A Rose for Emily'?"
+     ]
+    ]
+   },
+   {
+    "t": "Dog breeds",
+    "q": [
+     [
+      "This 'wiener dog' breed was developed in Germany to hunt badgers",
+      "What is the dachshund?"
+     ],
+     [
+      "This fluffy Chinese breed shares a blue-black tongue with the Shar-Pei",
+      "What is the chow chow?"
+     ],
+     [
+      "This Central African hunting breed is known as the 'barkless dog'",
+      "What is the basenji?"
+     ],
+     [
+      "This big white Hungarian livestock guardian has a corded coat like dreadlocks",
+      "What is the komondor?"
+     ],
+     [
+      "Mexico's hairless Xoloitzcuintli takes part of its name from this Aztec god",
+      "Who is Xolotl?"
+     ]
+    ]
+   },
+   {
+    "t": "Gone but not forgotten",
+    "q": [
+     [
+      "This video rental chain, which once had about 9,000 stores, filed for bankruptcy in 2010",
+      "What is Blockbuster?"
+     ],
+     [
+      "Geoffrey the Giraffe's toy store chain liquidated its U.S. stores in 2018",
+      "What is Toys \"R\" Us?"
+     ],
+     [
+      "This Houston energy company collapsed in 2001 in one of history's biggest accounting frauds",
+      "What is Enron?"
+     ],
+     [
+      "This investment bank's September 2008 collapse remains the largest bankruptcy filing in U.S. history",
+      "What is Lehman Brothers?"
+     ],
+     [
+      "This airline, famous for its blue globe logo, ceased operations in December 1991",
+      "What is Pan Am?"
+     ]
+    ]
+   },
+   {
+    "t": "South American politics",
+    "q": [
+     [
+      "Argentina's president Javier Milei campaigned waving this power tool as a symbol of cutting government spending",
+      "What is a chainsaw?"
+     ],
+     [
+      "Lula won a fourth term in October 2026 as president of this, South America's biggest country",
+      "What is Brazil?"
+     ],
+     [
+      "Banana-fortune heir Daniel Noboa is president of this country, named for the imaginary line at 0° latitude",
+      "What is Ecuador?"
+     ],
+     [
+      "Chile's new president, José Antonio Kast, works out of La Moneda palace in this capital city",
+      "What is Santiago?"
+     ],
+     [
+      "Rodrigo Paz became president in 2025 of this landlocked country, whose seat of government is La Paz",
+      "What is Bolivia?"
+     ]
+    ]
+   }
+  ]
+ }
+];
+const FINAL={"cat":"Yankee Candle","clue":"At Christmas 1969, a 16-year-old in Massachusetts, too broke to buy his mother a present, melted these to make his first candle, the start of Yankee Candle","ans":"What are crayons?"};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TN=["Rudolph's Reindeer","Santa's Elves","The Snowmen","The Nutcrackers"],OLDTN=["Comrade Claus Collective","The Politburo of Presents","The Red-Nosed Revolution","Proletariat of the North Pole"];
+const fresh=()=>({v:2,t4:1,round:-1,used:{},teams:TN.map(n=>({n,s:0,m:""})),tn:1,tn2:1,dd:pickDD(),fw:{}});
+function pickDD(){const o={};R.forEach((r,ri)=>{const set=new Set();while(set.size<r.dd){const c=Math.floor(Math.random()*r.cats.length),q=1+Math.floor(Math.random()*4);set.add(ri+"-"+c+"-"+q)}set.forEach(k=>o[k]=1)});return o}
+let S;
+function save(){try{localStorage.setItem("ckt2-state",JSON.stringify(S))}catch(e){}}
+function start(d){
+  let ls=null;try{ls=JSON.parse(localStorage.getItem("ckt2-state"))}catch(e){}
+  S=(d&&d.v===2)?d:(ls&&ls.v===2?ls:fresh());
+  if(!S.t4){if(S.teams.length>4)S.teams.length=4;while(S.teams.length<4)S.teams.push({n:"Team "+(S.teams.length+1),s:0,m:""});S.t4=1}
+  if(!S.tn){S.teams.forEach((t,i)=>{if(TN[i]&&/^Team /.test(t.n))t.n=TN[i]});S.tn=1}
+  if(!S.tn2){S.teams.forEach((t,i)=>{if(TN[i]&&t.n===OLDTN[i])t.n=TN[i]});S.tn2=1}
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();
+}
+function tabs(){
+  const names=R.map(r=>r.name).concat("Final","Odds auction");
+  $("tabs").innerHTML=`<button aria-pressed="${S.round===-1}" data-r="-1">Welcome</button>`+names.map((n,i)=>`<button aria-pressed="${S.round===i}" data-r="${i}">${n}</button>`).join("");
+}
+function render(){if(S.round!==R.length&&typeof SFX!=="undefined")SFX.stopThink();
+  tabs();
+  const fin=S.round===R.length;
+  const auc=S.round===R.length+1,wel=S.round===-1;S.au=S.au||freshAu();S.cap=S.cap||freshCap();
+  $("board").parentElement.style.display=(fin||auc||wel)?"none":"";
+  $("wel").hidden=!wel;for(const id of["teams"])$(id).hidden=wel;document.querySelector(".tools").hidden=wel;
+  $("auc").hidden=!auc;
+  $("finalBox").innerHTML="";
+  if(wel)renderCap();
+  else if(fin)renderFinal();
+  else if(auc){renderAu();if(!S.au.ccpSeen)showCcp()}
+  else{
+    const r=R[S.round];
+    $("board").style.setProperty("--n",r.cats.length);
+    let h=r.cats.map(c=>`<div class="cat">${esc(c.t)}</div>`).join("");
+    for(let q=0;q<5;q++)r.cats.forEach((c,ci)=>{const k=S.round+"-"+ci+"-"+q,u=S.used[k];
+      h+=`<button class="tile${u?" used":""}" data-k="${k}" ${u?'aria-label="used" tabindex="-1"':""}>$${r.base*(q+1)}</button>`});
+    $("board").innerHTML=h;
+  }
+  $("teams").innerHTML=S.teams.map((t,i)=>`<div class="team"><input id="tn${i}" data-i="${i}" value="${esc(t.n)}" aria-label="Team name"><label class="mem">Players on this team<textarea id="tm${i}" data-m="${i}" rows="2" placeholder="Names, separated by commas">${esc(t.m||"")}</textarea></label><div class="score${t.s<0?" neg":""}">${t.s<0?"-":""}$${Math.abs(t.s).toLocaleString()}</div><div class="row"><button data-adj="${i}" data-v="-100">−100</button><button data-adj="${i}" data-v="100">+100</button>${S.teams.length>1?`<button data-del="${i}" aria-label="Remove team">✕</button>`:""}</div></div>`).join("");
+  save();
+}
+function renderFinal(){
+  const f=S.fw;
+  $("finalBox").innerHTML=`<div class="final"><h2>Final Jeopardy: ${esc(FINAL.cat)}</h2>
+  ${f.shown?`<div class="clue">${esc(FINAL.clue)}</div>`:`<p>Each team writes down a wager (up to its current score), then reveal the clue.</p>`}
+  <div class="wagers">${S.teams.map((t,i)=>`<label>${esc(t.n)} wager<input type="number" min="0" id="fw${i}" value="${f["w"+i]??""}"></label>`).join("")}</div>
+  ${f.shown?"":`<button class="gold" id="fShow">Reveal the clue (starts the Final Jeopardy music)</button>`}
+  ${f.shown&&!f.ans?`<p><button class="ghost" id="fMusic">${typeof SFX!=="undefined"&&SFX.thinking?"Stop":"Play"} thinking music</button></p>`:""}
+  ${f.shown&&!f.ans?`<button class="gold" id="fAns">Show the answer</button>`:""}
+  ${f.ans?`<div class="clue" style="color:var(--gold)">${esc(FINAL.ans)}</div><div class="judge">${S.teams.map((t,i)=>f["d"+i]?`<div class="t"><span>${esc(t.n)}: scored</span></div>`:`<div class="t"><span>${esc(t.n)}</span><button class="yes" data-fj="${i}" data-ok="1">Right</button><button class="nope" data-fj="${i}" data-ok="0">Wrong</button></div>`).join("")}</div><p><button class="gold" data-r="${R.length+1}">On to the odds auction</button></p>`:""}
+  </div>`;
+}
+let cur=null;
+function open(k){
+  const [ri,ci,qi]=k.split("-").map(Number),r=R[ri],c=r.cats[ci];
+  cur={k,val:r.base*(qi+1),dd:!!S.dd[k],stage:S.dd[k]?"dd":"clue",q:c.q[qi]};if(cur.dd)SFX.dd();else SFX.select();
+  $("ovCat").textContent=c.t;draw();$("ov").classList.add("on");
+}
+function draw(){
+  const c=cur;$("ovVal").textContent=c.dd?"Daily Double":"$"+c.val;
+  $("ovDD").textContent=c.stage==="dd"?"DAILY DOUBLE!":"";
+  $("ovClue").textContent=c.stage==="dd"?"":c.q[0];
+  $("ovAns").textContent=c.stage==="ans"?c.q[1]:"";
+  let h="";
+  if(c.stage==="dd"){
+    h=`<p>Pick the team in control and its wager (up to its score, or $${R[S.round].base*5} if that's more).</p><div class="judge"><select id="ddT" style="font-size:16px;min-height:44px;border-radius:8px">${S.teams.map((t,i)=>`<option value="${i}">${esc(t.n)}</option>`).join("")}</select><input id="ddW" type="number" min="5" placeholder="Wager" style="width:130px;padding:10px;border-radius:8px;border:0"><button class="gold" id="ddGo">Show clue</button></div>`;
+  }else if(c.stage==="clue"){
+    h=`<button class="gold" id="showAns">Show answer (Space)</button>`;
+  }else{
+    const who=c.dd?[c.team]:S.teams.map((_,i)=>i);
+    h=`<div class="judge">${who.map(i=>`<div class="t"><span>${esc(S.teams[i].n)}</span><button class="yes" data-j="${i}" data-ok="1">+$${c.dd?c.wager:c.val}</button><button class="nope" data-j="${i}" data-ok="0">−$${c.dd?c.wager:c.val}</button></div>`).join("")}</div><button class="ghost" id="done">Done, back to board (Esc)</button>`;
+  }
+  $("ovCtl").innerHTML=h;
+}
+function close(){if(!cur)return;S.used[cur.k]=1;cur=null;$("ov").classList.remove("on");render()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.r!==undefined){S.round=+b.dataset.r;render()}
+  else if(b.dataset.k&&!b.classList.contains("used"))open(b.dataset.k);
+  else if(b.id==="showAns"){cur.stage="ans";draw()}
+  else if(b.id==="ddGo"){const w=Math.max(0,+$("ddW").value||0);cur.team=+$("ddT").value;cur.wager=w;cur.stage="clue";draw()}
+  else if(b.dataset.j!==undefined){b.dataset.ok==="1"?SFX.correct():SFX.wrong();const i=+b.dataset.j,v=cur.dd?cur.wager:cur.val;S.teams[i].s+=b.dataset.ok==="1"?v:-v;b.parentElement.querySelectorAll("button").forEach(x=>x.disabled=true);b.style.outline="3px solid #fff";render();if(cur.dd||b.dataset.ok==="1")setTimeout(close,500)}
+  else if(b.id==="done")close();
+  else if(b.dataset.adj!==undefined){S.teams[+b.dataset.adj].s+=+b.dataset.v;render()}
+  else if(b.dataset.del!==undefined){S.teams.splice(+b.dataset.del,1);render()}
+  else if(b.id==="addTeam"){S.teams.push({n:"Team "+(S.teams.length+1),s:0});render()}
+  else if(b.id==="newGame"){if(b.dataset.sure){const keep=S.teams.map(t=>({n:t.n,s:0,m:t.m||""})),cap=S.cap;S=fresh();S.teams=keep;S.cap=cap;render()}else{b.dataset.sure=1;b.textContent="Click again to confirm reset";setTimeout(()=>{b.textContent="New game (reset board and scores)";delete b.dataset.sure},3000)}}
+  else if(b.id==="fShow"){S.fw.shown=1;SFX.think();render()}
+  else if(b.id==="fMusic"){SFX.thinking?SFX.stopThink():SFX.think();render()}
+  else if(b.id==="fAns"){S.fw.ans=1;SFX.stopThink();render()}
+  else if(b.dataset.fj!==undefined){b.dataset.ok==="1"?SFX.correct():SFX.wrong();const i=+b.dataset.fj,w=Math.max(0,+(S.fw["w"+i]||0));S.teams[i].s+=b.dataset.ok==="1"?w:-w;S.fw["d"+i]=1;render()}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.m!==undefined){S.teams[+t.dataset.m].m=t.value;save()}
+  else if(t.matches(".team input")){S.teams[+t.dataset.i].n=t.value;save()}
+  else if(t.id&&t.id.startsWith("fw")){S.fw["w"+t.id.slice(2)]=t.value;save()}
+});
+document.addEventListener("keydown",e=>{
+  if(!cur)return;
+  if(e.key==="Escape"){e.preventDefault();close()}
+  else if(e.key===" "&&cur.stage==="clue"&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();cur.stage="ans";draw()}
+});
+// ---- Welcome: captain wheel and teams ----
+let capSpinning=false,capNew=-1,sel=null;
+const CAPS=4;
+const GUESTS=["Tom","Angie","Sophie","Cole","Josh","Christopher","Laura","Chris","Maddie","Kellen","Axel","Molly","Doug","Amelia","Byron","Morgan","Mimi"],BLANKS=5;
+const guestList=()=>GUESTS.concat(Array(BLANKS).fill(""));
+function freshCap(){return{nv:1,names:guestList(),picked:[null,null,null,null],rot:0}}
+const C=()=>S.cap;
+const mem=t=>String(t.m||"").split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+const setMem=(t,a)=>{t.m=a.join(", ")};
+const guests=()=>[...new Set(C().names.map(n=>n.trim()).filter(Boolean))];
+const isCap=n=>C().picked.includes(n);
+const pool=()=>guests().filter(n=>!isCap(n));
+const filled=()=>C().picked.filter(Boolean).length;
+function padBlanks(){const c=C(),b=c.names.filter(n=>!n.trim()).length;for(let k=b;k<BLANKS;k++)c.names.push("")}
+function padTeams(){while(S.teams.length<CAPS)S.teams.push({n:TN[S.teams.length]||"Team "+(S.teams.length+1),s:0,m:""})}
+function assignCaptain(i,n){S.teams.forEach(t=>setMem(t,mem(t).filter(x=>x!==n)));const t=S.teams[i];setMem(t,[n,...mem(t)])}
+function unCaptain(i){const c=C(),n=c.picked[i];if(!n)return;c.picked[i]=null;const t=S.teams[i];if(t){setMem(t,mem(t).filter(x=>x!==n))}}
+function dropGuest(n){const c=C(),i=c.picked.indexOf(n);if(i>=0)unCaptain(i);S.teams.forEach(t=>setMem(t,mem(t).filter(x=>x!==n)))}
+function moveTo(n,ti){if(!n||isCap(n))return;S.teams.forEach(t=>setMem(t,mem(t).filter(x=>x!==n)));if(ti>=0&&S.teams[ti])setMem(S.teams[ti],[...mem(S.teams[ti]),n])}
+function renameGuest(o,n){if(!o||o===n)return;const c=C(),i=c.picked.indexOf(o);
+ S.teams.forEach(t=>setMem(t,mem(t).map(x=>x===o?n:x).filter(Boolean)));
+ if(i>=0){if(n){c.picked[i]=n;if(S.teams[i].n==="Team "+o)S.teams[i].n="Team "+n}else unCaptain(i)}}
+function renderCap(){
+ const c=C();
+ if(!c.nv){if(c.names.every(n=>!n.trim()))c.names=guestList();c.nv=1}
+ if(!Array.isArray(c.picked)||c.picked.length!==CAPS||!c.pv){const o=Array.isArray(c.picked)?c.picked:[];c.picked=[0,1,2,3].map(i=>o[i]||null);c.pv=1;padTeams();c.picked.forEach((n,i)=>n&&assignCaptain(i,n))}
+ padBlanks();padTeams();const f=document.activeElement&&document.activeElement.id;
+ $("names").innerHTML=c.names.map((n,i)=>`<div class="nm"><input id="nm${i}" data-nm="${i}" value="${esc(n)}" maxlength="18" placeholder="Add a guest" aria-label="Guest ${i+1} name" class="${n.trim()&&isCap(n.trim())?"cap":""}">${n.trim()?`<button data-rm="${i}" aria-label="Remove ${esc(n)}">×</button>`:""}</div>`).join("");
+ if(f&&$(f))$(f).focus();
+ updCap();
+}
+function chip(n){return`<button class="chip${sel===n?" sel":""}" draggable="true" data-chip="${esc(n)}" aria-pressed="${sel===n}">${esc(n)}</button>`}
+function renderZones(){
+ const c=C(),on=new Set(S.teams.slice(0,CAPS).flatMap(mem)),free=guests().filter(n=>!on.has(n)&&!isCap(n));
+ const next=c.picked.indexOf(null);
+ $("teamZones").innerHTML=`<div class="tz pool${sel?" armed":""}" data-tz="-1"><h4>Not on a team yet (${free.length})</h4><div class="chips">${free.map(chip).join("")||'<span class="hint">Everyone is on a team.</span>'}</div></div>`+
+  S.teams.slice(0,CAPS).map((t,i)=>{const cap=c.picked[i],ms=mem(t).filter(x=>x!==cap);
+   return`<div class="tz${sel?" armed":""}" data-tz="${i}"><h4 style="color:#fff;margin-bottom:6px">${esc(t.n)}</h4><div class="capslot${cap?"":" empty"}${i===capNew?" new":""}"><span>Captain ${i+1}</span>${cap?esc(cap):i===next?"Spin to fill":"Waiting"}</div><div class="chips">${ms.map(chip).join("")}</div><span class="hint">${ms.length+(cap?1:0)} player${ms.length+(cap?1:0)===1?"":"s"}${sel?" · tap to add "+esc(sel):""}</span></div>`}).join("");
+ capNew=-1;
+}
+function updCap(){
+ const c=C(),p=pool(),done=filled()>=CAPS,next=c.picked.indexOf(null);
+ renderZones();
+ $("capSpin").disabled=capSpinning||done||!p.length;
+ $("capSpin").textContent=capSpinning?"Spinning…":done?"All captains picked":!p.length?"Add names to spin":`Spin for captain of ${S.teams[next]?S.teams[next].n:"Team "+(next+1)}`;
+ document.querySelectorAll("[data-nm]").forEach(e=>e.classList.toggle("cap",!!e.value.trim()&&isCap(e.value.trim())));
+ drawCap();save();
+}
+function drawCap(){
+ const cv=$("capWheel"),d=devicePixelRatio||1,s=cv.clientWidth;if(!s||!S||!S.cap)return;
+ cv.width=cv.height=Math.round(s*d);const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);
+ const Rr=s/2-6,p=pool();x.translate(s/2,s/2);
+ if(!p.length){x.beginPath();x.arc(0,0,Rr,0,7);x.fillStyle="#0a1fb0";x.fill();x.lineWidth=6;x.strokeStyle="#000";x.stroke();x.fillStyle="#b9c2ff";x.textAlign="center";x.font="600 16px Inter,sans-serif";x.fillText(filled()?"Everyone's been picked":"Add names to fill the wheel",0,-Rr*0.3);return}
+ const sw=2*Math.PI/p.length;x.save();x.rotate(C().rot*Math.PI/180);
+ p.forEach((n,i)=>{const st=i*sw-Math.PI/2,en=st+sw,oi=C().names.findIndex(v=>v.trim()===n);
+  x.beginPath();x.moveTo(0,0);x.arc(0,0,Rr,st,en);x.closePath();x.fillStyle=col(oi);x.fill();x.strokeStyle="#000";x.lineWidth=p.length>12?1.5:3;x.stroke();
+  const f=Math.max(11,Math.min(s/22,sw*Rr*0.55));x.save();x.rotate(st+sw/2);x.textAlign="right";x.textBaseline="middle";x.fillStyle="#0b0f2a";x.font=`700 ${f}px Oswald,sans-serif`;x.fillText(n.slice(0,14),Rr-12,0);x.restore()});
+ x.restore();x.beginPath();x.arc(0,0,Rr,0,7);x.lineWidth=6;x.strokeStyle="#000";x.stroke();
+ x.beginPath();x.arc(0,0,Rr*0.16,0,7);x.fillStyle="#b3121f";x.fill();x.lineWidth=4;x.strokeStyle="#ffcc33";x.stroke();
+}
+$("names").addEventListener("focusin",e=>{if(e.target.dataset.nm!==undefined)e.target.dataset.old=e.target.value.trim()});
+$("names").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b||capSpinning)return;const c=C(),n=c.names[+b.dataset.rm].trim();c.names.splice(+b.dataset.rm,1);if(!guests().includes(n))dropGuest(n);if(sel===n)sel=null;renderCap()});
+$("names").addEventListener("change",e=>{const t=e.target;if(t.dataset.nm===undefined||capSpinning)return;const o=t.dataset.old||"",n=t.value.trim();if(o&&!guests().includes(o))renameGuest(o,n);t.dataset.old=n;renderCap()});
+$("names").addEventListener("input",e=>{const i=e.target.dataset.nm;if(i===undefined||capSpinning)return;C().names[+i]=e.target.value;$("capSpin").disabled=capSpinning||filled()>=CAPS||!pool().length;drawCap();save()});
+const Z=$("teamZones");
+Z.addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.chip);e.dataTransfer.effectAllowed="move";c.classList.add("dragging")});
+Z.addEventListener("dragend",e=>{e.target.closest?.(".chip")?.classList.remove("dragging");Z.querySelectorAll(".over").forEach(z=>z.classList.remove("over"))});
+Z.addEventListener("dragover",e=>{const z=e.target.closest(".tz");if(!z)return;e.preventDefault();e.dataTransfer.dropEffect="move";Z.querySelectorAll(".over").forEach(o=>o!==z&&o.classList.remove("over"));z.classList.add("over")});
+Z.addEventListener("dragleave",e=>{const z=e.target.closest(".tz");if(z&&!z.contains(e.relatedTarget))z.classList.remove("over")});
+Z.addEventListener("drop",e=>{const z=e.target.closest(".tz");if(!z)return;e.preventDefault();sel=null;moveTo(e.dataTransfer.getData("text/plain"),+z.dataset.tz);updCap()});
+Z.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){const n=c.dataset.chip;sel=sel===n?null:n;renderZones();return}
+ const z=e.target.closest(".tz");if(z&&sel){moveTo(sel,+z.dataset.tz);sel=null;updCap()}});
+$("addGuest").onclick=()=>{if(capSpinning)return;const c=C(),i=c.names.findIndex(n=>!n.trim());const k=i>=0?i:c.names.push("")-1;renderCap();const e=$("nm"+k);if(e){e.focus();e.scrollIntoView?.({block:"nearest"})}};
+$("clrNames").onclick=()=>{if(capSpinning)return;const b=$("clrNames");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Click again to restore the list";setTimeout(()=>{b.textContent="Restore guest list";delete b.dataset.sure},3000);return}delete b.dataset.sure;b.textContent="Restore guest list";const c=C();[0,1,2,3].forEach(unCaptain);S.teams.forEach(t=>t.m="");c.names=guestList();sel=null;renderCap()};
+$("capReset").onclick=()=>{if(capSpinning)return;[0,1,2,3].forEach(unCaptain);$("capMsg").textContent="";renderCap()};
+$("clrTeams").onclick=()=>{if(capSpinning)return;const b=$("clrTeams");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Click again to clear teams";setTimeout(()=>{b.textContent="Clear teams";delete b.dataset.sure},3000);return}delete b.dataset.sure;b.textContent="Clear teams";const c=C();S.teams.forEach((t,i)=>setMem(t,c.picked[i]?[c.picked[i]]:[]));sel=null;updCap()};
+$("capSpin").onclick=()=>{
+ const c=C(),p=pool(),slot=c.picked.indexOf(null);if(capSpinning||!p.length||slot<0)return;
+ const w=Math.floor(Math.random()*p.length),seg=360/p.length,t=seg*w+seg*(0.15+Math.random()*0.7),from=c.rot,to=360*Math.ceil((from+1800+t)/360)-t;
+ const land=()=>{capSpinning=false;lastTick=null;SFX.win();c.picked[slot]=p[w];assignCaptain(slot,p[w]);if(sel===p[w])sel=null;capNew=slot;c.rot=0;updCap();
+  $("capMsg").textContent=filled()>=CAPS?"All four captains are on their teams. Drag everyone else onto a team, then start the game.":`${p[w]} is captain of ${S.teams[slot].n}!`};
+ capSpinning=true;$("capMsg").textContent="";updCap();
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){c.rot=to;return land()}
+ const dur=4500,st=performance.now(),step=now=>{const k=Math.min(1,(now-st)/dur),e=1-(1-k)**4;c.rot=from+(to-from)*e;drawCap();tickAt(Math.floor(c.rot/seg));k<1?requestAnimationFrame(step):land()};requestAnimationFrame(step);
+};
+new ResizeObserver(drawCap).observe($("capWheel"));
+// ---- CCP announcement ----
+const fm=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString();
+function panel(w){({box:SFX.chime,den:SFX.thud,usa:SFX.anthem})[w]?.();if(w!=="usa")SFX.stopAnthem();document.querySelector(".ccpbox").hidden=w!=="box";$("ccpDen").hidden=w!=="den";$("ccpUsa").hidden=w!=="usa";$("ccp").classList.toggle("denied",w==="den");$("ccp").classList.toggle("usa",w==="usa");$("ccp").hidden=false}
+function showCcp(){if(S.au.usa){panel("usa");$("ccpPay").focus();return}$("ccpAmt").textContent=fm(grant());panel("box");$("ccpOk").focus()}
+function declineCcp(){const a=S.au,old=base();a.grant=Math.max(0,grant()-500);if(a.grant===0)a.usa=1;const d=base()-old;a.P.forEach(p=>p.bank+=d);
+ if(a.usa){panel("usa");setTimeout(()=>$("ccpPay").focus(),600)}else{$("ccpNow").textContent=fm(a.grant);panel("den");const st=document.querySelector("#ccpDen .stamp");st.style.animation="none";st.offsetWidth;st.style.animation="";setTimeout(()=>$("ccpYes").focus(),1500)}
+ renderAu()}
+function hideCcp(){SFX.stopAnthem();SFX.hush();$("ccp").hidden=true;$("ccp").classList.remove("denied","usa");if(S.au){S.au.ccpSeen=1;save()}}
+$("ccpOk").onclick=hideCcp;
+$("ccpYes").onclick=hideCcp;
+$("ccpNo").onclick=declineCcp;
+$("ccpNo2").onclick=declineCcp;
+$("ccpPay").onclick=hideCcp;
+$("ccpAgain").onclick=showCcp;
+$("ccpReset").onclick=()=>{const b=$("ccpReset");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Click again to reset the offer to $2,000";setTimeout(()=>{b.textContent="Reset the CCP offer";delete b.dataset.sure},3000);return}
+ delete b.dataset.sure;b.textContent="Reset the CCP offer";const a=S.au,old=base();a.grant=START;a.usa=0;a.ccpSeen=0;const d=base()-old;a.P.forEach(p=>p.bank+=d);renderAu();showCcp()};
+$("ccp").addEventListener("click",e=>{if(e.target.id==="ccp"&&!$("ccp").classList.contains("denied")&&!$("ccp").classList.contains("usa"))hideCcp()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ccp").hidden&&!$("ccp").classList.contains("denied")&&!$("ccp").classList.contains("usa"))hideCcp()});
+// ---- Odds auction ----
+const col=i=>`hsl(${(i*137.5+8)%360} 72% ${i%2?62:55}%)`;
+const money=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString();
+const BUY=50,START=2000;
+const grant=()=>S&&S.au&&S.au.grant!=null?S.au.grant:START;
+const base=()=>S&&S.au&&S.au.usa?-1000:grant();
+let spinning=false;
+const roster=()=>(S?S.teams:[]).flatMap(t=>{const ms=String(t.m||"").split(/[,\n]/).map(x=>x.trim()).filter(Boolean);return(ms.length?ms:[t.n]).map(n=>({name:n,team:t.n,start:base()+Math.max(0,+t.s||0)}))});
+const startBank=i=>roster()[i]?.start??base();
+function freshAu(){const r=roster();return{bv:1,count:Math.max(2,r.length||3),P:Array.from({length:Math.max(24,r.length)},(_,i)=>({name:r[i]?r[i].name:"Player "+(i+1),team:r[i]?r[i].team:"",extra:0,bank:startBank(i),prizes:[]})),rot:0,win:-1,log:[],n:0}}
+const A=()=>S.au,aAll=()=>A().P.slice(0,A().count);
+const inG=p=>true,stake=p=>BUY+(+p.extra||0);
+const act=()=>aAll().map((p,i)=>({p,i})).filter(o=>inG(o.p));
+const PRIZE_CATS=[{"n": "Disney / Mickey Mouse", "c": "Squeaky royalty", "i": ["Mickey Mouse snow globe", "Mickey Mouse Fantasia", "Mickey Mouse firefighter", "Wooden pair of Mickey and Minnie Mouse", "Mickey photo frame"]}, {"n": "Dog-Themed", "c": "Canine shrine", "i": ["Bulldog with shoes bowl", "Dog painting", "Crystal dog dish", "Dog clock 1", "Dog clock 2"]}, {"n": "Kitchen & Tableware", "c": "Pantry parade", "i": ["Salt and pepper shakers", "Fruit pitcher and 4 matching cups", "Monk salt and pepper shakers", "Goose saucer", "Crystal dishes assortment", "Blue saucer", "Lot of hen egg containers", "Brown pitcher", "Strawberry teapot", "Rabbit tray holder"]}, {"n": "Barware", "c": "Amber hospitality", "i": ["Bourbon barrel", "Skull decanter"]}, {"n": "Lighting, Candles & Fans", "c": "Bright breezes", "i": ["Frog candleholders", "Gold pine cone candles", "Swing lamp", "Ceiling fan 1", "Ceiling fan 2", "Tiki lamp", "Industrial lamp", "Bar lamp"]}, {"n": "Statues & Sculpture", "c": "Frozen company", "i": ["Brutalist metal statue", "Kiss statue", "Ceramic tuba", "Bronze female bust", "Japanese sculpture"]}, {"n": "Animal Statues & Figurines", "c": "Stone menagerie", "i": ["Cow, hippo, and rhino porcelain", "Panther and wolf statues", "Marble elephant statue"]}, {"n": "Figurines & Nesting Dolls", "c": "Stacked heritage", "i": ["Miniature Native American cast iron figures", "Russian nesting dolls", "Russian dictators nesting dolls"]}, {"n": "Toys", "c": "Playroom pitlane", "i": ["Yo-yo strings", "Lot of yo-yos", "F1 McLaren toy", "Mercedes and Red Bull F1 toy", "Ferrari F1 toy"]}, {"n": "Home Decor & Accessories", "c": "Odd ends", "i": ["Lip gloss holder", "Globe", "Pair of historic hats", "Fish wall art", "Lizard plant bowl and 3 wooden geometry bowls", "Ray-Bans"]}, {"n": "BOC", "c": "Sealed surprise", "i": ["BOC #1 (binoculars, monk, blue measuring cup)", "BOC #2 (birds)"]}, {"n": "Wall Art: watercolor", "c": "Bleeding pigments", "i": ["Framed watercolor painting"]}, {"n": "Wall Art: museum print", "c": "Gallery souvenir", "i": ["Framed art museum print"]}, {"n": "Wall Art: waterfall", "c": "Falling canvas", "i": ["Framed waterfall painting"]}, {"n": "Wall Art: farm print", "c": "Pastoral reprint", "i": ["Framed farm print"]}, {"n": "Wall Art: political cartoon", "c": "Bull's satire", "i": ["Framed Durham political cartoon"]}, {"n": "Wall Art: river", "c": "Flowing oils", "i": ["Framed oil painting of river"]}, {"n": "Wall Art: boat", "c": "Moored canvas", "i": ["Framed boat painting"]}, {"n": "Wall Art: clown", "c": "Greasepaint portrait", "i": ["Framed clown painting"]}, {"n": "Wall Art: African artworks", "c": "Continental pair", "i": ["Pair of framed African artworks"]}, {"n": "Wall Art: unframed print", "c": "Naked edges", "i": ["Unframed print"]}];
+const pCat=n=>PRIZE_CATS[n-1];
+const pClue=n=>pCat(n)?pCat(n).c:"";
+const allGiven=()=>nextP()>PRIZE_CATS.length;
+const nextP=()=>(A().n??A().log.length)+1;
+const aPot=()=>aAll().reduce((s,p)=>s+stake(p),0);
+const maxX=p=>Math.max(0,p.bank);
+function renderAu(){
+ const a=A();
+ const need=Math.max(24,a.count,roster().length);while(a.P.length<need)a.P.push({name:"Player "+(a.P.length+1),team:"",extra:0,bank:base(),prizes:[]});
+ if(!a.bv){a.P.forEach((p,i)=>{p.bank=startBank(i);p.extra=0});a.bv=1}
+ $("aCount").value=a.count;
+ $("aList").innerHTML=aAll().map((p,i)=>`<div class="pl${inG(p)?"":" out"}" data-i="${i}"><span class="dot" style="background:${col(i)}"></span><input id="an${i}" data-f="name" value="${esc(p.name)}" maxlength="16" aria-label="Player ${i+1} name" title="${esc(p.team||"")}"><input id="ax${i}" class="ex" data-f="extra" type="number" min="0" step="1" inputmode="numeric" value="${p.extra||""}" placeholder="0" aria-label="${esc(p.name)} extra dollars" ${inG(p)?"":"disabled"}><span class="q"><button data-add="50">+50</button><button data-add="100">+100</button></span><span class="wins" id="aw${i}"></span><span class="odds" id="ao${i}"></span></div>`).join("");
+ $("aResult").hidden=!(a.win>=0&&a.log.length);
+ updAu();
+}
+function updAu(){
+ const a=A(),T=aPot(),ps=aAll(),on=act();
+ {const k=pCat(nextP());$("aPot").innerHTML=allGiven()||!k?"All given":`${esc(k.c)} <span class="pc">${k.i.length} item${k.i.length===1?"":"s"}</span>`;}
+ {const c="",k=pCat(nextP());$("aClue").innerHTML=c?`<b>Clue for Prize ${nextP()}</b><span class="cl-row"><span class="cl">${esc(c)}</span><span class="cnt">${k.i.length} item${k.i.length===1?"":"s"}</span></span>`:"";}
+ $("aBase").textContent=on.length?(100/on.length).toFixed(on.length%4?1:0)+"%":"–";
+ ps.forEach((p,i)=>{const w=$("aw"+i);if(w){const n=(p.prizes||[]).length;w.textContent=n;w.classList.toggle("has",n>0)}});
+ ps.forEach((p,i)=>{const o=$("ao"+i);if(!o)return;
+  o.innerHTML=inG(p)?`${(stake(p)/T*100).toFixed(1)}%<small>Bank <span class="bk">${money(p.bank)}</span></small>`:`Out<small>Bank <span class="bk">${money(p.bank)}</span></small>`;
+  o.parentElement.classList.toggle("win",i===a.win)});
+ const ex=ps.reduce((s,p)=>s+(inG(p)?+p.extra||0:0),0),rich=ps.reduce((b,p,i)=>p.bank>ps[b].bank?i:b,0);
+ const top=on.length?on.reduce((b,o)=>stake(o.p)>stake(b.p)?o:b):null;
+ $("aStats").innerHTML=`<span>Prizes given <b>${nextP()-1}</b></span><span>Extras <b>${money(ex)}</b></span>${top?`<span>Best odds <b>${esc(top.p.name)} ${(stake(top.p)/T*100).toFixed(1)}%</b></span>`:""}<span>Richest <b>${esc(ps[rich].name)} ${money(ps[rich].bank)}</b></span>`;
+ $("aSpin").textContent=spinning?"Spinning…":allGiven()?"All prize categories given out":on.length<2?"Need 2 players":"Spin";
+ $("aSpin").disabled=spinning||on.length<2||allGiven();
+ $("aLog").innerHTML=a.log.length?a.log.map(m=>"<li>"+m+"</li>").join(""):"<li>No spins yet.</li>";
+ drawW();save();
+}
+$("aList").addEventListener("input",e=>{const r=e.target.closest(".pl");if(!r||spinning)return;const p=A().P[+r.dataset.i];
+ if(e.target.dataset.f==="name")p.name=e.target.value;
+ else{let v=Math.max(0,Math.floor(+e.target.value||0));if(v>maxX(p)){v=maxX(p);e.target.value=v}p.extra=v}
+ updAu()});
+$("aList").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b||spinning)return;const i=+b.closest(".pl").dataset.i,p=A().P[i];if(!inG(p))return;p.extra=Math.min(maxX(p),(+p.extra||0)+ +b.dataset.add);$("ax"+i).value=p.extra||"";updAu()});
+$("aCount").addEventListener("change",e=>{if(spinning)return;A().count=Math.max(2,Math.round(+e.target.value)||2);A().win=-1;renderAu()});
+$("aClear").onclick=()=>{if(spinning)return;A().P.forEach(p=>p.extra=0);renderAu()};
+$("aTeams").onclick=()=>{if(spinning)return;const a=A();
+ if(!$("aTeams").dataset.sure&&a.log.length){$("aTeams").dataset.sure=1;$("aTeams").textContent="Click again: this resets every bank";setTimeout(()=>{$("aTeams").textContent="Load players and set banks";delete $("aTeams").dataset.sure},3000);return}
+ delete $("aTeams").dataset.sure;$("aTeams").textContent="Load players and set banks";
+ const r=roster();$("aNote").textContent="";while(a.P.length<r.length)a.P.push({name:"",team:"",extra:0,bank:base(),prizes:[]});a.P.forEach((p,i)=>{p.name=r[i]?r[i].name:"Player "+(i+1);p.team=r[i]?r[i].team:""});a.count=Math.max(2,r.length);
+ a.P.forEach((p,i)=>{p.bank=startBank(i);p.extra=0;p.prizes=[]});a.win=-1;a.log=[];a.n=0;renderAu()};
+$("aSpin").onclick=()=>{
+ const a=A(),on=act();if(spinning||on.length<2||allGiven())return;const T=aPot();let r=Math.random()*T,w=0;
+ for(;w<on.length-1;w++){if((r-=stake(on[w].p))<0)break}
+ let a0=0;for(let i=0;i<w;i++)a0+=stake(on[i].p)/T*360;
+ const W=on[w],sw=stake(W.p)/T*360,t=a0+sw*(0.15+Math.random()*0.7),from=a.rot,to=360*Math.ceil((from+1800+t)/360)-t,put=stake(W.p),odds=(put/T*100).toFixed(1);
+ const land=()=>{a.rot=to%360;spinning=false;lastTick=null;SFX.win();
+  on.forEach(o=>{o.p.bank-=(+o.p.extra||0)});const N=nextP();a.n=N;(W.p.prizes=W.p.prizes||[]).push(N);on.forEach(o=>o.p.extra=0);a.win=W.i;
+  $("aResult").innerHTML=`<h2>${esc(W.p.name)} wins ${pCat(N)?esc(pCat(N).c)+": "+pCat(N).i.length+" item"+(pCat(N).i.length===1?"":"s"):"Prize "+N}</h2>`;$("aResult").hidden=false;
+  a.log.unshift(`<b style="color:${col(W.i)}">${esc(W.p.name)}</b> won ${pCat(N)?esc(pCat(N).c)+" ("+pCat(N).i.length+" item"+(pCat(N).i.length===1?"":"s")+")":"Prize "+N} with ${odds}% odds (${money(put)} in). Banks: ${aAll().map(p=>esc(p.name)+" "+money(p.bank)).join(", ")}.`);a.log.length=Math.min(a.log.length,30);renderAu()};
+ spinning=true;a.win=-1;$("aResult").hidden=true;updAu();
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){a.rot=to;return land()}
+ const dur=5200,st=performance.now(),step=now=>{const k=Math.min(1,(now-st)/dur),e=1-(1-k)**4;a.rot=from+(to-from)*e;drawW();{const ang=((-a.rot)%360+360)%360;let acc=0,ix=0;for(;ix<on.length;ix++){acc+=stake(on[ix].p)/T*360;if(ang<acc)break}tickAt(ix)}k<1?requestAnimationFrame(step):land()};requestAnimationFrame(step);
+};
+function drawW(){
+ const c=$("wheel"),d=devicePixelRatio||1,s=c.clientWidth;if(!s||!S||!S.au)return;
+ c.width=c.height=Math.round(s*d);const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);
+ const Rr=s/2-6,on=act(),T=aPot();x.translate(s/2,s/2);let a0=0;x.save();x.rotate(A().rot*Math.PI/180);
+ on.forEach(({p,i})=>{const sw=stake(p)/T*360,st=(a0-90)*Math.PI/180,en=(a0+sw-90)*Math.PI/180;
+  x.beginPath();x.moveTo(0,0);x.arc(0,0,Rr,st,en);x.closePath();x.fillStyle=col(i);x.fill();x.strokeStyle="#000";x.lineWidth=on.length>12?1.5:3;x.stroke();
+  if(sw>7){const m=(st+en)/2,f=Math.max(11,Math.min(s/26,sw*0.9*s/600));x.save();x.rotate(m);x.textAlign="right";x.textBaseline="middle";x.fillStyle="#0b0f2a";x.font=`700 ${f}px Oswald,sans-serif`;x.fillText(`${p.name.slice(0,12)} ${Math.round(sw/3.6)}%`,Rr-12,0);x.restore()}
+  a0+=sw});
+ x.restore();x.beginPath();x.arc(0,0,Rr,0,7);x.lineWidth=6;x.strokeStyle="#000";x.stroke();
+ x.beginPath();x.arc(0,0,Rr*0.16,0,7);x.fillStyle="#0a1fb0";x.fill();x.lineWidth=4;x.strokeStyle="#ffcc33";x.stroke();
+}
+const wheelRO=new ResizeObserver(drawW);wheelRO.observe($("wheel"));
+document.fonts?.ready.then(()=>{drawW();drawCap()});
+// ---- Sound effects (all original, made with Web Audio) ----
+let TH=null;try{TH=new Audio("think.mp3");TH.preload="auto"}catch(e){}
+const SFX=(()=>{let ctx=null,on=true,th=null,an=null,dadT=null;
+ try{on=localStorage.getItem("ckt-sound")!=="off"}catch(e){}
+ const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{ctx=new A()}catch(e){return null}}if(ctx.state==="suspended")ctx.resume();return ctx};
+ const N=m=>440*2**((m-69)/12);
+ function tone(f,t0,d,o={}){const c=ac();if(!c||!on)return;const{type="sine",vol=.2,glide=0,dest=c.destination}=o;const os=c.createOscillator(),g=c.createGain();os.type=type;os.frequency.setValueAtTime(f,t0);if(glide)os.frequency.exponentialRampToValueAtTime(glide,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);os.connect(g).connect(dest);os.start(t0);os.stop(t0+d+.05)}
+ function noise(t0,d,vol=.2,hp=1000,dest){const c=ac();if(!c||!on)return;const b=c.createBuffer(1,Math.max(1,c.sampleRate*d|0),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const sr=c.createBufferSource();sr.buffer=b;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);sr.connect(f).connect(g).connect(dest||c.destination);sr.start(t0)}
+ const now=()=>{const c=ac();return c?c.currentTime:0};
+ const api={
+  get on(){return on},
+  set(v){on=v;try{localStorage.setItem("ckt-sound",v?"on":"off")}catch(e){}if(!v){api.stopThink();api.stopAnthem();api.hush()}},
+  unlock(){ac()},
+  tick(){const t=now();tone(340,t,.06,{type:"triangle",vol:.22,glide:180});tone(170,t,.05,{type:"square",vol:.04});noise(t,.025,.06,500)},
+  correct(){const t=now();[[81,0],[88,.11]].forEach(([m,o])=>{tone(N(m),t+o,.5,{type:"triangle",vol:.2});tone(N(m+12),t+o,.35,{vol:.06})})},
+  wrong(){const t=now();tone(233,t,.28,{type:"sawtooth",vol:.09,glide:207});tone(175,t+.3,.55,{type:"sawtooth",vol:.1,glide:110});tone(117,t,.85,{type:"square",vol:.04})},
+  anthem(){api.stopAnthem();const c=ac();if(!c||!on)return;const g=c.createGain();g.gain.value=1;g.connect(c.destination);an={g};
+   const t0=c.currentTime+.05;let t=t0;
+   [[67,.16],[72,.16],[76,.16],[79,.4],[76,.16],[79,.6]].forEach(([m,d])=>{tone(N(m),t,d,{type:"sawtooth",vol:.05,dest:g});tone(N(m),t,d,{type:"triangle",vol:.12,dest:g});t+=d});
+   t+=.15;const E=.2,mel=[[72,1],[72,1],[74,1],[76,1],[72,1],[76,1],[74,1],[67,1],[72,1],[72,1],[74,1],[76,1],[72,2],[71,2],[72,1],[72,1],[74,1],[76,1],[77,1],[76,1],[74,1],[72,1],[71,1],[67,1],[69,1],[71,1],[72,2],[72,2]];
+   const bars=[[48,55],[48,43],[48,55],[48,43],[48,55],[53,48],[43,50],[48,48]];
+   for(let rep=0;rep<2;rep++){let tt=t;mel.forEach(([m,l])=>{tone(N(m+12),tt,l*E*.9,{type:"square",vol:.06,dest:g});tone(N(m),tt,l*E*.9,{type:"triangle",vol:.14,dest:g});tt+=l*E});
+    for(let b=0;b<8;b++){const tb=t+b*4*E;tone(N(bars[b][0]),tb,E*1.6,{type:"triangle",vol:.22,dest:g});tone(N(bars[b][1]),tb+2*E,E*1.6,{type:"triangle",vol:.2,dest:g});
+     for(let k=0;k<4;k++)noise(tb+k*E+E*.5,.07,k%2?.12:.06,1800,g);noise(tb,.12,.1,900,g)}
+    t=tt}
+   tone(N(72),t,1.2,{type:"triangle",vol:.16,dest:g});tone(N(76),t,1.2,{type:"triangle",vol:.12,dest:g});tone(N(79),t,1.2,{type:"triangle",vol:.12,dest:g});tone(N(48),t,1.2,{vol:.25,dest:g});noise(t,.5,.15,700,g)},
+  stopAnthem(){if(!an)return;const{g}=an;an=null;try{g.gain.setTargetAtTime(0,ctx.currentTime,.05);setTimeout(()=>g.disconnect(),400)}catch(e){}},
+  hush(){clearTimeout(dadT);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}},
+  select(){const t=now();tone(900,t,.07,{type:"sine",vol:.2,glide:420});noise(t,.015,.08,2500)},
+  win(){const t=now();[72,76,79,84].forEach((m,i)=>tone(N(m),t+i*.09,.35,{type:"triangle",vol:.18}));tone(N(88),t+.36,.7,{type:"triangle",vol:.15});for(let i=0;i<5;i++)noise(t+.36+i*.06,.05,.05,7000)},
+  chime(){const t=now();[84,88,91,96,91,96].forEach((m,i)=>tone(N(m),t+i*.08,.6,{vol:.1}));for(let i=0;i<8;i++)noise(t+i*.07,.05,.07,6500)},
+  thud(){const t=now()+.5;tone(120,t,.6,{vol:.55,glide:38});noise(t,.3,.35,150)},
+  bugle(){const t=now();[[67,.16],[72,.16],[76,.16],[79,.4],[76,.16],[79,.8]].reduce((a,[m,d])=>{tone(N(m),t+a,d,{type:"sawtooth",vol:.06});tone(N(m),t+a,d,{type:"triangle",vol:.12});return a+d},0)},
+  dd(){const t=now();tone(N(60),t,.9,{type:"sawtooth",vol:.05,glide:N(84)});[84,88,91].forEach((m,i)=>tone(N(m),t+.85+i*.07,.6,{type:"triangle",vol:.15}))},
+  think(){api.stopThink();if(!on)return;
+   if(TH){try{TH.currentTime=0;const pr=TH.play();th={mp3:1,timer:null};TH.onended=()=>{if(th&&th.mp3)th=null;if(typeof render==="function"&&S&&S.round===R.length)render()};if(pr&&pr.catch)pr.catch(()=>{th=null;api.synthThink()});return}catch(e){}}
+   api.synthThink()},
+  synthThink(){const c=ac();if(!c||!on)return;const g=c.createGain();g.gain.value=.9;g.connect(c.destination);
+   const t0=c.currentTime+.08,B=.5,ch=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],pat=[0,2,1,3,2,1,3,2];
+   for(let bar=0;bar<15;bar++){const cd=ch[bar%4],tb=t0+bar*4*B;
+    if(bar<14){pat.forEach((ix,k)=>tone(N(cd[ix]+12),tb+k*B/2,.22,{type:"triangle",vol:.11,dest:g}));
+     [0,2].forEach(bt=>tone(N(cd[0]-12),tb+bt*B,.45,{type:"sine",vol:.22,dest:g}));}
+    else{[60,64,67,72].forEach(m=>tone(N(m),tb,1.6,{type:"triangle",vol:.09,dest:g}));tone(N(48),tb,1.6,{vol:.22,dest:g})}
+    for(let bt=0;bt<4;bt++){const tt=tb+bt*B;tone(bt%2?950:1250,tt,.04,{type:"square",vol:.035,dest:g})}}
+   const end=t0+60*B;tone(N(67),end,.25,{type:"square",vol:.08,dest:g});tone(N(60),end+.28,.5,{type:"square",vol:.08,dest:g});
+   th={g,timer:setTimeout(()=>{th=null},31500)}},
+  stopThink(){if(!th)return;if(th.mp3){th=null;try{TH.pause();TH.currentTime=0}catch(e){}return}const c=ctx,{g,timer}=th;th=null;clearTimeout(timer);try{g.gain.setTargetAtTime(0,c.currentTime,.05);setTimeout(()=>g.disconnect(),400)}catch(e){}},
+  get thinking(){return!!th}
+ };return api})();
+addEventListener("pointerdown",()=>SFX.unlock(),{once:true,capture:true});
+function sndBtn(){const b=$("sndBtn");b.textContent=SFX.on?"Sound: on":"Sound: off";b.setAttribute("aria-pressed",SFX.on)}
+$("sndBtn").onclick=()=>{SFX.set(!SFX.on);sndBtn()};sndBtn();
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsLabel(){$("fsBtn").textContent=fsEl()?"Exit full screen":"Full screen"}
+$("fsBtn").onclick=async()=>{const m=$("fsMsg");m.hidden=true;try{if(fsEl()){await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=document.documentElement,f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r)}}catch(e){m.textContent="Full screen isn't allowed here. Open the game in its own browser tab and try again, or press F11 (Control-Command-F on a Mac).";m.hidden=false;setTimeout(()=>m.hidden=true,6000)}fsLabel()};
+document.addEventListener("fullscreenchange",fsLabel);document.addEventListener("webkitfullscreenchange",fsLabel);
+let lastTick=null;function tickAt(i){if(i!==lastTick){if(lastTick!==null)SFX.tick();lastTick=i}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
