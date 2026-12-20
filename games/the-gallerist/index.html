@@ -118,7 +118,7 @@ aside h2{font-size:26px;margin-bottom:10px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 14px}
 </style>
 <style>
-main{display:flex;flex-direction:column}#v-wall{order:-1}#v-mkt,#v-exp,#v-pr,#v-lent{order:3}#v-bor{order:4}
+main{display:flex;flex-direction:column}#v-wall{order:-1}#v-mkt,#v-exp,#v-pr,#v-lent{order:3}#v-bor{order:4}#v-trade{order:2}
 .view{margin-bottom:44px}
 </style>
 <main class="wrap">
@@ -138,6 +138,13 @@ main{display:flex;flex-direction:column}#v-wall{order:-1}#v-mkt,#v-exp,#v-pr,#v-
     </div>
   </section>
 
+  <section class="view" id="v-trade" hidden>
+    <h2 class="sh">Trade block <span class="cnt" id="tbcount"></span></h2>
+    <p class="hint">Put paintings on the trade block and other galleries will send proposals at the end of each week: their art, or their art plus cash, for yours. Proposals last one week. Art you receive counts its trade value as what you paid.</p>
+    <div id="tbchips" class="tbchips"></div>
+    <div id="trades"></div>
+  </section>
+
   <section class="view" id="v-bor" hidden>
     <h2 class="sh">Borrow art from museums</h2>
     <p class="hint">Fill empty frames with famous pieces on loan from other museums. You pay a weekly fee, they draw visitors like your own art, and they go back when the loan ends. Borrowed art is not yours, so it does not count toward net worth and cannot be sold. New offers every week.</p>
@@ -153,6 +160,7 @@ main{display:flex;flex-direction:column}#v-wall{order:-1}#v-mkt,#v-exp,#v-pr,#v-
   </section>
 
   <section class="view" id="v-coll" hidden>
+    <div id="offbox"></div>
     <h2 class="sh">Storage <span class="cnt" id="stcount"></span></h2>
     <p class="hint">Paintings you own that are not on display. Hang them in the room you are viewing, or sell them to a dealer. Dealer offers change every week.</p>
     <div class="lots store" id="owned"></div>
@@ -200,6 +208,14 @@ main{display:flex;flex-direction:column}#v-wall{order:-1}#v-mkt,#v-exp,#v-pr,#v-
 .pend{position:absolute;top:45%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(#fff6d8 35%,#2b2b2b 40%)}
 .spon{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:#1b1b1e;color:#f4f1ea;font:700 clamp(9px,calc(var(--h) * .032),16px)/1 'Space Grotesk',sans-serif;padding:.45em 1em;letter-spacing:.05em;white-space:nowrap;border-radius:3px}
 .tierf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}.tierf>span{font-size:13px;color:var(--mut)}
+.end.wide{max-width:760px;max-height:calc(100vh - 32px);overflow:auto}
+.uat{background:rgba(232,163,61,.18)!important;color:#e8a33d!important}.uan{color:#e8a33d;font-size:14px;margin:0}
+.trade{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;align-items:start}
+.tside{display:flex;flex-direction:column;gap:8px}.tart{display:flex;gap:10px;align-items:center}.tart img{width:54px;height:54px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 3px var(--gold);flex:none}.tart small{display:block;color:var(--mut);font-size:13px}
+.tarrow{font-size:26px;color:var(--mut);align-self:center}.tcash{font-family:"IBM Plex Mono",monospace;color:var(--up);font-weight:600}
+.tfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+@media(max-width:640px){.trade{grid-template-columns:minmax(0,1fr)}.tarrow{justify-self:center}}
+.tbon{border-color:var(--acc)!important;color:var(--acc)!important}.tbchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tbchips button{min-height:36px;font-size:13px;padding:0 12px}
 .dmg{color:var(--dn);font-size:14px;margin:0}.dmgt{background:rgba(234,57,67,.18)!important;color:var(--dn)!important}
 .door span{position:absolute;top:calc(var(--h) * -.07);left:50%;transform:translateX(-50%);background:#1b1b1e;color:#f4f1ea;font-size:clamp(9px,calc(var(--h) * .028),14px);padding:2px 8px;border-radius:3px;white-space:nowrap;letter-spacing:.04em}
 .slot::before{content:"";position:absolute;left:50%;top:calc(var(--h) * -.14);width:calc(var(--h) * .6);height:calc(var(--h) * .6);transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,236,190,.55),transparent 62%);pointer-events:none}
@@ -482,6 +498,8 @@ th{font-weight:600;color:var(--mut);font-size:13px}
       <li>More income: sponsorships that name your main room, art classes (an upgrade), an emerging artist who gives you a painting a week, film and photo shoots, and restoring damaged auction lots to full value.</li>
       <li>My Gallery › Borrow art: rent famous pieces from other museums to fill empty frames. They draw visitors for a weekly fee, then go back.</li>
       <li>When a year ends you can keep playing into the next one with everything you have built, or start over.</li>
+      <li>After every week a report shows your profit or loss and any collector offers for your art. Some auction lots are unauthenticated: buy them cheap and pay experts to authenticate them. A genuine piece is worth far more; a forgery is worth almost nothing.</li>
+      <li>Trade block (My Gallery): list paintings and other galleries send proposals each week, offering their art or art plus cash.</li>
       <li>Sim to year end (in the header) runs every remaining week on autopilot: it sets prices, hangs and borrows art, buys bargains, sells at a profit, runs stunts and events, takes shoots and sponsors, restores damaged art, pays loans and buys affordable upgrades. Staff you have hired still cost their salaries; autopilot itself is free.</li>
       <li>Income: earn beyond tickets with a coffee shop and art store (open and upgrade them in Upgrades), memberships, private event rentals, lending stored art to museums for a weekly fee, and auctioning your own paintings.</li>
       <li>Tickets › Publicity has silly stunts (a goat, a fake robbery, a blimp) that boost tickets for a few weeks. The boost is random and some can backfire.</li>
@@ -613,11 +631,11 @@ function img(a){if(cache.has(a.id))return cache.get(a.id);const[w,h]=SH[a.sh],c=
  const u=c.toDataURL('image/jpeg',.86);cache.set(a.id,u);return u}
 
 /* ---------- economy ---------- */
-const val=a=>a.b*s.mkt[a.a].idx/a.i0*(a.ex||1)*(a.sw||1)*(a.dmg?.45:1);
+const val=a=>a.b*s.mkt[a.a].idx/a.i0*(a.ex||1)*(a.sw||1)*(a.dmg?.45:1)*(a.ua?.25:a.fake?.04:1);
 const owned=id=>s.owned.find(o=>o.id===id);
 function makeArt(ti){const a=R()*10|0,[,lo,hi]=ti!=null?TIERS[ti]:tier(),b=lo*(hi/lo)**R();
  return{id:s.next++,a,b,i0:s.mkt[a].idx,sh:pick(['p','p','l','s']),pi:R()*3|0,seed:R()*1e9|0,yr:1955+(R()*70|0),t:pick(ADJ)+' '+pick(NOUN)+(R()<.4?' No. '+(2+(R()*14|0)):'')}}
-const mkLot=ti=>({art:(a=>{if(R()<.15)a.dmg=1;return a})(makeArt(ti)),nz:Math.exp(gauss()*.24),ap:1+(R()-.5)*.08,appr:false,sold:null,ti});
+const mkLot=ti=>({art:(a=>{const r=R();if(r<.12){a.ua=1;a.real=R()<.35;a.b*=1.5+R()*2.5;a.t='“'+a.t+'”'}else if(r<.27)a.dmg=1;return a})(makeArt(ti)),nz:Math.exp(gauss()*.24),ap:1+(R()-.5)*.08,appr:false,sold:null,ti});
 const mkList=ti=>{const art=makeArt(ti);return{art,ask:nice(val(art)*(.82+R()*.5)),ap:1+(R()-.5)*.08,appr:false,ti}};
 const maxTier=()=>TIERS.indexOf(tier());
 function viewKey(){const m=maxTier();if(s.bf==null)s.bf=m;if(s.bf!=='all'&&s.bf>m)s.bf=m;return s.bf}
@@ -705,7 +723,7 @@ function endDay(){
  if((s.day-1)%13===0){const q=(s.day-1)/13,nw=netWorth(),st0=s.qStart??START,qh=s.hist.filter(h=>Math.ceil(h.d/13)===q);
   s.qrep={q,st0,nw,vis:qh.reduce((t,h)=>t+h.v,0),tp:qh.reduce((t,h)=>t+h.n,0)};s.qStart=nw}
  if(s.day>yearEnd()){s.over=true;s.lots=[];if(!simming){render();showEnd()}return}
- genLots();staffPost(sr);if(sr.length){s.stlog.unshift({d:s.day-1,items:sr});s.stlog=s.stlog.slice(0,8)}render();if(s.qrep)showQ();toast(`${ql(s.day)}.${sr.length?` Your staff did ${sr.length} job${sr.length>1?'s':''}${sal?` (payroll ${fmt(sal)})`:''}.`:''} ${hung.length?`Wall value ${wallMove>=0?'up':'down'} ${fmt(Math.abs(wallMove))}. `:''}${vis.toLocaleString('en-US')} visitor${vis===1?'':'s'}${s.gals.length>1?` across ${s.gals.length} galleries`:` at ${fmt(s.gals[0].price)}`} brought in ${fmt(tickets)}${boost?` (publicity ${pct(boost)})`:''}, upkeep ${fmt(up)}.${extra?` Other income ${fmt(extra)}.`:''} New lots are on the block.${lmsg}`);
+ genLots();staffPost(sr);if(sr.length){s.stlog.unshift({d:s.day-1,items:sr});s.stlog=s.stlog.slice(0,8)}render();if(!simming)showWeek(preNW,tickets,extra,up,spent,sr);0&&toast(`${ql(s.day)}.${sr.length?` Your staff did ${sr.length} job${sr.length>1?'s':''}${sal?` (payroll ${fmt(sal)})`:''}.`:''} ${hung.length?`Wall value ${wallMove>=0?'up':'down'} ${fmt(Math.abs(wallMove))}. `:''}${vis.toLocaleString('en-US')} visitor${vis===1?'':'s'}${s.gals.length>1?` across ${s.gals.length} galleries`:` at ${fmt(s.gals[0].price)}`} brought in ${fmt(tickets)}${boost?` (publicity ${pct(boost)})`:''}, upkeep ${fmt(up)}.${extra?` Other income ${fmt(extra)}.`:''} New lots are on the block.${lmsg}`);
 }
 
 /* ---------- live auction ---------- */
@@ -768,17 +786,17 @@ function render(){if(simming)return;
  if(nw>=GOAL&&!s.won){s.won=true;setTimeout(()=>showEnd(true),400)}
  $('#endday').textContent=s.day>=yearEnd()?'Close the year':s.day%13===0?`End Q${((s.day/13-1)%4)+1}`:'End week';$('#s-yl').textContent=`Year ${YW[(s.yr||1)-1]||s.yr}`;
  document.querySelectorAll('nav .navrow button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));renderSub();
- const show={buy:['floor','mkt'],gal:['wall','coll','lent','bor'],tix:['tix','pr'],upg:['upg','exp'],staff:['staff'],inc:['inc'],don:['don'],loan:['loan'],me:['me'],help:['help']}[tab]||[];
- ['floor','coll','wall','lent','bor','tix','mkt','exp','upg','staff','inc','pr','don','loan','me','help'].forEach(v=>$('#v-'+v).hidden=!show.includes(v));
+ const show={buy:['floor','mkt'],gal:['wall','trade','coll','lent','bor'],tix:['tix','pr'],upg:['upg','exp'],staff:['staff'],inc:['inc'],don:['don'],loan:['loan'],me:['me'],help:['help']}[tab]||[];
+ ['floor','coll','wall','trade','lent','bor','tix','mkt','exp','upg','staff','inc','pr','don','loan','me','help'].forEach(v=>$('#v-'+v).hidden=!show.includes(v));
 
  const open=s.lots.filter(l=>!l.sold).length;
  {const m=maxTier(),sh=n=>n>=1e6?(+(n/1e6).toFixed(1))+'M':(+(n/1e3).toFixed(1))+'k',lab=i=>`$${sh(TIERS[i][1])}–${sh(TIERS[i][2])}`;
   $('#tierf').innerHTML=Array.from({length:m+1},(_,i)=>`<button data-act="tierf" data-k="${i}" aria-pressed="${s.bf===i}">${lab(i)}</button>`).join('')+`<button data-act="tierf" data-k="all" aria-pressed="${s.bf==='all'}">All ranges</button>`}
  $('#floorhint').textContent=s.over?'The year is over.':open?`${open} of ${s.lots.length} lots still open this week. Unsold lots leave when you end the week.`:'All lots are done this week. End the week for a fresh catalogue.';
  $('#lots').innerHTML=s.lots.map((l,i)=>{const a=l.art,A=ARTISTS[a.a],[lo,hi]=est(l);
-  return `<article class="lot"><span class="lotnum">Lot ${i+1} · <span class="tag">${STYLE[A.st]}</span></span>
+  return `<article class="lot"><span class="lotnum">Lot ${i+1} · <span class="tag">${STYLE[A.st]}</span>${a.ua?' <span class="tag uat">Unauthenticated</span>':''}</span>
   <div class="frame" data-act="lview" data-i="${i}" title="View artwork"><img src="${img(a)}" alt="${a.t}"></div><h3>${a.t}</h3><p class="by">${A.n}, ${a.yr}</p>
-  <p class="est">Estimate <b>${fmt(lo)} – ${fmt(hi)}</b></p>${a.dmg?`<p class="dmg">Damaged · needs restoration. Worth about ${fmt(val(a)/.45)} once restored.</p>`:''}
+  <p class="est">Estimate <b>${fmt(lo)} – ${fmt(hi)}</b></p>${a.ua?`<p class="uan">Attributed to ${A.n}, but unverified. If it is genuine it could be worth about ${fmt(val(a)*4)}; if it is a forgery, almost nothing.</p>`:''}${a.dmg?`<p class="dmg">Damaged · needs restoration. Worth about ${fmt(val(a)/.45)} once restored.</p>`:''}
   ${l.appr||l.sold?`<p>Appraisal <b>${fmt(val(a)*l.ap*.94)} – ${fmt(val(a)*l.ap*1.06)}</b></p>`:''}
   ${l.sold?`<p class="sold">${l.sold.to?`Sold to <b>${l.sold.to==='you'?'you':l.sold.to}</b> for ${fmt(l.sold.price)}`:'Passed, no bids'}<br>Market value was ${fmt(val(a))}</p>`:
   `<div class="acts">${l.appr?'':`<button class="ghost" data-act="appr" data-i="${i}" ${s.cash<apFee(l)?'disabled':''}>Appraise ${fmt(apFee(l))}</button>`}<button data-act="live" data-i="${i}">Enter bidding</button></div>`}</article>`}).join('')||'<div class="empty">No lots. Start a new year to play again.</div>';
@@ -788,12 +806,14 @@ function render(){if(simming)return;
   const gt=$('#gtick');gt.textContent=`GLRY ${ytd>=0?'▲':'▼'} ${pct(ytd)}`;gt.className='gt mono'+(ytd<0?' dn':'');
   $('#nwspark').innerHTML=sparkPath([...(s.nwh||[]),netWorth()])}
  $('#news').innerHTML=s.news.map(t=>`<p>${t}</p>`).join('');
+ {const blk=s.owned.filter(o=>o.tb);$('#tbcount').textContent=(s.trades||[]).length?`(${s.trades.length} proposal${s.trades.length>1?'s':''})`:'';$('#tbchips').innerHTML=blk.map(o=>`<button class="ghost tbon" data-act="tbtog" data-id="${o.id}">${o.t} ✕</button>`).join('');$('#trades').innerHTML=tradeHTML()}
+ $('#offbox').innerHTML=(s.colOff||[]).filter(f=>owned(f.id)).length?`<h2 class="sh">Offers for your art</h2><p class="hint">Collectors want to buy these pieces. Offers last until the end of the week.</p><div class="onshow" style="margin-bottom:28px">${offersHTML()}</div>`:'';
  const stored=s.owned.filter(o=>!allHung().includes(o.id)&&!o.loan);$('#stcount').textContent=stored.length?`(${stored.length})`:'';
  $('#owned').innerHTML=stored.map(o=>{const v=val(o),d=v-o.paid,A=ARTISTS[o.a],hung=false,hg=null;
-  return `<article class="lot"><span class="lotnum">${o.starter?"Starter painting":o.fromArtist?"From your signed artist":"Bought "+ql(o.day)}${o.dmg?` · <span class="tag dmgt">${o.rest?"Being restored":"Damaged"}</span>`:""}${hung?` · <span class="tag">In ${esc(hg.name)}</span>`:''}</span><div class="frame" data-act="oview" data-id="${o.id}" title="View artwork"><img src="${img(o)}" alt="${o.t}"></div>
+  return `<article class="lot"><span class="lotnum">${o.starter?"Starter painting":o.fromArtist?"From your signed artist":"Bought "+ql(o.day)}${o.ua?` · <span class="tag uat">${o.authAt?"Being authenticated":"Unauthenticated"}</span>`:o.fake?` · <span class="tag dmgt">Forgery</span>`:""}${o.dmg?` · <span class="tag dmgt">${o.rest?"Being restored":"Damaged"}</span>`:""}${hung?` · <span class="tag">In ${esc(hg.name)}</span>`:''}</span><div class="frame" data-act="oview" data-id="${o.id}" title="View artwork"><img src="${img(o)}" alt="${o.t}"></div>
   <h3>${o.t}</h3><p class="by">${A.n}, ${o.yr}</p><p>${o.bor?'<b>Borrowed</b>, not yours to sell':o.starter?'<b>Starter painting</b> (a gift)':o.fromArtist?`<b>Gift</b> from ${o.fromArtist}`:o.donor?`<b>Donated</b> by ${o.donor}`:`Paid <b>${fmt(o.paid)}</b>`}</p><p>Market value <b>${fmt(v)}</b> <span class="${d>=0?'up':'dn'}">${d>=0?'+':''}${fmt(d)}</span>${o.dch!=null?` <span class="tag">${o.dch>=0?'▲':'▼'} ${pct(o.dch)} in the gallery</span>`:''}</p>
   <p>Dealer offer <b>${fmt(v*o.off)}</b> <span class="${v*o.off-o.paid>=0?'up':'dn'}">(${v*o.off-o.paid>=0?'profit':'loss'} ${fmt(Math.abs(v*o.off-o.paid))})</span></p>
-  ${o.bor?`<p class="sold">Borrowed from ${o.bor.m}. Returns in ${o.bor.until-s.day} week${o.bor.until-s.day===1?'':'s'} · fee ${fmt(o.bor.fee)}/week.</p><div class="acts"><button data-act="hang" data-id="${o.id}">Hang</button><button class="ghost" data-act="bret" data-id="${o.id}">Return early</button></div>`:o.cons?`<p class="sold">Up for auction at the end of this week. Expected around ${fmt(v)}, minus a 10% seller's fee.</p><div class="acts"><button class="ghost" data-act="uncons" data-id="${o.id}">Withdraw from auction</button></div>`:`<div class="acts"><button class="ghost" data-act="${hung?'down':'hang'}" data-id="${o.id}">${hung?'Take down':'Hang'}</button><button data-act="sell" data-id="${o.id}">Sell ${fmt(v*o.off)}</button><button class="ghost" data-act="lend" data-id="${o.id}">Lend · ${fmt(v*(o.lr||.015))}/wk</button><button class="ghost" data-act="cons" data-id="${o.id}">Auction it</button>${o.dmg&&!o.rest?`<button data-act="restore" data-id="${o.id}" ${s.cash<restCost(o)?'disabled':''}>Restore · ${fmt(restCost(o))} (3 weeks)</button>`:''}${o.rest?`<p class="lotnum" style="flex-basis:100%;margin:0">Restoration finishes in ${Math.max(0,o.rest-s.day)} week${o.rest-s.day===1?'':'s'}. Then it is worth about ${fmt(val(o)/.45)}.</p>`:''}</div>`}</article>`}).join('')||(s.owned.length?'<div class="empty">Storage is empty. Everything you own is on display.</div>':'<div class="empty">Nothing yet. Win a lot in Buy Art.</div>');
+  ${o.bor?`<p class="sold">Borrowed from ${o.bor.m}. Returns in ${o.bor.until-s.day} week${o.bor.until-s.day===1?'':'s'} · fee ${fmt(o.bor.fee)}/week.</p><div class="acts"><button data-act="hang" data-id="${o.id}">Hang</button><button class="ghost" data-act="bret" data-id="${o.id}">Return early</button></div>`:o.cons?`<p class="sold">Up for auction at the end of this week. Expected around ${fmt(v)}, minus a 10% seller's fee.</p><div class="acts"><button class="ghost" data-act="uncons" data-id="${o.id}">Withdraw from auction</button></div>`:`<div class="acts"><button class="ghost" data-act="${hung?'down':'hang'}" data-id="${o.id}">${hung?'Take down':'Hang'}</button><button data-act="sell" data-id="${o.id}">Sell ${fmt(v*o.off)}</button><button class="ghost" data-act="lend" data-id="${o.id}">Lend · ${fmt(v*(o.lr||.015))}/wk</button><button class="ghost" data-act="cons" data-id="${o.id}">Auction it</button><button class="ghost${o.tb?' tbon':''}" data-act="tbtog" data-id="${o.id}">${o.tb?'On trade block ✓':'Trade block'}</button>${o.ua&&!o.authAt?`<button data-act="auth" data-id="${o.id}" ${s.cash<authCost(o)?'disabled':''}>Authenticate · ${fmt(authCost(o))} (2 weeks)</button>`:''}${o.ua&&o.authAt?`<p class="lotnum" style="flex-basis:100%;margin:0">Experts report back in ${Math.max(0,o.authAt-s.day)} week${o.authAt-s.day===1?'':'s'}.</p>`:''}${o.dmg&&!o.rest?`<button data-act="restore" data-id="${o.id}" ${s.cash<restCost(o)?'disabled':''}>Restore · ${fmt(restCost(o))} (3 weeks)</button>`:''}${o.rest?`<p class="lotnum" style="flex-basis:100%;margin:0">Restoration finishes in ${Math.max(0,o.rest-s.day)} week${o.rest-s.day===1?'':'s'}. Then it is worth about ${fmt(val(o)/.45)}.</p>`:''}</div>`}</article>`}).join('')||(s.owned.length?'<div class="empty">Storage is empty. Everything you own is on display.</div>':'<div class="empty">Nothing yet. Win a lot in Buy Art.</div>');
  fitWall();const v=V(),nr=slots()/PERROOM;curRoom=Math.min(curRoom,nr-1);
  const hung=G().wall.map(owned),hv=hung.reduce((t,o)=>t+(o?val(o):0),0),hn=hung.filter(Boolean).length,tt=demand(G().price).rev;
  const mv=hung.reduce((t,o)=>t+(o&&o.dch!=null?val(o)-val(o)/(1+o.dch):0),0),anyMv=hung.some(o=>o&&o.dch!=null);
@@ -808,7 +828,7 @@ function render(){if(simming)return;
  if(shopView){$('#showhead').textContent='Shop & Café';$('#showcnt').textContent='No art in this room';const f=demand(G().price,1,G());
   $('#onshow').innerHTML=[['cafe','Coffee shop',cafeSpend],['shop','Art store',storeSpend],['merch','Merch stand',merchSpend],['class','Art classes',null]].map(([k,n,fn])=>lvl(G(),k)?`<div class="srow"><span class="n"></span><span></span><span><b>${n}</b><small>Level ${lvl(G(),k)} · ${fn?'about '+fmt(fn(G()))+' per visitor':'a set amount each week'}</small></span><span style="text-align:right"><b>${fmt(fn?f.vis*fn(G()):classIncome(G()))}</b><small>expected this week</small></span><span class="sacts"><button class="ghost" data-tab="biz" data-sub="upg">Upgrade</button></span></div>`:`<div class="srow empty1"><span class="n"></span><span class="mut">No ${n.toLowerCase()} yet</span><button class="ghost" data-tab="biz" data-sub="upg">Open one</button></div>`).join('')}else
  {const rs=curRoom*PERROOM,rl=nr>1?(curRoom<v.rooms?'Room '+(curRoom+1):'Annex '+(curRoom-v.rooms+1)):'the gallery',rh=hung.slice(rs,rs+PERROOM);$('#showhead').textContent=`On display in ${rl}`;$('#showcnt').textContent=`${rh.filter(Boolean).length} of ${PERROOM} frames`;
- $('#onshow').innerHTML=rh.map((o,j)=>{const i=rs+j;return o?`<div class="srow"><span class="n">${i+1}</span><img class="sthumb" src="${img(o)}" alt="" data-act="oview" data-id="${o.id}"><span><b>${o.t}</b><small>${ARTISTS[o.a].n}, ${o.yr} · paid ${fmt(o.paid)} · tickets ${fmt(tix(o))}/week</small></span><span style="text-align:right"><b>${fmt(val(o))}</b>${gainTag(o)}<small class="${o.dch==null?'':o.dch>=0?'up':'dn'}">${o.dch==null?'new on display':(o.dch>=0?'▲ ':'▼ ')+pct(o.dch)+' last week'}</small></span><span class="sacts"><button class="ghost" data-act="down" data-id="${o.id}">Take down</button>${o.bor?`<span class="tag">On loan from ${o.bor.m}</span>`:`<button data-act="sell" data-id="${o.id}">Sell ${fmt(val(o)*o.off)}</button>`}</span></div>`:`<div class="srow empty1"><span class="n">${i+1}</span><span class="mut">Empty frame</span><button class="ghost" data-act="pick" data-k="${i}">Hang a painting</button></div>`}).join('')}
+ $('#onshow').innerHTML=rh.map((o,j)=>{const i=rs+j;return o?`<div class="srow"><span class="n">${i+1}</span><img class="sthumb" src="${img(o)}" alt="" data-act="oview" data-id="${o.id}"><span><b>${o.t}</b><small>${ARTISTS[o.a].n}, ${o.yr} · paid ${fmt(o.paid)} · tickets ${fmt(tix(o))}/week</small></span><span style="text-align:right"><b>${fmt(val(o))}</b>${gainTag(o)}<small class="${o.dch==null?'':o.dch>=0?'up':'dn'}">${o.dch==null?'new on display':(o.dch>=0?'▲ ':'▼ ')+pct(o.dch)+' last week'}</small></span><span class="sacts"><button class="ghost" data-act="down" data-id="${o.id}">Take down</button>${o.bor?`<span class="tag">On loan from ${o.bor.m}</span>`:`<button class="ghost${o.tb?' tbon':''}" data-act="tbtog" data-id="${o.id}">${o.tb?'Trade block ✓':'Trade block'}</button><button data-act="sell" data-id="${o.id}">Sell ${fmt(val(o)*o.off)}</button>`}</span></div>`:`<div class="srow empty1"><span class="n">${i+1}</span><span class="mut">Empty frame</span><button class="ghost" data-act="pick" data-k="${i}">Hang a painting</button></div>`}).join('')}
  $('#mkl').innerHTML=s.mkl.map((m,i)=>{const a=m.art,A=ARTISTS[a.a];return `<article class="lot"><span class="lotnum">Dealer listing · <span class="tag">${STYLE[A.st]}</span></span>
   <div class="frame" data-act="mview" data-i="${i}" title="View artwork"><img src="${img(a)}" alt="${a.t}"></div><h3>${a.t}</h3><p class="by">${A.n}, ${a.yr}</p>
   <p class="est">Asking <b>${fmt(m.ask)}</b></p>${m.appr?`<p>Appraisal <b>${fmt(val(a)*m.ap*.94)} – ${fmt(val(a)*m.ap*1.06)}</b></p>`:''}
@@ -978,6 +998,7 @@ function staffPre(sr){
  return payroll()+(s.emerg?stipend():0)}
 function staffAcct(sr){if(!hired('acct'))return;s.loans.filter(l=>l.due<=s.day).forEach(l=>{if(s.cash>=l.bal){s.cash-=l.bal;sr.push(`Mr. Figgis paid off your ${l.n} loan (${fmt(l.bal)}).`);s.llog.unshift(`${ql(s.day)}: your accountant paid off the ${l.n} loan.`);l.bal=0}else sr.push(`Mr. Figgis couldn't cover your ${l.n} loan. Raise cash fast!`)});s.loans=s.loans.filter(l=>l.bal>0)}
 function staffPost(sr){
+ s.owned.forEach(o=>{if(o.ua&&o.authAt&&s.day>=o.authAt){const before=val(o);o.ua=0;o.authAt=0;if(o.real){o.t=o.t.replace(/[“”]/g,'');sr.push(`AUTHENTIC! "${o.t}" is a genuine ${ARTISTS[o.a].n}. Value jumped from ${fmt(before)} to ${fmt(val(o))}.`)}else{o.fake=1;sr.push(`FORGERY. "${o.t}" is a fake. Value dropped from ${fmt(before)} to ${fmt(val(o))}.`)}}});
  returnBorrowed(sr);
  emergWeek(sr);weeklyOffers();
  s.owned.forEach(o=>{if(o.rest&&s.day>=o.rest){o.dmg=0;o.rest=0;sr.push(`"${o.t}" is fully restored and back to full value.`)}});
@@ -1011,7 +1032,21 @@ const EMNAMES=['Nova Reyes','Kip Adeyemi','Lumi Sato','Otis Vance','Bea Moreau',
 const restCost=o=>Math.round(val(o)/.45*.15);
 function borrowOffers(){s.bOff=Array.from({length:3},()=>{const a=makeArt();a.b*=1.6+R()*1.4;a.dmg=0;return{art:a,m:pick(MUSEUMS),weeks:pick([6,8,10,13])}})}
 function returnBorrowed(sr){s.owned.filter(o=>o.bor&&s.day>=o.bor.until).forEach(o=>{unhang(o.id);s.owned=s.owned.filter(x=>x!==o);sr.push(`"${o.t}" went back to ${o.bor.m}.`)})}
-function weeklyOffers(){borrowOffers();const g=G(),lastV=(s.hist[s.hist.length-1]||{}).v||0;
+function collectorOffers(){const pool=s.owned.filter(o=>!o.bor&&!o.loan&&!o.cons&&!o.authAt);s.colOff=pool.sort(()=>R()-.5).slice(0,3).map(o=>({id:o.id,who:pick(['Countess Fizzwinkle','Barnaby Moneybags III','a hedge fund manager','a museum in Dubai','Baron von Monocle','a pop star','a tech billionaire','an anonymous phone bidder']),price:nice(val(o)*(.85+R()*.5))}))}
+const GALS=['Galerie Moreau','The Hendricks Collection','Sakura Contemporary','Northside Arts','Museo Luz','The Velvet Room','Atlas Fine Art','Kunsthaus Brandt','Harbor Street Gallery','The Okafor Foundation'];
+const tbOK=o=>o&&!o.bor&&!o.loan&&!o.cons&&!o.authAt;
+function tradeOffers(){const blk=s.owned.filter(o=>o.tb&&tbOK(o));s.trades=[];
+ blk.forEach(o=>{const n=R()<.5?2:1;for(let k=0;k<n&&s.trades.length<6;k++){if(R()<.25)continue;const v=val(o),tot=v*(.8+R()*.5),withCash=R()<.5,artShare=withCash?.55+R()*.35:1,pieces=R()<.4?2:1,arts=[];
+  for(let j=0;j<pieces;j++){const a=makeArt();a.b=tot*artShare/pieces*(.8+R()*.4);a.dmg=0;arts.push(a)}
+  const cash=withCash?nice(Math.max(0,tot-arts.reduce((t,a)=>t+val(a),0))):0;s.trades.push({id:s.next++,want:o.id,from:pick(GALS),arts,cash})}})}
+function tradeHTML(){const T=(s.trades||[]).filter(p=>owned(p.want));if(!T.length)return `<p class="hint">${s.owned.some(o=>o.tb)?'No proposals yet. Galleries send new trades at the end of each week.':'Nothing on the trade block. Tap "Trade block" on any painting below to invite offers.'}</p>`;
+ return T.map(p=>{const o=owned(p.want),mine=val(o),theirs=p.arts.reduce((t,a)=>t+val(a),0)+p.cash,d=theirs-mine;
+  return `<div class="trade"><div class="tside"><span class="lotnum">You give</span><div class="tart"><img src="${img(o)}" alt="" data-act="oview" data-id="${o.id}"><span><b>${o.t}</b><small>${ARTISTS[o.a].n} · worth ${fmt(mine)}</small></span></div></div>
+  <div class="tarrow">⇄</div><div class="tside"><span class="lotnum">${esc(p.from)} gives</span>${p.arts.map(a=>`<div class="tart"><img src="${img(a)}" alt=""><span><b>${a.t}</b><small>${ARTISTS[a.a].n} · worth ${fmt(val(a))}</small></span></div>`).join('')}${p.cash?`<div class="tcash">+ ${fmt(p.cash)} cash</div>`:''}</div>
+  <div class="tfoot"><span>Total offered <b>${fmt(theirs)}</b> · <b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${fmt(d)}</b> vs. your piece</span><span class="sacts"><button data-act="tacc" data-id="${p.id}">Accept trade</button><button class="ghost" data-act="tdec" data-id="${p.id}">Decline</button></span></div></div>`}).join('')}
+function doTrade(p){const o=owned(p.want);if(!o)return;unhang(o.id);s.owned=s.owned.filter(x=>x!==o);p.arts.forEach(a=>s.owned.push({...a,paid:Math.round(val(a)),day:s.day,off:.86+R()*.16,ex:1,via:p.from}));s.cash+=p.cash;s.trades=s.trades.filter(x=>x.want!==o.id);
+ s.inclog.unshift(`${ql(s.day)}: traded "${o.t}" to ${esc(p.from)} for ${p.arts.map(a=>'"'+a.t+'"').join(' and ')}${p.cash?' plus '+fmt(p.cash):''}.`)}
+function weeklyOffers(){borrowOffers();collectorOffers();tradeOffers();const g=G(),lastV=(s.hist[s.hist.length-1]||{}).v||0;
  if(!s.spon)s.spOff=Array.from({length:2},()=>({n:pick(SPONSORS),fee:Math.round((lastV*.3+250*vScale(g))*(.8+R()*.5)),weeks:8+(R()*6|0)}));else s.spOff=[];
  s.film=R()<.3?{n:pick(SHOOTS),fee:nice(3000*vScale(g)*(1+allHung().map(owned).filter(Boolean).reduce((t,o)=>t+val(o),0)/2e6)*(.7+R()*.6))}:null;
  if(!s.emerg&&!s.emCand)s.emCand={n:pick(EMNAMES),st:pick(Object.keys(STYLE)),pal:[R()*10|0,R()*10|0,R()*10|0]}}
@@ -1055,7 +1090,7 @@ function renderInc(){const g=G(),li=s.lastInc||{},f=demand(g.price,1,g),fv=f.vis
  $('#inclog').innerHTML=s.inclog.map(m=>`<p>${m}</p>`).join('')||'<p>No income events yet.</p>'}
 function renderSub(){const c=(n)=>n?`<span class="c">${n}</span>`:'',stored=s.owned.filter(o=>!allHung().includes(o.id)&&!o.loan).length,hn=G().wall.filter(Boolean).length,open=s.lots.filter(l=>!l.sold).length;
  const B={buy:[['#v-floor','Auctions'+c(open)],['#v-mkt','Dealer listings'+c(s.mkl.length)]],
-  gal:[['#gtop','Rooms'+c(hn+' hung')],['#v-coll','Storage'+c(stored)],['#v-lent','Lent out'+c(s.owned.filter(o=>o.loan).length||'')],['#v-bor','Borrow art'+c(s.owned.filter(o=>o.bor).length||'')]],
+  gal:[['#gtop','Rooms'+c(hn+' hung')],['#v-coll','Storage'+c(stored)],['#v-lent','Lent out'+c(s.owned.filter(o=>o.loan).length||'')],['#v-bor','Borrow art'+c(s.owned.filter(o=>o.bor).length||'')],['#v-trade','Trade block'+c((s.trades||[]).length||'')]],
   tix:[['#v-tix','Pricing'],['#tkp','Weekly results'],['#v-pr','Publicity'+c(s.promos.length||'')]],
   upg:[['#v-upg','Upgrades'],['#v-exp','Gallery space']],
   staff:[['#v-staff','Hire staff'+c(STAFF.filter(x=>hired(x.id)).length||'')],['#stlog','Staff reports']],
@@ -1136,13 +1171,24 @@ function openPick(k){pickK=k;const o=owned(G().wall[k]),free=s.owned.filter(x=>!
  <div class="plist">${free.map(x=>`<div class="prow"><img src="${img(x)}" alt=""><span><b>${x.t}</b><small>${ARTISTS[x.a].n} · ${fmt(val(x))}</small></span><button data-act="hangat" data-k="${k}" data-id="${x.id}">${o?'Swap':'Hang'}</button></div>`).join('')}</div>
  <div class="btns"><button class="ghost big" data-act="closepick">Done</button></div>`;
  $('#pickov').hidden=false}
-function showQ(){if(simming){s.qrep=null;return}const r=s.qrep;s.qrep=null;const g=r.nw-r.st0;
+const authCost=o=>Math.max(500,nice(val(o)*.2));
+function offersHTML(){const L=(s.colOff||[]).filter(f=>owned(f.id));return L.length?L.map(f=>{const o=owned(f.id),v=val(o),d=f.price-v,i=s.colOff.indexOf(f);return `<div class="srow"><span class="n"></span><img class="sthumb" src="${img(o)}" alt="" data-act="oview" data-id="${o.id}"><span><b>${o.t}</b><small>${f.who} offers ${fmt(f.price)} · market value ${fmt(v)} · you paid ${fmt(o.paid||0)}</small></span><span style="text-align:right"><b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${fmt(d)}</b><small>vs. market</small></span><span class="sacts"><button data-act="acceptoff" data-i="${i}">Accept ${fmt(f.price)}</button><button class="ghost" data-act="declineoff" data-i="${i}">Decline</button></span></div>`}).join(''):'<p class="hint">No offers right now. Collectors make new offers every week.</p>'}
+function showWeek(pre,tk,ex,up,sp,sr){const nw=netWorth(),ch=nw-pre,gp=tk+ex-up-sp,other=ch-gp;
+ $('#endp').innerHTML=`<p class="lotnum">Week report · ${ql(s.day-1)}</p><h3 class="${ch>=0?'up':'dn'}">${ch>=0?'Up':'Down'} ${fmt(Math.abs(ch))} this week</h3><p class="hint" style="margin:6px 0 0">Net worth is now ${fmt(nw)}.</p>
+ <div class="fc" style="text-align:left;margin:14px 0"><div><span>Ticket sales</span><b class="up">${fmt(tk)}</b></div><div><span>Other income</span><b class="up">${fmt(ex)}</b></div>
+ <div><span>Upkeep, staff and fees</span><b class="dn">−${fmt(up)}</b></div><div><span>Publicity and events</span><b class="${sp?'dn':''}">${sp?'−':''}${fmt(sp)}</b></div>
+ <div><span>Gallery profit</span><b class="${gp>=0?'up':'dn'}">${gp>=0?'+':''}${fmt(gp)}</b></div><div><span>Art values and trades</span><b class="${other>=0?'up':'dn'}">${other>=0?'+':''}${fmt(other)}</b></div></div>
+ ${sr.length?`<div style="text-align:left;margin-bottom:12px">${sr.slice(0,6).map(x=>`<p style="margin:3px 0;font-size:14px">• ${esc(x).replace(/&quot;/g,'"')}</p>`).join('')}</div>`:''}
+ ${(s.trades||[]).length?`<h3 style="font-size:20px;text-align:left;margin:6px 0 8px">Trade proposals</h3><div id="wktrades" style="text-align:left">${tradeHTML()}</div>`:''}<h3 style="font-size:20px;text-align:left;margin:6px 0 8px">Offers for your art</h3><div class="onshow" id="wkoffers" style="text-align:left">${offersHTML()}</div>
+ <div class="btns" style="margin-top:14px"><button class="big" data-act="wkdone">${s.qrep?'See quarterly report':'Continue'}</button></div>`;
+ $('#endp').classList.add('wide');$('#endov').hidden=false}
+function showQ(){if(simming){s.qrep=null;return}$('#endp').classList.remove('wide');const r=s.qrep;s.qrep=null;const g=r.nw-r.st0;
  $('#endp').innerHTML=`<p class="lotnum">Quarterly report</p><h3>${(s.yr||1)>1||r.q>4?'Year '+Math.ceil(r.q/4)+', ':''}Q${(r.q-1)%4+1} is in the books</h3>
  <div class="fc" style="text-align:left;margin:14px 0"><div><span>Net worth at start</span><b>${fmt(r.st0)}</b></div><div><span>Net worth now</span><b>${fmt(r.nw)}</b></div>
  <div><span>Change this quarter</span><b class="${g>=0?'up':'dn'}">${g>=0?'+':''}${fmt(g)}</b></div><div><span>Gallery visitors</span><b>${r.vis.toLocaleString('en-US')}</b></div>
  <div class="big2"><span>Gallery profit this quarter</span><b class="${r.tp>=0?'up':'dn'}">${fmt(r.tp)}</b><span>${fmt(Math.max(0,GOAL-r.nw))} to go to $1 billion, with ${4-((r.q-1)%4+1)} quarter${4-((r.q-1)%4+1)===1?'':'s'} left this year.</span></div></div>
  <div class="btns"><button class="big" data-act="closeend">On to Q${r.q%4+1}</button></div>`;$('#endov').hidden=false}
-function showEnd(win){const nw=netWorth(),g=nw/START-1;
+function showEnd(win){$('#endp').classList.remove('wide');const nw=netWorth(),g=nw/START-1;
  const rank=win?'You are a billionaire!':nw>=GOAL?'Billionaire collector':nw<START?'Cautionary tale':nw<50000?'Weekend browser':nw<200000?'Savvy collector':nw<1e6?'Dealer of note':nw<1e7?'Millionaire gallerist':nw<1e8?'Art-world mogul':nw<5e8?'Nine-figure tycoon':'So close to a billion';
  $('#endp').innerHTML=`<p class="lotnum">${win?`Goal reached in ${ql(s.day)}`:`Year ${YW[(s.yr||1)-1]||s.yr} complete`}</p><h3>${rank}</h3><p>Final net worth <b>${fmt(nw)}</b> (<span class="${g>=0?'up':'dn'}">${pct(g)}</span>) with ${s.owned.length} paintings in your collection.</p><div class="btns" style="margin-top:16px">${s.over?`<button class="big" data-act="keepgo">Keep playing: year ${YW[s.yr||1]||(s.yr||1)+1}</button>`:''}<button class="${s.over?'ghost ':''}big" data-act="restart">Start over</button><button class="ghost big" data-act="closeend">${win&&!s.over?'Keep playing':'Look around'}</button></div>`;
  $('#endov').hidden=false}
@@ -1211,11 +1257,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
  else if(act==='sell'){const o=owned(id);if(!o||o.bor)return;const p=Math.round(val(o)*o.off);s.cash+=p;s.owned=s.owned.filter(x=>x.id!==id);unhang(id);render();toast(`Sold to a dealer for ${fmt(p)} (${p>=o.paid?'profit ':'loss '}${fmt(Math.abs(p-o.paid))}).`)}
  else if(act==='restart'){newGame();$('#endov').hidden=true;tab='buy';render()}
  else if(act==='closeend')$('#endov').hidden=true;
+ else if(act==='wkdone'){$('#endov').hidden=true;if(s.qrep)showQ()}
+ else if(act==='acceptoff'){const of=(s.colOff||[])[i],o=of&&owned(of.id);if(!o)return;s.cash+=of.price;unhang(o.id);s.owned=s.owned.filter(x=>x!==o);s.colOff.splice(i,1);s.inclog.unshift(`${ql(s.day)}: sold "${o.t}" to ${of.who} for ${fmt(of.price)}.`);render();if(!$('#endov').hidden&&$('#wkoffers'))$('#wkoffers').innerHTML=offersHTML();toast(`Sold "${o.t}" to ${of.who} for ${fmt(of.price)}.`)}
+ else if(act==='declineoff'){(s.colOff||[]).splice(i,1);render();if(!$('#endov').hidden&&$('#wkoffers'))$('#wkoffers').innerHTML=offersHTML()}
+ else if(act==='tbtog'){const o=owned(id);if(!tbOK(o))return;o.tb=!o.tb;if(!o.tb)s.trades=(s.trades||[]).filter(p=>p.want!==o.id);render();toast(o.tb?`"${o.t}" is on the trade block. Proposals arrive at the end of the week.`:`"${o.t}" is off the trade block.`)}
+ else if(act==='tacc'){const p=(s.trades||[]).find(x=>x.id===id);if(!p)return;doTrade(p);render();if(!$('#endov').hidden&&$('#wktrades'))$('#wktrades').innerHTML=tradeHTML();toast(`Trade done with ${p.from}!`)}
+ else if(act==='tdec'){s.trades=(s.trades||[]).filter(x=>x.id!==id);render();if(!$('#endov').hidden&&$('#wktrades'))$('#wktrades').innerHTML=tradeHTML()}
+ else if(act==='auth'){const o=owned(id);if(!o||!o.ua||o.authAt)return;const c=authCost(o);if(s.cash<c)return;s.cash-=c;o.authAt=s.day+2;render();toast(`Experts are examining "${o.t}". Results in 2 weeks.`)}
 });
 $('#endday').addEventListener('click',()=>{if(s.over){showEnd();return}endDay()});
 function autoWeek(){const g=G();g.up=g.up||{};s.evOn=true;
  if(s.film){s.filmCash=(s.filmCash||0)+s.film.fee;s.inclog.unshift(`${ql(s.day)}: autopilot accepted ${s.film.n}.`);s.film=null}
  if(!s.spon&&s.spOff&&s.spOff.length){const o=s.spOff.reduce((a,b)=>b.fee>a.fee?b:a);s.spon={n:o.n,fee:o.fee,left:o.weeks};s.spOff=[]}
+ s.owned.filter(o=>o.ua&&!o.authAt).forEach(o=>{const c=authCost(o);if(s.cash>c*3){s.cash-=c;o.authAt=s.day+2}});
+ (s.trades||[]).slice().forEach(p=>{const o=owned(p.want);if(!o)return;const th=p.arts.reduce((t,a)=>t+val(a),0)+p.cash;if(th>=val(o)*1.15)doTrade(p)});
+ (s.colOff||[]).slice().forEach(f=>{const o=owned(f.id);if(o&&f.price>val(o)*1.15&&f.price>(o.paid||0)){s.cash+=f.price;unhang(o.id);s.owned=s.owned.filter(x=>x!==o);s.colOff=s.colOff.filter(x=>x!==f)}});
  if(!s.mem.on&&s.cash>memCost()*3){s.cash-=memCost();s.mem.on=true}
  s.owned.filter(o=>o.dmg&&!o.rest&&!o.bor).forEach(o=>{const c=restCost(o);if(s.cash>c*3){s.cash-=c;o.rest=s.day+3}});
  (s.bOff||[]).slice().forEach(o=>{const w=g.wall,k=w.indexOf(null),fee=Math.round(val(o.art)*.012);if(k<0||s.cash<fee*6||tix(o.art,g)<fee*.8)return;const a=o.art;s.owned.push({...a,paid:0,day:s.day,off:1,ex:1,bor:{m:o.m,fee,until:s.day+o.weeks}});w[k]=a.id;s.bOff=s.bOff.filter(x=>x!==o)});
@@ -1246,7 +1302,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewov').hidde
 const room=$('#room'),fitRoom=()=>{const w=room.clientWidth;if(!w)return;const h=Math.min(560,Math.max(330,w*.6));room.style.setProperty('--w',w+'px');room.style.setProperty('--h',h+'px');room.style.setProperty('--d',w*.7+'px');room.style.perspective=w*.75+'px'};
 const roomObs=new ResizeObserver(fitRoom);roomObs.observe(room);
 function start(d){let saved=null;try{saved=JSON.parse(localStorage.getItem('uth-save'))}catch(e){}
- s=d&&d.s||saved;if(s&&s.v===2)s=null;if(s&&s.v===3&&!s.promos){s.promos=[];s.plog=[]}if(s&&s.v===3&&!s.loans){Object.assign(s,{loans:[],llog:[],evDay:0,slog:[],dcash:0,dart:0})}if(s&&s.v===3&&!s.hist){s.hist=[];s.spend=0;s.price=BASEP[s.venue]}if(s&&s.v===3){s.gals=[{id:0,name:'My First Gallery',venue:s.venue,wings:s.wings,vp:s.vp,wp:s.wp,wall:s.wall,price:s.price||BASEP[s.venue]}];s.cur=0;['venue','wings','vp','wp','wall','price'].forEach(k=>delete s[k]);s.me={...DEFME};s.v=4}if(!s||s.v!==4)newGame();s.gals.forEach(g=>g.up=g.up||{});s.staff=s.staff||{};s.stset=s.stset||{buyer:.25,broker:.25};s.stlog=s.stlog||[];s.mem=s.mem||{on:false,n:0};if(s.emergEnded&&!s.emerg){s.emerg=s.emergEnded;ensureEmerg();s.emerg=null}ensureEmerg();if(s.spOff===undefined)weeklyOffers();if(!s.bOff)borrowOffers();if(!s.lotsT){s.lotsT={};s.mklT={};s.bf=maxTier();s.lotsT[s.bf]=s.lots;s.mklT[s.bf]=s.mkl}ensureView();s.inclog=s.inclog||[];if(s.won&&netWorth()<GOAL)s.won=false;if(s.yStart==null){s.yStart=START;s.wStart=netWorth();if(s.qStart==null)s.qStart=START}if(s.gals.length>1){const keep=G(),gone=s.gals.filter(g=>g!==keep),cash=gone.reduce((t,g)=>t+gProp(g),0);s.cash+=cash;s.gals=[keep];s.cur=0;setTimeout(()=>toast(`You now run one gallery at a time. Your other galleries were sold for ${fmt(cash)} and their art went back to your collection.`),600)}render();if(s.over)showEnd()}
+ s=d&&d.s||saved;if(s&&s.v===2)s=null;if(s&&s.v===3&&!s.promos){s.promos=[];s.plog=[]}if(s&&s.v===3&&!s.loans){Object.assign(s,{loans:[],llog:[],evDay:0,slog:[],dcash:0,dart:0})}if(s&&s.v===3&&!s.hist){s.hist=[];s.spend=0;s.price=BASEP[s.venue]}if(s&&s.v===3){s.gals=[{id:0,name:'My First Gallery',venue:s.venue,wings:s.wings,vp:s.vp,wp:s.wp,wall:s.wall,price:s.price||BASEP[s.venue]}];s.cur=0;['venue','wings','vp','wp','wall','price'].forEach(k=>delete s[k]);s.me={...DEFME};s.v=4}if(!s||s.v!==4)newGame();s.gals.forEach(g=>g.up=g.up||{});s.staff=s.staff||{};s.stset=s.stset||{buyer:.25,broker:.25};s.stlog=s.stlog||[];s.mem=s.mem||{on:false,n:0};if(s.emergEnded&&!s.emerg){s.emerg=s.emergEnded;ensureEmerg();s.emerg=null}ensureEmerg();if(s.spOff===undefined)weeklyOffers();if(!s.bOff)borrowOffers();if(!s.colOff)collectorOffers();if(!s.trades)s.trades=[];if(!s.lotsT){s.lotsT={};s.mklT={};s.bf=maxTier();s.lotsT[s.bf]=s.lots;s.mklT[s.bf]=s.mkl}ensureView();s.inclog=s.inclog||[];if(s.won&&netWorth()<GOAL)s.won=false;if(s.yStart==null){s.yStart=START;s.wStart=netWorth();if(s.qStart==null)s.qStart=START}if(s.gals.length>1){const keep=G(),gone=s.gals.filter(g=>g!==keep),cash=gone.reduce((t,g)=>t+gProp(g),0);s.cash+=cash;s.gals=[keep];s.cur=0;setTimeout(()=>toast(`You now run one gallery at a time. Your other galleries were sold for ${fmt(cash)} and their art went back to your collection.`),600)}render();if(s.over)showEnd()}
 window.claude?.hot?.snapshot?.(()=>({s}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
