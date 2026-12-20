@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Headline desk</title>
+<meta name="claude:search" content="A newspaper headline-writing game. You read short wire stories, write a punchy headline in headlinese, and an editor grades it, adding or losing readers for your growing paper. A record board tracks the fewest headlines needed to reach each paper size, and each promotion arrives as a job-offer letter. Styled like a black-and-white broadsheet front page with a red grade stamp, readership counter and circulation chart. Similar to a newsroom simulator or copy-desk trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f1ec,#141413);--paper:light-dark(#fff,#1e1e1c);--ink:light-dark(#141414,#ecebe5);--mute:light-dark(#5d5d58,#a3a29b);--rule:light-dark(#c9c8c0,#3a3a37);--red:light-dark(#c8201a,#ff5a4f);--band:#111;--good:light-dark(#17703a,#5fd38c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:600 15px/1 "Oswald",Impact,sans-serif;letter-spacing:.02em;min-height:44px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:2px}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#f4f3ee}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 28px;padding-block:18px 16px}
+.mast{font:clamp(32px,6vw,52px)/1.05 "UnifrakturMaguntia",serif}
+.tier{font:500 14px/1.3 "Oswald",sans-serif;color:#bdbcb4;margin-top:6px}
+.circ{text-align:end}
+.circ b{display:block;font:700 clamp(34px,5vw,48px)/1 "Oswald",sans-serif}
+.circ span{font:500 14px "Oswald",sans-serif;color:#bdbcb4}
+.delta{font:700 16px "Oswald",sans-serif;margin-inline-start:8px}
+.up{color:#6fe39a}.dn{color:#ff7a70}
+.prog{height:6px;background:#333}.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .6s}
+</style>
+<header>
+  <div class="wrap">
+    <div><div class="mast" id="mast">The Pinecrest Pamphlet</div><div class="tier" id="tier">Weekly sheet · Edition 1</div></div>
+    <div class="circ"><span>Readers</span><b><span id="readers">1,200</span><span class="delta" id="delta"></span></b><span id="next">Next: Pinecrest Gazette at 2,500</span></div>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-block:24px}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}}
+.wire{background:var(--paper);border:1px solid var(--rule);padding:20px}
+.lbl{font:500 14px "Oswald",sans-serif;color:var(--mute)}
+.slug{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.slug .desk-name{font:700 14px "Oswald",sans-serif;color:var(--red)}
+#story{font-size:17px;margin:10px 0 18px}
+.field label{display:block;font:500 15px "Oswald",sans-serif;margin-bottom:6px}
+#hl{width:100%;font:500 18px/1.3 "Oswald",sans-serif;padding:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.meta .over{color:var(--red)}
+.clock{height:6px;background:var(--rule);margin-bottom:6px}.clock i{display:block;height:100%;background:var(--ink);width:100%}
+.clock.late i{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tips{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px;color:var(--mute)}
+.tips summary{cursor:pointer;font:500 15px "Oswald",sans-serif;color:var(--ink);min-height:32px}
+.tips ul{margin:8px 0 0;padding-inline-start:18px}
+.front{background:var(--paper);border:1px solid var(--rule);padding:18px 22px 22px;position:relative;overflow:hidden}
+.fmast{text-align:center;font:clamp(26px,4vw,38px)/1 "UnifrakturMaguntia",serif;border-bottom:3px double var(--ink);padding-bottom:8px}
+.fline{display:flex;justify-content:space-between;font:500 13px "Oswald",sans-serif;border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:14px;color:var(--mute)}
+#fhead{font:700 clamp(30px,4.6vw,50px)/1.05 "Oswald",Impact,sans-serif;min-height:2.1em;overflow-wrap:anywhere}
+#fhead.empty{color:var(--rule)}
+.fcols{columns:2 180px;column-rule:1px solid var(--rule);gap:22px;margin-top:14px;font-size:15px}
+.fcols p{margin:0 0 10px}
+.fcols .filler{color:var(--mute)}
+.stamp{position:absolute;right:18px;top:96px;width:112px;height:112px;border:5px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-14deg) scale(.4);opacity:0;transition:.35s cubic-bezier(.2,1.6,.4,1);background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.stamp.on{opacity:1;transform:rotate(-14deg) scale(1)}
+.stamp b{font:700 52px/1 "Oswald",sans-serif}.stamp small{font:500 12px "Oswald",sans-serif;display:block}
+</style>
+<main class="wrap desk">
+  <section class="wire" aria-label="Assignment">
+    <div class="slug"><span class="desk-name" id="deskname">City desk</span><span class="lbl" id="count">Story 1</span></div>
+    <p id="story"></p>
+    <div class="field">
+      <label for="hl">Your headline</label>
+      <input id="hl" autocomplete="off" maxlength="120" placeholder="e.g. Council OKs Bridge Fix">
+    </div>
+    <div class="meta"><span id="wc">0 words</span><span id="cc">0 / 60 characters</span></div>
+    <div class="clock" id="clock"><i id="clockbar"></i></div>
+    <div class="lbl" id="clocktxt">Deadline: 75 seconds</div>
+    <div class="btns">
+      <button id="file">File headline</button>
+      <button class="ghost" id="spike">Spike story (−readers)</button>
+    </div>
+    <details class="tips">
+      <summary>Headlinese style guide</summary>
+      <ul>
+        <li>Present tense for the past: "Owls Win Title," not "Owls Won."</li>
+        <li>"To" for the future: "Store to Close," not "Store Will Close."</li>
+        <li>Drop a, an, the, and forms of "to be."</li>
+        <li>Comma for "and": "Owls Win, End Drought."</li>
+        <li>Short, punchy verbs: OKs, eyes, slams, nabs, axes, mulls, vows.</li>
+        <li>Digits for numbers, no full stop, aim for 4 to 9 words under 60 characters.</li>
+        <li>Hit the key facts: who, what, and the number that matters.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="front" aria-label="Front page preview">
+    <div class="fmast" id="fmast">The Pinecrest Pamphlet</div>
+    <div class="fline"><span id="fed">Edition 1</span><span id="fdesk">City</span><span>Price 50¢</span></div>
+    <h2 id="fhead" class="empty">Your headline sets here</h2>
+    <div class="fcols"><p id="fbody"></p><p class="filler">Continued on Page A6. Pinecrest — Residents gathered on Tuesday as officials weighed the matter further, with more to come in later editions.</p></div>
+    <div class="stamp" id="stamp" aria-hidden="true"><div><b id="sgrade">A</b><small id="sscore">92 / 100</small></div></div>
+  </section>
+</main>
+
+<style>
+.rev{background:var(--band);color:#f4f3ee}
+.rev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:26px}
+@media(max-width:760px){.rev .wrap{grid-template-columns:minmax(0,1fr)}}
+.rev h2{font:700 clamp(26px,3.4vw,34px)/1.1 "Oswald",sans-serif}
+.rev .who{color:#bdbcb4;font:500 14px "Oswald",sans-serif;margin-top:4px}
+#quote{font:italic 19px/1.45 "Source Serif 4",serif;margin:14px 0}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:10px}
+.stats div{font:500 13px "Oswald",sans-serif;color:#bdbcb4}
+.stats b{display:block;font:700 30px/1.1 "Oswald",sans-serif;color:#fff}
+#notes{list-style:none;margin:0;padding:0;font-size:15px}
+#notes li{padding:7px 0 7px 26px;border-bottom:1px solid #2e2e2c;position:relative}
+#notes li::before{position:absolute;left:0;font:700 16px "Oswald",sans-serif}
+#notes li.p::before{content:"+";color:#6fe39a}#notes li.m::before{content:"−";color:#ff7a70}
+.pro{margin-top:14px;font-size:15px;color:#d9d8d0}.pro b{font:700 18px "Oswald",sans-serif;color:#fff;display:block}
+.rev .btns button{background:#f4f3ee;color:#111;border-color:#f4f3ee}
+.idle{color:#bdbcb4}
+</style>
+<section class="rev" aria-label="Editor's review">
+  <div class="wrap">
+    <div>
+      <div class="lbl" style="color:#bdbcb4">Editor's review</div>
+      <h2 id="rtitle">Waiting on your copy</h2>
+      <div class="who">From the desk of Managing Editor Ruth Halvorsen</div>
+      <p id="quote" class="idle">"Read the wire, write me something that sells papers. Clock's running."</p>
+      <div class="stats">
+        <div>Score<b id="rscore">—</b></div>
+        <div>Readers<b id="rdelta">—</b></div>
+        <div>Hot streak<b id="rstreak">0</b></div>
+      </div>
+      <div class="btns"><button id="nextbtn" hidden>Next story</button></div>
+    </div>
+    <div>
+      <ul id="notes"></ul>
+      <div class="pro" id="pro"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:26px 40px}
+@media(max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}}
+.lower h3{font:700 22px "Oswald",sans-serif;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.chart{display:flex;align-items:end;gap:3px;height:160px;border-bottom:1px solid var(--ink)}
+.chart i{flex:1;background:var(--ink);min-height:2px;transition:height .5s}
+.chart i:last-child{background:var(--red)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.ladder{margin-top:22px;font-size:15px}
+.ladder h4{font:700 18px "Oswald",sans-serif;margin:0}
+.ladder p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.ladder .r{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 4.5em 4.5em;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule);align-items:center}
+.ladder .r span:not(:first-child){text-align:end;font-variant-numeric:tabular-nums}
+.ladder .hd{font:500 13px "Oswald",sans-serif;color:var(--mute);border-bottom:2px solid var(--ink)}
+.ladder .now span:first-child{color:var(--red);font-weight:700}
+.ladder .rec{font:700 17px "Oswald",sans-serif}
+.ladder .new{color:var(--red)}
+@media(max-width:420px){.ladder .r{grid-template-columns:minmax(0,1fr) 4em 4em;}.ladder .r span:nth-child(2){display:none}}
+#log{list-style:none;margin:0;padding:0;max-height:440px;overflow:auto}
+#log li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+#log .g{font:700 24px "Oswald",sans-serif;text-align:center}
+#log .h{font:500 16px/1.25 "Oswald",sans-serif;overflow-wrap:anywhere}
+#log .d{font:600 14px "Oswald",sans-serif}
+#log .d.up{color:var(--good)}#log .d.dn{color:var(--red)}
+.empty-log{color:var(--mute)}
+footer{border-top:1px solid var(--rule);padding:16px 0 28px;font-size:13px;color:var(--mute)}
+.over-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:18px;z-index:5}
+.over-modal[hidden]{display:none}
+.over-modal div{background:var(--paper);color:var(--ink);max-width:460px;padding:26px;border-top:8px solid var(--red)}
+.over-modal h2{font:700 32px/1.1 "Oswald",sans-serif;margin-bottom:8px}
+.offer .letter{max-width:480px;text-align:center;border:0;border-top:10px solid var(--red);padding:30px 28px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+.offer .from{font:500 14px "Oswald",sans-serif;color:var(--mute)}
+.offer .paper{font:clamp(30px,6vw,42px)/1.05 "UnifrakturMaguntia",serif;margin:10px 0 14px;border-block:3px double var(--ink);padding:10px 0}
+.offer .btns{justify-content:center;margin-top:18px}
+.offer button{min-width:160px;background:var(--red);border-color:var(--red);color:#fff;font-size:18px}
+@keyframes drop{from{transform:translateY(-40px) scale(.9);opacity:0}}
+</style>
+<section class="wrap lower">
+  <div>
+    <h3>Circulation by edition</h3>
+    <div class="chart" id="chart"></div>
+    <div class="ticks"><span id="t0">Edition 1</span><span id="t1"></span></div>
+    <div class="ladder" id="ladder"></div>
+  </div>
+  <div>
+    <h3>Filed headlines</h3>
+    <ul id="log"><li class="empty-log">Nothing filed yet.</li></ul>
+    <div class="btns"><button class="ghost" id="reset">Start a new paper</button></div>
+  </div>
+</section>
+<footer><div class="wrap">All stories, places and people in Pinecrest are made up for the game. Grades come from a style checker, so a clever headline may still lose points now and then.</div></footer>
+
+<div class="over-modal offer" id="offer" hidden role="dialog" aria-modal="true" aria-labelledby="otitle"><div class="letter"><div class="from">A letter arrives on your desk</div><h2 id="otitle">Congratulations!</h2><p>You have been offered a new job at</p><div class="paper" id="opaper"></div><p id="otext"></p><div class="btns"><button id="oaccept">Accept</button></div></div></div>
+<div class="over-modal" id="modal" hidden><div><h2 id="mtitle">The presses stop</h2><p id="mtext"></p><div class="btns"><button id="mgo">Start a new paper</button><button class="ghost" id="mclose">Keep reading</button></div></div></div>
+
+<script>
+{
+const STORIES=[
+{d:"City",t:"The Pinecrest city council voted 5–2 on Tuesday night to approve a $4 million plan to repair the Elm Street bridge, which has been closed to cars since a flood damaged it in March.",k:[["council","city"],["bridge"],["elm"],["approve","oks","ok","backs","passes","vote","greenlight","nod"],["4m","4","million","repair","fix","rebuild"]],p:"Council OKs $4M Elm St. Bridge Fix",n:1},
+{d:"Sports",t:"The Pinecrest High Owls beat the rival Dalton Rams 28–27 in overtime on Friday, winning the county football title for the first time in 31 years.",k:[["owls","pinecrest"],["rams","dalton","rival"],["title","crown","championship","champs"],["overtime","ot","28","31","drought"]],p:"Owls Edge Rams in OT, End 31-Year Title Drought",n:1},
+{d:"Weather",t:"Forecasters expect up to 14 inches of snow across the county by Thursday morning. Schools have already announced they will close, and the city has put 40 plow trucks on standby.",k:[["snow","storm","blizzard"],["14","inches","foot"],["school","classes"],["close","shut","cancel","off"]],p:"14 Inches of Snow Set to Shut Schools",n:1},
+{d:"Business",t:"Hartwell's, the family-owned hardware store that has operated on Main Street for 92 years, will close at the end of the month. The owner says online competition made the business impossible to sustain.",k:[["hartwell"],["hardware","store","shop"],["close","shut","shutter","fold"],["92","years","online","main"]],p:"Hartwell's Hardware to Shut After 92 Years",n:1},
+{d:"Science",t:"A retired teacher using a backyard telescope discovered a new comet last week. Astronomers have confirmed the find and named the comet after her: Comet Okafor.",k:[["comet"],["teacher","retiree","stargazer","amateur","okafor"],["discover","spot","find","found","named"],["backyard","telescope","new"]],p:"Retired Teacher Spots New Comet From Backyard"},
+{d:"City",t:"A goat escaped from a petting zoo on Saturday and wandered into the public library, where it spent two hours in the children's section eating paper before staff led it out.",k:[["goat"],["library"],["escape","loose","runs","roam","wander","raid","invade"],["zoo","book","paper","eat","munch","chew"]],p:"Escaped Goat Eats Its Way Through Library"},
+{d:"Business",t:"Local bakery Crumb & Co. has been ordered to pay $250,000 after a jury found it copied the secret recipe of a rival bakery's famous cinnamon roll.",k:[["bakery","baker","crumb"],["recipe","roll","cinnamon","bun"],["jury","court","verdict","suit","row","feud"],["250k","250000","pay","damages","stole","copied","copy"]],p:"Bakery Must Pay $250K in Cinnamon Roll Recipe Row",n:1},
+{d:"Schools",t:"The school board has proposed cutting the district's music program to save $600,000 next year. More than 300 parents and students packed Monday's meeting to protest.",k:[["school","board","district"],["music","band"],["cut","axe","scrap","slash","eliminate","end"],["parent","protest","packed","pack","outcry","300","fury","rally"]],p:"Parents Pack Meeting as Board Eyes Music Cuts",n:1},
+{d:"Transit",t:"Starting in June, city buses will be free to ride for all passengers, the transit authority announced Wednesday. The pilot program will last one year.",k:[["bus","transit"],["free","fare"],["june","pilot","year","trial"]],p:"City Buses to Go Fare-Free in June"},
+{d:"Sports",t:"Marathon runner Dee Castillo, 71, finished the Pinecrest Marathon in under four hours, breaking the national age-group record by six minutes.",k:[["castillo","runner","71"],["marathon"],["record"],["break","smash","shatter","set","beat","topple"]],p:"Castillo, 71, Smashes Marathon Age Record",n:1},
+{d:"Police",t:"Police are searching for whoever stole a 12-foot fiberglass chicken from the roof of Cluck's Diner on Sunday night. The owner is offering a reward of free meals for a year.",k:[["chicken","rooster","bird"],["stole","steal","stolen","swipe","nab","missing","theft","thief","snatch","heist"],["diner","cluck"],["reward","meal","police","cops","hunt","12"]],p:"Diner Offers Year of Meals for Stolen 12-Ft. Chicken",n:1},
+{d:"Environment",t:"Volunteers planted 10,000 trees along the Pine River over the weekend, the largest single-day planting in state history.",k:[["tree"],["10000","10k"],["volunteer"],["record","history","largest","biggest"]],p:"Volunteers Plant 10,000 Trees in Record Day",n:1},
+{d:"City",t:"The city will replace all 8,000 streetlights with LED bulbs over the next two years, a change officials say will cut the city's power bill in half.",k:[["streetlight","light","lamp"],["led","bulb"],["bill","power","energy","cost"],["cut","halve","half","save","slash"]],p:"LED Switch to Halve City's Streetlight Bill",n:1},
+{d:"Arts",t:"The Pinecrest Museum has acquired a long-lost painting by local artist Rosa Delgado that was found in a barn by a farmer clearing out his grandfather's belongings.",k:[["painting","art","canvas","masterpiece"],["museum"],["barn","farmer","found","lost"],["delgado"]],p:"Lost Delgado Painting Found in Barn Heads to Museum"},
+{d:"Business",t:"Gas prices in the county fell to $2.89 a gallon this week, the lowest level in three years, according to a regional auto club.",k:[["gas","fuel","pump"],["price","cost"],["fall","drop","dip","sink","low","slide","slip","tumble"],["289","2","three","3"]],p:"Gas Dips to $2.89, Lowest in 3 Years",n:1},
+{d:"City",t:"After 40 years of service, crossing guard Walter Pugh will retire on Friday. Students at Maple Elementary are planning a surprise parade in his honor.",k:[["pugh","guard","crossing"],["retire","farewell","goodbye","bow"],["parade","student","kids","pupils"],["40","years","decades"]],p:"Students Plan Parade as Crossing Guard Retires After 40 Years",n:1},
+{d:"Sports",t:"The Pinecrest minor league baseball team announced it will move to Fort Ashby after next season, ending a 60-year run in the city.",k:[["team","club","baseball","ball","nine"],["move","leave","exit","bolt","relocate","quit","head"],["ashby"],["60","years"]],p:"Ball Club to Leave for Fort Ashby After 60 Years",n:1},
+{d:"Weather",t:"A heat wave pushed temperatures to 104 degrees on Monday, breaking a record set in 1936. The city opened five cooling centers.",k:[["heat","hot","temperature","scorch","sizzl"],["104","degree"],["record"],["1936","cooling","break","top","beat","smash"]],p:"104° Scorcher Breaks 1936 Heat Record",n:1},
+{d:"City",t:"A sinkhole 30 feet wide opened on Oak Avenue early Thursday, swallowing a parked delivery van. No one was hurt.",k:[["sinkhole","hole","pit"],["van","truck"],["swallow","eat","gulp","devour","engulf"],["oak","30"]],p:"Sinkhole Swallows Van on Oak Ave.",n:1},
+{d:"Science",t:"Students at Pinecrest Middle School built a weather balloon that reached 98,000 feet and sent back photos of the curve of the Earth.",k:[["student","kids","pupils","class"],["balloon"],["98000","feet","space","edge","high"],["photo","earth","curve","snap","pics","images"]],p:"Students' Balloon Snaps Earth From 98,000 Feet",n:1}
+];
+const TIERS=[[0,"The Pinecrest Pamphlet","Weekly sheet"],[2500,"The Pinecrest Gazette","Town paper"],[10000,"Pinecrest Daily Ledger","Daily paper"],[40000,"The Tri-County Ledger","Regional daily"],[150000,"The Metro Ledger","Big-city daily"],[500000,"The National Ledger","National paper"],[1000000,"The Ledger","Paper of record"]];
+const PUNCH=["oks","eyes","mulls","nabs","slams","vows","axes","hikes","nixes","weighs","probes","spurs","ousts","backs","hits","sets","snaps","edges","smashes","swallows","shutters","halts","slashes","tops","wins","ends","spots","bolts","eats","sweeps","soars","sinks","dips","surges","halves","packs","shuts","plants","breaks","bests","beats","nets","lands","scraps","raids","grabs","swipes","sizzles","stuns","rocks","shatters","topples","munches","gulps","edge","end","win","beat","sweep","hit","slam","axe","eye","nab","bolt","smash","break","dip","halve","plant","pack","snap","spot","shut"];
+const ARTICLES=["a","an","the"];
+const TOBE=["is","are","was","were","been","being","has","have","had","will","did"];
+const QUOTES={
+A:["That's a front-page head. Set it in 72-point and go home early.","Tight, sharp, accurate. Newsstands will be empty by noon.","I'd frame this one if we could afford frames."],
+B:["Solid work. A trim here and there and it sings.","Good head. Not great, but it'll sell papers.","Clean enough. Sharpen the verb next time."],
+C:["It runs, but nobody's going to stop walking for it.","Serviceable. Readers deserve better than serviceable.","Half a headline. Where's the punch?"],
+D:["I've seen better on cereal boxes. Fix it.","This reads like a memo. We're a newspaper.","Too soft, too long, too something. Try again next time."],
+F:["Did you read the story? Because this didn't.","If this runs, I'm cancelling my own subscription.","I'm spiking this and pretending I never saw it."]};
+const $=i=>document.getElementById(i);
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const DEAD=75;
+let S,timer=null,started=0;
+
+let REC={};try{REC=JSON.parse(localStorage.getItem("hd-records")||"{}")||{}}catch(e){}
+function saveRec(){try{localStorage.setItem("hd-records",JSON.stringify(REC))}catch(e){}}
+function fresh(){return{id:Date.now().toString(36),promo:{},readers:1200,ed:1,order:shuffle([...STORIES.keys()]),pos:0,hist:[],circ:[1200],streak:0,phase:"write",last:null,draft:"",ended:false}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function story(){return STORIES[S.order[S.pos%S.order.length]]}
+function tier(r){let t=TIERS[0],nx=null;for(let i=0;i<TIERS.length;i++){if(r>=TIERS[i][0])t=TIERS[i];else{nx=TIERS[i];break}}return[t,nx]}
+function toks(h){return h.toLowerCase().replace(/(\d),(\d)/g,"$1$2").replace(/[$°]/g,"").replace(/[^a-z0-9'.\- ]/g," ").replace(/\.(?!\d)/g," ").split(/[\s\-]+/).map(w=>w.replace(/'s$|'/g,"").replace(/\./g,"")).filter(Boolean)}
+function hit(tk,key){return tk.some(w=>w===key||(key.length>=3&&w.startsWith(key))||(w.length>=4&&key.startsWith(w)))}
+
+function grade(h,st,late){
+  const tk=toks(h),notes=[],words=h.trim().split(/\s+/).filter(Boolean).length,chars=h.trim().length;
+  let s=0;
+  const hits=st.k.filter(g=>g.some(k=>hit(tk,k))).length;
+  const kp=Math.round(45*hits/st.k.length);s+=kp;
+  if(hits===st.k.length)notes.push(["p","Every key fact is in there."]);
+  else if(hits>=st.k.length-1)notes.push(["p",`Hits ${hits} of ${st.k.length} key facts.`]);
+  else notes.push(["m",`Only ${hits} of ${st.k.length} key facts. Who, what and the number that matters.`]);
+  if(words<3){s-=10;notes.push(["m","Too thin to tell the story."])}
+  else if(words<=9){s+=20;notes.push(["p",`${words} words: tight.`])}
+  else if(words<=12){s+=8;notes.push(["m",`${words} words. Trim to 9 or fewer.`])}
+  else{s-=8;notes.push(["m",`${words} words is a paragraph, not a headline.`])}
+  if(chars<=60){s+=10}else notes.push(["m",`${chars} characters won't fit the column. Keep it under 60.`]);
+  const art=tk.filter(w=>ARTICLES.includes(w)).length;
+  if(art){s-=5*art;notes.push(["m",`Cut the article${art>1?"s":""} (a, an, the).`])}else s+=5;
+  const tb=tk.filter(w=>TOBE.includes(w));
+  if(tb.length){s-=6*tb.length;notes.push(["m",tb.includes("will")?`"Will" becomes "to" in headlinese.`:`Drop "${tb[0]}"; use present tense.`])}else s+=5;
+  if(tk.includes("and")){s-=4;notes.push(["m",`Swap "and" for a comma.`])}
+  if(/\.\s*$/.test(h.trim())&&!/\b(st|ave|ft|jr|co)\.$/i.test(h.trim())){s-=5;notes.push(["m","Headlines don't end with a full stop."])}
+  const pv=tk.find(w=>PUNCH.includes(w));
+  if(pv){s+=10;notes.push(["p",`"${pv==="oks"?"OKs":pv[0].toUpperCase()+pv.slice(1)}" is a proper headline verb.`])}
+  else notes.push(["m","Find a punchier verb (OKs, slams, eyes, nabs)."]);
+  if(st.n){if(/\d/.test(h)){s+=5;notes.push(["p","Numbers as digits."])}else notes.push(["m","There's a number in this story worth using."])}else s+=5;
+  const seen=new Set(),dup=tk.filter(w=>w.length>3&&(seen.has(w)||!seen.add(w)));
+  if(dup.length){s-=4;notes.push(["m",`"${dup[0]}" appears twice.`])}
+  if(hits===0)s=Math.min(s,25);
+  if(late){s-=10;notes.push(["m","Missed deadline: the press waited for you."])}
+  s=Math.max(0,Math.min(100,s));
+  const g=s>=85?"A":s>=70?"B":s>=55?"C":s>=40?"D":"F";
+  return{s,g,notes}
+}
+
+function startClock(){clearInterval(timer);started=Date.now();tick();timer=setInterval(tick,250)}
+function tick(){const el=(Date.now()-started)/1000,left=Math.max(0,DEAD-el);$("clockbar").style.width=(left/DEAD*100)+"%";$("clock").classList.toggle("late",left<=0);$("clocktxt").textContent=left>0?`Deadline: ${Math.ceil(left)} seconds`:"Past deadline: −10 points when filed"}
+
+function renderTop(){
+  const[t,nx]=tier(S.readers);
+  $("mast").textContent=t[1];$("fmast").textContent=t[1];
+  $("tier").textContent=`${t[2]} · Edition ${S.ed}`;$("fed").textContent=`Edition ${S.ed}`;
+  $("readers").textContent=fmt(S.readers);
+  $("next").textContent=nx?`Next: ${nx[1]} at ${fmt(nx[0])}`:"Top of the trade";
+  $("prog").style.width=nx?Math.min(100,(S.readers-t[0])/(nx[0]-t[0])*100)+"%":"100%";
+  const mx=Math.max(...S.circ),c=S.circ.slice(-40);
+  $("chart").innerHTML=c.map(v=>`<i style="height:${Math.max(1,v/mx*100)}%" title="${fmt(v)} readers"></i>`).join("");
+  $("t0").textContent=`Edition ${Math.max(1,S.circ.length-c.length+1)}`;$("t1").textContent=`Now: ${fmt(S.readers)}`;
+  $("ladder").innerHTML=`<h4>Record board</h4><p>Fewest headlines filed to reach each paper. Spiked stories count. Records are kept in this browser.</p><div class="r hd"><span>Paper</span><span>Readers</span><span>This run</span><span>Record</span></div>`+TIERS.map((x,i)=>{
+    if(!i)return`<div class="r${x===t?" now":""}"><span>${x[1]}</span><span>${fmt(x[0])}</span><span>start</span><span>—</span></div>`;
+    const run=S.promo[i],rec=REC[i],isNew=rec&&run!=null&&rec.n===run&&rec.run===S.id;
+    return`<div class="r${x===t?" now":""}"><span>${x[1]}</span><span>${fmt(x[0])}</span><span>${run??"—"}</span><span class="rec${isNew?" new":""}" title="${rec?"Set "+rec.date:""}">${rec?rec.n:"—"}</span></div>`}).join("");
+  $("log").innerHTML=S.hist.length?S.hist.slice().reverse().map(h=>`<li><span class="g">${h.g}</span><span class="h"></span><span class="d ${h.dl>=0?"up":"dn"}">${h.dl>=0?"+":"−"}${fmt(Math.abs(h.dl))}</span></li>`).join(""):'<li class="empty-log">Nothing filed yet.</li>';
+  if(S.hist.length)[...$("log").querySelectorAll(".h")].forEach((el,i)=>el.textContent=S.hist[S.hist.length-1-i].h);
+  $("rstreak").textContent=S.streak;
+}
+function renderStory(){
+  const st=story();
+  $("deskname").textContent=st.d+" desk";$("fdesk").textContent=st.d;
+  $("count").textContent=`Story ${S.hist.length+1}`;
+  $("story").textContent=st.t;$("fbody").textContent="PINECREST — "+st.t;
+  const w=S.phase==="write";
+  $("hl").disabled=!w;$("file").disabled=!w;$("spike").disabled=!w;$("nextbtn").hidden=w;
+  if(w){$("hl").value=S.draft||"";preview();$("stamp").classList.remove("on")}
+}
+function renderReview(){
+  const L=S.last;
+  if(!L){$("rtitle").textContent="Waiting on your copy";$("quote").className="idle";$("quote").textContent=`"Read the wire, write me something that sells papers. Clock's running."`;$("rscore").textContent="—";$("rdelta").textContent="—";$("notes").innerHTML="";$("pro").innerHTML="";return}
+  $("rtitle").textContent=L.spike?"Story spiked":`Grade ${L.g}: ${L.s>=85?"Front page":L.s>=70?"Above the fold":L.s>=55?"Inside page":L.s>=40?"Buried on B12":"Spiked"}`;
+  $("quote").className="";$("quote").textContent=`"${L.q}"`;
+  $("rscore").textContent=L.spike?"—":L.s+"/100";
+  $("rdelta").textContent=(L.dl>=0?"+":"−")+fmt(Math.abs(L.dl));
+  $("notes").innerHTML=L.notes.map(n=>`<li class="${n[0]}"></li>`).join("");
+  [...$("notes").children].forEach((li,i)=>li.textContent=L.notes[i][1]);
+  $("pro").innerHTML='Copy chief\u2019s version<b></b>';$("pro").querySelector("b").textContent=L.p;
+  if(!L.spike){$("fhead").textContent=L.h;$("fhead").classList.remove("empty");$("sgrade").textContent=L.g;$("sscore").textContent=L.s+" / 100";$("stamp").classList.add("on")}
+}
+function preview(){const v=$("hl").value.trim(),f=$("fhead");f.textContent=v||"Your headline sets here";f.classList.toggle("empty",!v);
+  const w=v?v.split(/\s+/).length:0;$("wc").textContent=w+(w===1?" word":" words");$("cc").textContent=`${v.length} / 60 characters`;$("cc").className=v.length>60?"over":""}
+
+function bump(dl){const el=$("delta");el.textContent=(dl>=0?"+":"−")+fmt(Math.abs(dl));el.className="delta "+(dl>=0?"up":"dn");clearTimeout(bump.t);bump.t=setTimeout(()=>el.textContent="",2600)}
+
+function file(spike){
+  if(S.phase!=="write")return;
+  const h=$("hl").value.trim(),st=story();
+  if(!spike&&!h){$("hl").focus();return}
+  clearInterval(timer);
+  const late=(Date.now()-started)/1000>DEAD;
+  let r;
+  if(spike){const dl=-Math.round(60+S.readers*0.03);r={spike:1,s:0,g:"—",dl,notes:[["m","No headline filed. Readers noticed the hole on the page."]],q:"An empty slot on page one? Don't make a habit of it.",p:st.p,h:"(spiked)"};S.streak=0}
+  else{
+    r=grade(h,st,late);
+    S.streak=r.s>=80?S.streak+1:0;
+    const mult=1+Math.min(.5,Math.max(0,S.streak-1)*.1);
+    let dl=Math.round((r.s-55)*(15+S.readers*.004)*(r.s>=55?mult:1));
+    r.dl=dl;r.q=QUOTES[r.g][Math.floor(Math.random()*3)];r.p=st.p;r.h=h;
+    if(mult>1)r.notes.push(["p",`Hot streak ×${mult.toFixed(1)}: readers are talking.`]);
+  }
+  const before=tier(S.readers)[0];
+  S.readers=Math.max(0,S.readers+r.dl);S.ed++;S.circ.push(S.readers);
+  S.hist.push({g:r.g,h:r.h,dl:r.dl});S.last=r;S.phase="review";S.draft="";
+  const after=tier(S.readers)[0];
+  if(after!==before&&!spike&&after[0]>before[0])r.notes.push(["p",`Promoted: you're now ${after[1]}.`]);
+  TIERS.forEach((x,i)=>{
+    if(!i||S.readers<x[0]||S.promo[i]!=null)return;
+    const n=S.hist.length;S.promo[i]=n;
+    const old=REC[i];
+    if(!old||n<old.n){REC[i]={n,run:S.id,date:new Date().toLocaleDateString("en-US")};saveRec();r.notes.push(["p",old?`New record: ${x[1]} in ${n} headlines (old best ${old.n}).`:`First record set: ${x[1]} in ${n} headlines.`])}
+    else r.notes.push(["p",`Reached ${x[1]} in ${n} headlines. Record is ${old.n}.`]);
+  });
+  bump(r.dl);renderTop();renderStory();renderReview();
+  if(S.readers<300&&!S.ended){S.ended=true;openModal("The presses stop",`Readership fell to ${fmt(S.readers)}. The owners have folded ${after[1]}. Every great editor has a paper that died under them.`,false)}
+  else if(after[0]>before[0]&&!spike){S.offer={name:after[1],kind:after[2],readers:S.readers,win:S.readers>=1000000&&!S.endedWin};if(S.offer.win)S.endedWin=true;showOffer()}
+  else if(S.readers>=1000000&&!S.endedWin){S.endedWin=true;openModal("Paper of record",`${fmt(S.readers)} readers after ${S.ed-1} editions. Your headlines built a national institution. Keep going if you like.`,true)}
+  if(!S.offer&&$("modal").hidden)$("nextbtn").focus();
+}
+function next(){if(S.ended)return reset();S.pos++;if(S.pos%S.order.length===0)S.order=shuffle([...STORIES.keys()]);S.phase="write";S.last=null;renderStory();renderReview();startClock();$("hl").focus()}
+function reset(){S=fresh();$("modal").hidden=true;$("offer").hidden=true;renderTop();renderStory();renderReview();startClock()}
+function showOffer(){const o=S.offer;if(!o)return;$("opaper").textContent=o.name;$("otext").textContent=`${o.kind}, ${fmt(o.readers)} readers. They want your headlines on their front page.`;$("offer").hidden=false;$("oaccept").focus()}
+function acceptOffer(){const o=S.offer;S.offer=null;$("offer").hidden=true;if(o&&o.win)openModal("Paper of record",`${fmt(S.readers)} readers after ${S.ed-1} editions. Your headlines built a national institution. Keep going if you like.`,true);else $("nextbtn").focus()}
+function openModal(t,x,canStay){$("mtitle").textContent=t;$("mtext").textContent=x;$("mclose").hidden=!canStay;$("modal").hidden=false;$("mgo").focus()}
+
+$("hl").addEventListener("input",()=>{S.draft=$("hl").value;preview()});
+$("hl").addEventListener("keydown",e=>{if(e.key==="Enter")file(false)});
+$("file").addEventListener("click",()=>file(false));
+$("spike").addEventListener("click",()=>file(true));
+$("nextbtn").addEventListener("click",next);
+$("reset").addEventListener("click",reset);
+$("mgo").addEventListener("click",reset);
+$("oaccept").addEventListener("click",acceptOffer);
+$("mclose").addEventListener("click",()=>$("modal").hidden=true);
+
+function start(d){
+  S=d&&d.order?d:fresh();S.promo??={};S.id??=Date.now().toString(36);
+  renderTop();renderStory();renderReview();
+  if(S.phase==="write")startClock();
+  if(S.offer)showOffer();
+}
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
