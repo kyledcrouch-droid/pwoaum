@@ -37,7 +37,8 @@ main{display:flex;flex-direction:column;gap:40px}
 .sub-mast h1{font-family:'Libre Caslon Display','EB Garamond',serif;font-weight:400;font-size:clamp(40px,6vw,60px);line-height:1.1;color:var(--ink)}
 .sub section{display:flex;flex-direction:column;gap:10px}
 .sub p{margin:0}
-.works{margin:0;padding-left:22px}
+.works{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+.works a b{font-size:22px}
 .meta{color:var(--muted);font-size:16px}
 .note{font-size:16px;color:var(--muted);font-style:italic}
 .others{border-top:1px solid var(--rule);padding-top:20px;display:flex;flex-direction:column;gap:8px}
