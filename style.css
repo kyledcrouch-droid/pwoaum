@@ -1,4 +1,5 @@
 :root{color-scheme:dark;--ground:#15110E;--paper:#201A15;--ink:#EDE4D3;--soft:#C9BBA6;--muted:#A99A86;--rule:#4A3E33;--accent:#D9B26A;--accent-dark:#F0D08F}
+:root[data-theme=light]{color-scheme:light;--ground:#F6F1E6;--paper:#FFFCF5;--ink:#231C15;--soft:#4A4037;--muted:#5E5246;--rule:#CDBFA8;--accent:#7A1F1F;--accent-dark:#4A0F0F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.5}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-dark);text-decoration:underline}
@@ -45,3 +46,9 @@ main{display:flex;flex-direction:column;gap:40px}
 .others h2{font-size:20px}
 .site-foot{border-top:3px double var(--ink);padding-top:18px;text-align:center;font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 .site-foot p{margin:0}
+
+.theme-btn{position:absolute;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.theme-btn:hover{border-color:var(--accent)}
+.theme-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.theme-btn svg{color:var(--accent)}
+@media(max-width:600px){.theme-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wrap{padding-top:72px}}
