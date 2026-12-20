@@ -52,3 +52,5 @@ main{display:flex;flex-direction:column;gap:40px}
 .theme-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .theme-btn svg{color:var(--accent)}
 @media(max-width:600px){.theme-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wrap{padding-top:72px}}
+.readbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--accent);border-radius:4px;font-size:18px}
+.readbtn:hover{background:var(--accent);color:var(--ground);text-decoration:none}
