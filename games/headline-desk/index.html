@@ -246,6 +246,7 @@ let S,timer=null,started=0;
 
 let REC={};try{REC=JSON.parse(localStorage.getItem("hd-records")||"{}")||{}}catch(e){}
 function saveRec(){try{localStorage.setItem("hd-records",JSON.stringify(REC))}catch(e){}}
+function saveS(){try{localStorage.setItem("hd-state",JSON.stringify(S))}catch(e){}}
 function fresh(){return{id:Date.now().toString(36),promo:{},readers:1200,ed:1,order:shuffle([...STORIES.keys()]),pos:0,hist:[],circ:[1200],streak:0,phase:"write",last:null,draft:"",ended:false}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function story(){return STORIES[S.order[S.pos%S.order.length]]}
@@ -314,6 +315,7 @@ function renderStory(){
   const w=S.phase==="write";
   $("hl").disabled=!w;$("file").disabled=!w;$("spike").disabled=!w;$("nextbtn").hidden=w;
   if(w){$("hl").value=S.draft||"";preview();$("stamp").classList.remove("on")}
+  saveS();
 }
 function renderReview(){
   const L=S.last;
@@ -365,14 +367,15 @@ function file(spike){
   else if(after[0]>before[0]&&!spike){S.offer={name:after[1],kind:after[2],readers:S.readers,win:S.readers>=1000000&&!S.endedWin};if(S.offer.win)S.endedWin=true;showOffer()}
   else if(S.readers>=1000000&&!S.endedWin){S.endedWin=true;openModal("Paper of record",`${fmt(S.readers)} readers after ${S.ed-1} editions. Your headlines built a national institution. Keep going if you like.`,true)}
   if(!S.offer&&$("modal").hidden)$("nextbtn").focus();
+  saveS();
 }
 function next(){if(S.ended)return reset();S.pos++;if(S.pos%S.order.length===0)S.order=shuffle([...STORIES.keys()]);S.phase="write";S.last=null;renderStory();renderReview();startClock();$("hl").focus()}
 function reset(){S=fresh();$("modal").hidden=true;$("offer").hidden=true;renderTop();renderStory();renderReview();startClock()}
 function showOffer(){const o=S.offer;if(!o)return;$("opaper").textContent=o.name;$("otext").textContent=`${o.kind}, ${fmt(o.readers)} readers. They want your headlines on their front page.`;$("offer").hidden=false;$("oaccept").focus()}
-function acceptOffer(){const o=S.offer;S.offer=null;$("offer").hidden=true;if(o&&o.win)openModal("Paper of record",`${fmt(S.readers)} readers after ${S.ed-1} editions. Your headlines built a national institution. Keep going if you like.`,true);else $("nextbtn").focus()}
+function acceptOffer(){const o=S.offer;S.offer=null;saveS();$("offer").hidden=true;if(o&&o.win)openModal("Paper of record",`${fmt(S.readers)} readers after ${S.ed-1} editions. Your headlines built a national institution. Keep going if you like.`,true);else $("nextbtn").focus()}
 function openModal(t,x,canStay){$("mtitle").textContent=t;$("mtext").textContent=x;$("mclose").hidden=!canStay;$("modal").hidden=false;$("mgo").focus()}
 
-$("hl").addEventListener("input",()=>{S.draft=$("hl").value;preview()});
+$("hl").addEventListener("input",()=>{S.draft=$("hl").value;preview();saveS()});
 $("hl").addEventListener("keydown",e=>{if(e.key==="Enter")file(false)});
 $("file").addEventListener("click",()=>file(false));
 $("spike").addEventListener("click",()=>file(true));
@@ -383,7 +386,8 @@ $("oaccept").addEventListener("click",acceptOffer);
 $("mclose").addEventListener("click",()=>$("modal").hidden=true);
 
 function start(d){
-  S=d&&d.order?d:fresh();S.promo??={};S.id??=Date.now().toString(36);
+  let ls=null;try{ls=JSON.parse(localStorage.getItem("hd-state"))}catch(e){}
+  S=d&&d.order?d:(ls&&ls.order&&ls.order.length===STORIES.length?ls:fresh());S.promo??={};S.id??=Date.now().toString(36);
   renderTop();renderStory();renderReview();
   if(S.phase==="write")startClock();
   if(S.offer)showOffer();
