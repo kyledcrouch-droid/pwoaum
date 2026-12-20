@@ -1,4 +1,4 @@
-:root{--ground:#F6F1E6;--paper:#FFFCF5;--ink:#231C15;--soft:#4A4037;--muted:#5E5246;--rule:#CDBFA8;--accent:#7A1F1F;--accent-dark:#4A0F0F}
+:root{color-scheme:dark;--ground:#15110E;--paper:#201A15;--ink:#EDE4D3;--soft:#C9BBA6;--muted:#A99A86;--rule:#4A3E33;--accent:#D9B26A;--accent-dark:#F0D08F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.5}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-dark);text-decoration:underline}
@@ -9,7 +9,7 @@ h1,h2{margin:0}
 .mast h1{font-family:'Libre Caslon Display','EB Garamond',serif;font-weight:400;font-size:clamp(48px,8vw,76px);line-height:1.05}
 .tag{margin:0;font-style:italic;font-size:20px;color:var(--soft);max-width:700px}
 .toplinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin-top:8px;font-size:18px}
-.toplinks span{color:#A1907A}
+.toplinks span{color:var(--muted)}
 main{display:flex;flex-direction:column;gap:40px}
 .label{text-align:center;margin-bottom:18px}
 .tiles{display:flex;flex-wrap:wrap;gap:16px}
@@ -24,13 +24,13 @@ main{display:flex;flex-direction:column;gap:40px}
 .res{flex:1 1 260px}
 .intro,.res{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:20px}
 .intro h2,.res h2,.sub h2{font-size:26px;font-weight:600}
-.intro p{margin:0;color:#3A3129}
+.intro p{margin:0;color:var(--soft)}
 .res ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .search{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .search label{font-size:15px;color:var(--soft)}
 .search div{display:flex;gap:8px}
-.search input[type=search]{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #A1907A;background:var(--paper);font:inherit;font-size:17px;color:var(--ink)}
-.search button{height:44px;padding:0 16px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);font:inherit;font-size:17px;cursor:pointer}
+.search input[type=search]{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--muted);background:var(--paper);font:inherit;font-size:17px;color:var(--ink)}
+.search button{height:44px;padding:0 16px;border:1px solid var(--accent);background:var(--accent);color:var(--ground);font:inherit;font-size:17px;cursor:pointer}
 .sub-mast{display:flex;flex-direction:column;gap:10px;border-bottom:3px double var(--ink);padding-bottom:24px}
 .crumb{margin:0;font-size:16px;color:var(--muted)}
 .sub-title{display:flex;align-items:center;gap:16px;color:var(--accent)}
