@@ -53,6 +53,10 @@ h1{font-size:clamp(28px,7vw,46px);text-align:center;margin-bottom:12px}
 [data-mood=no] .head{animation:shake .25s 3}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:burn .7s infinite alternate ease-in-out}
 @keyframes burn{to{transform:scale(.88,1.12) skewX(4deg)}}
+.liq{transition:transform .6s .45s}
+.arm{transform-box:view-box;transform-origin:24px 125px}
+.arm.sip{animation:sip 1.5s ease-in-out}
+@keyframes sip{30%,70%{transform:translate(15px,9px) rotate(36deg)}}
 @keyframes nod{50%{transform:translateY(-7px)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .ans [aria-pressed=true]{background:var(--chalk);color:#201a10;border-color:#fff}
@@ -93,11 +97,12 @@ h1{font-size:clamp(28px,7vw,46px);text-align:center;margin-bottom:12px}
 <path d="M70 42C74 12 98-2 124 3c30 5 46 26 46 50-9-11-17-16-26-17l8 8z" fill="#c8202b"/><path d="M124 3c30 5 46 26 46 50-9-11-17-16-26-17-3-14-10-26-20-33z" fill="#9c1420"/><rect x="62" y="36" width="96" height="16" rx="8" fill="#fff" stroke="#d5dde0"/><circle cx="170" cy="58" r="9.500" fill="#fff" stroke="#d5dde0"/><ellipse cx="92" cy="75" rx="7" ry="4.6" fill="#fff"/><ellipse cx="129" cy="75" rx="7" ry="4.6" fill="#fff"/><g fill="#2e1c12"><circle cx="92" cy="75" r="4.2"/><circle cx="129" cy="75" r="4.2"/></g>
 <path d="M112 76q-7 15-5 18 5 4 11 0" fill="none" stroke="#b9704f" stroke-width="3" stroke-linecap="round"/><g fill="#e58c7c" opacity=".55"><circle cx="82" cy="91" r="6"/><circle cx="138" cy="91" r="6"/></g>
 <g stroke="#8a3f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="m-hm" d="M96 105q15 9 30-1" fill="none"/><path class="m-ok" d="M94 103q17 4 34 0-4 14-17 14t-17-14z" fill="#fff"/><path class="m-no" d="M98 112q13-9 26 0" fill="none"/></g></g>
-<path d="M36 184c-15-8-25-20-29-36l22-6c6 11 18 18 36 22v20z" fill="#0c2340"/><path d="M5 148l24-7 3 9-24 7z" fill="#e87722"/>
-<g transform="translate(4 -18) scale(1 1.12)"><path d="M12 70h42l-5 70H17z" fill="#f4fafb" stroke="#9fb4bb" stroke-width="1.5"/><path d="M13.300 90h39.400l-3.700 46H17z" fill="#e39a1f"/><path d="M43 94h9.700L49 136h-8z" fill="#c47c12"/><path d="M11 90q0-8 8-7 4-7 12-4 7-5 12 2 11 0 11 9 0 7-8 6-6 4-12 0-7 4-12 0-11 2-11-6z" fill="#fffaf0"/><path d="M20 102l2 28" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
-<g fill="#eab091" stroke="#c98463" stroke-width="1.500"><path d="M9 108q-5 18 0 36h15v-38z"/><rect x="8" y="103" width="33" height="10.500" rx="5.200"/><rect x="6" y="112.500" width="38" height="10.500" rx="5.200"/><rect x="6" y="122" width="37" height="10.500" rx="5.200"/><rect x="8" y="131.500" width="32" height="10.500" rx="5.200"/></g>
+<clipPath id="pint"><path d="M12.800 71h40.400l-4.700 65.500H17.500z"/></clipPath><clipPath id="desk"><path d="M-20-40h260v222H-20z"/></clipPath><g clip-path="url(#desk)"><g class="arm"><path d="M36 184c-15-8-25-20-29-36l22-6c6 11 18 18 36 22v20z" fill="#0c2340"/><path d="M5 148l24-7 3 9-24 7z" fill="#e87722"/>
+<g transform="translate(4 -18) scale(1 1.12)"><path d="M12 70h42l-5 70H17z" fill="#f4fafb" stroke="#9fb4bb" stroke-width="1.5"/><g clip-path="url(#pint)"><g class="liq"><path d="M8 90h50v60H8z" fill="#e39a1f"/><path d="M43 90h15v60H41z" fill="#c47c12"/><path d="M11 90q0-8 8-7 4-7 12-4 7-5 12 2 11 0 11 9 0 7-8 6-6 4-12 0-7 4-12 0-11 2-11-6z" fill="#fffaf0"/></g></g><path d="M20 102l2 28" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+<g fill="#eab091" stroke="#c98463" stroke-width="1.500"><path d="M9 108q-5 18 0 36h15v-38z"/><rect x="8" y="103" width="33" height="10.500" rx="5.200"/><rect x="6" y="112.500" width="38" height="10.500" rx="5.200"/><rect x="6" y="122" width="37" height="10.500" rx="5.200"/><rect x="8" y="131.500" width="32" height="10.500" rx="5.200"/></g></g></g>
 <path d="M12 170h196l8 16H4z" fill="#d58a47"/><path d="M4 186h212v10H4z" fill="#8a4c1e"/><path d="M24 196h12v24H24zM184 196h12v24h-12z" fill="#59606a"/>
 <path d="M96 174l44-2 5 9-47 2z" fill="#fff"/><path d="M140 180l34-7 3 4-34 7-6 0z" fill="#ffc61a"/><path d="M184 160q-20-6-26 12l24 5z" fill="#eab091"/>
+<g id="empties"></g>
 </svg></div>
 <div class="side on" data-mood="hm"><svg viewBox="0 0 220 220" role="img" aria-label="The group: an angry mob in Santa hats and reindeer antlers with pitchforks, torches, a wooden stake and a steak" id="crowd"></svg></div>
 </section>
@@ -2614,9 +2619,9 @@ const two=()=>S.role===0||S.role===1;
 function save(){S.at=Date.now();try{S.role===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}send()}
 let sent='';
 function send(){
-  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null,sq:null,pk:null},base={s:S.seed,n:S.n,t:S.t};
+  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null,bc:null,sq:null,pk:null},base={s:S.seed,n:S.n,t:S.t};
   const p=two()?{...none,...base,r:S.role,a:S.ans[S.role]}
-   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim,sq:S.seq}
+   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim,sq:S.seq,bc:S.got.filter(g=>g&&g[0]).length}
    :S.role==='solo'?{...none,...base,q:1,id:S.id,w:S.who===null?-1:S.who,a:Array.from(S.ans[0],v=>v??-1),pk:S.pk}:none;
   const j=JSON.stringify(p);if(j===sent)return;sent=j;room.presence(p).catch(()=>{});
 }
@@ -2641,7 +2646,7 @@ function reveal(){S.step='rev';S.got[S.i]=[0,1].map(k=>S.ans[k][S.i]===cur().rig
 // A scanned phone that can see the host screen follows it: same question, same reveal.
 function hearSolo(){
   const h=room.peers().map(p=>p.presence).filter(p=>p?.h===1&&p.s===S.seed&&isInt(p.i,29)&&isInt(p.n,999)&&Array.isArray(p.c)).sort((a,b)=>b.t-a.t)[0]||null,old=JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq]);
-  boss=h?{go:h.go===1,c:h.c}:null;
+  boss=h?{go:h.go===1,c:h.c,bc:isInt(h.bc,30)?h.bc:0}:null;
   if(h){
     if(h.n!==S.n){S.n=h.n;S.ans=[[],[]];S.sel=S.pk=null;S.seq=[];setQ()}
     if(Array.isArray(h.sq))S.seq=h.sq.slice(0,TOTAL).map(v=>isInt(v,TOTAL-1)?v:null);
@@ -2718,7 +2723,21 @@ const over=()=>{const[x,y]=score(),n=S.i+1;return n>=Q.length||(n>=TOTAL&&x!==y)
 function lock(){const w=turn();if(S.sel===null||w===null)return;S.ans[w][S.i]=S.sel;S.sel=null;save();send();draw(1)}
 function next(){if(!shown())return;if(over())S.end=true;else S.i++;S.sel=null;save();draw(1)}
 function again(){S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.sel=null;S.end=false;S.got=[];S.step='q';if(S.role==='both')S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
+// Christopher's beer: a third gone per correct answer; the third one leaves an empty and brings a full glass.
+const SPOTS=[57,196,77,177,97,157,117,137,37,17];let drunk=null,pour=0;
+const right0=()=>S.role==='host'||S.role==='both'?log().filter(e=>e[1]>0).length:S.role==='solo'?(boss?boss.bc:S.who===0?S.ans[0].filter((p,i)=>p!=null&&p===cur(i)?.right&&(i<S.i||S.rev)).length:0):0;
+function beer(){
+  const n=right0();if(n===drunk)return;
+  const sip=drunk!==null&&n===drunk+1,liq=document.querySelector('.liq'),arm=document.querySelector('.arm');drunk=n;clearTimeout(pour);
+  const set=()=>{liq.style.transform=`translateY(${n%3*15}px)`;
+    $('empties').innerHTML=SPOTS.slice(0,Math.floor(n/3)).map(x=>`<g transform="translate(${x} 151)"><path d="M-9.500 0h19L7 34H-7z" fill="#f4fafb" fill-opacity=".8" stroke="#8fa6ae" stroke-width="1.5"/><path d="M-7 31q3-3 6-1t8 0v3H-6.500z" fill="#fff8e4"/></g>`).join('')};
+  arm.classList.remove('sip');
+  if(!sip)return set();
+  void arm.getBoundingClientRect();arm.classList.add('sip');
+  if(n%3)set();else{liq.style.transform='translateY(62px)';pour=setTimeout(set,1600)}
+}
 function draw(top){
+  beer();
   const b=$('board'),play=S.role!==null&&S.role!=='solo'&&Q.length&&(S.role==='both'||S.role==='host'||S.met),q=play?cur():null,dn=play&&q&&!S.end&&S.role!=='host'&&shown(),w=play&&S.role!=='host'&&!S.end&&!dn?(q?turn():picker()):null,[x,y]=play?score():[0,0];
   $('s0').textContent=cash(x);$('s1').textContent=cash(y);$('quit').hidden=S.role===null;$('score').hidden=S.role==='solo';b.classList.toggle('host',S.role==='host');
   document.querySelectorAll('.side').forEach((d,k)=>{const ask=play&&S.role!=='host'&&!S.end&&!dn;
