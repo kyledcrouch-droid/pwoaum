@@ -71,6 +71,8 @@ h1{font-size:clamp(28px,7vw,46px);text-align:center;margin-bottom:12px}
 .got [aria-pressed=true]{background:var(--good);border-color:#fff}
 .more{margin-top:18px;padding-top:12px;border-top:2px dashed #f6f4e640}
 @media(min-width:900px){.host h2{font-size:38px!important}.host .ans button,.host .res{font-size:22px}}
+.renew{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;line-height:1.3}.renew{flex-wrap:wrap}.renew span{flex:1 1 150px}.renew .qrb{margin-left:auto}.renew button[data-new]{flex:none;background:#fffdf5;color:#1b2621;font-weight:800;font-size:16px;padding:8px 16px}
+@media(min-width:900px){.full .renew{font-size:clamp(14px,2vh,24px)}.full #board .note{margin:8px 0 0}}
 #quit{display:block;margin:14px auto 0}
 .cat{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .cat b{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.15;padding:4px 0 6px}
@@ -2503,80 +2505,159 @@ const LiveRoom=(()=>{
 // [question, correct answer, wrong, wrong, wrong, fact shown afterwards]
 const BANK=[
 {n:'Auburn football',e:[
+['Who is the field at Jordan-Hare Stadium named after?','Pat Dye','Shug Jordan','Gene Chizik','Tommy Tuberville','It has been Pat Dye Field since 2005.'],
+['What was Auburn’s record in the 2004 season?','13-0','12-1','11-2','14-0','Even unbeaten, Auburn was left out of the national title game.'],
+['Who coached Auburn’s 2010 national champions?','Gene Chizik','Gus Malzahn','Tommy Tuberville','Terry Bowden','Malzahn ran the offense that year and became head coach later.'],
+['Which jersey number did Auburn retire for Bo Jackson?','34','2','7','88','The others belong to Cam Newton, Pat Sullivan and Terry Beasley.'],
+['Who did Auburn beat in the 2013 SEC Championship Game?','Missouri','Georgia','Florida','South Carolina','Auburn won a wild one, 59-42.'],
+['In which year did Auburn win its first AP national title?','1957','1963','1972','1983','The defense gave up just 28 points all season.'],
+['Who was Auburn’s first Heisman Trophy winner?','Pat Sullivan','Bo Jackson','Terry Beasley','Cam Newton','The quarterback won it in 1971.'],
+['Who did Auburn beat in the title game after the 2010 season?','Oregon','Oklahoma','TCU','Ohio State','A last-second field goal made it 22-19.'],
+['How much time was put back on the clock right before the Kick Six?','One second','Two seconds','Three seconds','Five seconds','Alabama used it to try a 57-yard field goal.'],
+['Who caught the 2013 “Prayer at Jordan-Hare” against Georgia?','Ricardo Louis','Sammie Coates','Chris Davis','Duke Williams','The tipped pass went for 73 yards on fourth and 18.'],
 ['What was the score when Auburn beat Alabama in the 2026 Iron Bowl?','30-23','27-24','24-20','34-28','It ended a six-game losing streak to Alabama.'],
 ['Which No. 1 team did Auburn beat on the road in 2026?','Georgia','Texas','LSU','Ole Miss','Auburn won 27-24 in Athens.'],
 ['Who was Auburn’s head coach for the 2026 season?','Alex Golesh','Hugh Freeze','D. J. Durkin','Jon Sumrall','He came over from South Florida.'],
-['Who was Auburn’s head coach in 2021?','Bryan Harsin','Gus Malzahn','Hugh Freeze','Lane Kiffin','He was let go on Halloween the next year.'],
 ['Which former Auburn running back was interim head coach in 2022?','Cadillac Williams','Bo Jackson','Ronnie Brown','Tre Mason','He coached the last four games and won two of them.'],
-['On what play did Alabama score to win the 2023 Iron Bowl?','4th and 31','4th and 17','3rd and 25','4th and 22','Isaiah Bond caught it in the corner of the end zone.']],
+['On what play did Alabama score to win the 2023 Iron Bowl?','4th and 31','4th and 17','3rd and 25','4th and 22','Isaiah Bond caught it in the corner of the end zone.'],
+['Which quarterback left Auburn after 2021 and starred at Oregon?','Bo Nix','T.J. Finley','Robby Ashford','Payton Thorne','He became a first-round pick of the Denver Broncos.'],
+['Who did Auburn hire as head coach after the 2022 season?','Hugh Freeze','Lane Kiffin','Deion Sanders','Alex Golesh','He lasted almost three seasons.']],
 h:[
-['Who kicked the field goal that beat No. 1 Georgia as time ran out in 2026?','Alex McPherson','Anders Carlson','Daniel Carlson','Cody Parkey','It was from 34 yards.'],
+['Who kicked the field goal that won the 2010 season’s title game?','Wes Byrum','Daniel Carlson','Cody Parkey','John Vaughn','It was a 19-yarder as time ran out.'],
+['Who blocked both punts in 1972’s “Punt Bama Punt” game?','Bill Newton','David Langner','Terry Henley','Terry Beasley','David Langner ran both of them back for touchdowns.'],
+['Where did Auburn play its first bowl game?','Havana, Cuba','New Orleans','Miami','Mobile','It was the Bacardi Bowl, a 7-7 tie with Villanova.'],
+['Whose No. 88 jersey has Auburn retired?','Terry Beasley','Tucker Frederickson','Joe Cribbs','Ben Tate','He was Pat Sullivan’s favorite receiver.'],
+['Which famous coach led Auburn from 1895 to 1899?','John Heisman','Pop Warner','Knute Rockne','Bear Bryant','Yes, the one the trophy is named after.'],
+['Who did Auburn beat in the Sugar Bowl to cap its unbeaten 2004 season?','Virginia Tech','Oklahoma','Michigan','Ohio State','The final score was 16-13.'],
+['What was the final score of the 1972 “Punt Bama Punt” game?','17-16','14-13','20-17','10-7','Auburn trailed 16-0 in the fourth quarter.'],
+['Who did Auburn beat in its first football game, in 1892?','Georgia','Alabama','Georgia Tech','Clemson','They played in Atlanta’s Piedmont Park, and Auburn won 10-0.'],
 ['How many overtimes did the 2021 Iron Bowl go?','Four','One','Two','Three','Alabama won it 24-22.'],
 ['Which team stunned Auburn 31-10 at home in 2023?','New Mexico State','UMass','Samford','Western Kentucky','A week later, Auburn nearly beat Alabama.'],
 ['Who ran for 278 yards at Kentucky in 2024?','Jarquez Hunter','Tank Bigsby','Jeremiah Cobb','Damari Alston','The Los Angeles Rams drafted him the next spring.'],
-['Which ranked team did Auburn beat in four overtimes in 2024?','Texas A&M','Missouri','Oklahoma','Georgia','The final score was 43-41.'],
-['Which Auburn player was a first-round NFL draft pick in 2026?','Keldric Faulk','Keyron Crawford','Derick Hall','Colby Wooden','The Tennessee Titans took him 31st overall.']],
-f:['Who beat Auburn in the Music City Bowl after the 2023 season?','Maryland','Houston','Louisville','Iowa','The score was 31-13.']},
+['Which ranked team did Auburn beat in four overtimes in 2024?','Texas A&M','Missouri','Oklahoma','Georgia','The final score was 43-41.']],
+f:[
+['How many SEC titles did Pat Dye win at Auburn?','Four','Two','Three','Six','They came in 1983, 1987, 1988 and 1989.'],
+['What was Coach “Shug” Jordan’s real first name?','Ralph','Samuel','Clifford','Leonard','He coached Auburn from 1951 to 1975.']]},
 {n:'Beer brewing',e:[
 ['Which ingredient gives a dry Irish stout its black color and roasty taste?','Roasted barley','Flaked oats','Wheat malt','Dark hops','It is barley roasted without being malted first.'],
 ['What does OG stand for in a beer recipe?','Original gravity','Oxygen gain','Organic grain','Optimal grade','It is measured before the yeast goes in.'],
 ['Which country gave the world pilsner?','Czech Republic','Germany','Belgium','Austria','It was first brewed in the city of Plzeň in 1842.'],
 ['What is rinsing the grain with hot water after the mash called?','Sparging','Pitching','Racking','Krausening','It washes out the sugar left behind in the grain.'],
 ['What is adding yeast to cooled wort called?','Pitching','Sparging','Lautering','Fining','If the wort is too hot, it kills the yeast.'],
-['Which part lets gas out of a fermenter but keeps air from getting in?','Airlock','Hydrometer','Wort chiller','False bottom','Those bubbles are carbon dioxide leaving.']],
+['Which part lets gas out of a fermenter but keeps air from getting in?','Airlock','Hydrometer','Wort chiller','False bottom','Those bubbles are carbon dioxide leaving.'],
+['What do brewers call the sweet liquid before it ferments?','Wort','Trub','Must','Lees','You say it “wert.”'],
+['In which year was Bavaria’s beer purity law issued?','1516','1216','1716','1871','It allowed only barley, hops and water.'],
+['Which tool do homebrewers float in beer to measure its gravity?','Hydrometer','pH meter','Barometer','Airlock','Two readings let you work out the alcohol.'],
+['What is the foam on top of fermenting beer called?','Krausen','Trub','Wort','Grist','It rises when the yeast is most active.'],
+['What makes a beer a “session” beer?','Lower alcohol','Extra hops','Barrel aging','No carbonation','The idea is that you can have a few in one sitting.'],
+['What is adding a little sugar at bottling to create bubbles called?','Priming','Sparging','Fining','Lagering','The yeast eats it and carbonates the bottle.'],
+['Which hop gives classic American pale ales their grapefruit aroma?','Cascade','Saaz','Hallertau','Fuggle','It made Sierra Nevada Pale Ale famous.'],
+['What are beers brewed under the watch of monks called?','Trappist','Lambic','Saison','Kölsch','Chimay and Orval are two of them.'],
+['Which German style is sour and a little salty?','Gose','Dunkel','Märzen','Helles','It is brewed with salt and coriander.']],
 h:[
 ['What does a beer’s SRM number describe?','Color','Bitterness','Alcohol','Foam','A pale lager is around 2 or 3, and a stout can pass 40.'],
 ['Which compounds in hops cause bitterness?','Alpha acids','Beta glucans','Amino acids','Tannic sugars','Boiling changes them into a form that dissolves in beer.'],
 ['Which off-flavor tastes like buttered popcorn?','Diacetyl','Acetaldehyde','Dimethyl sulfide','Isoamyl acetate','Giving the yeast a few warmer days helps clean it up.'],
 ['Which compound gives a hefeweizen its banana aroma?','Isoamyl acetate','Diacetyl','Dimethyl sulfide','Geraniol','The clove note comes from a different compound.'],
 ['What makes beer taste skunky?','Light hitting the hops','Too much oxygen','Old yeast','Overcooked malt','That is why brown bottles protect beer better than clear ones.'],
-['Which wild yeast is known for funky, barnyard flavors?','Brettanomyces','Saccharomyces pastorianus','Kluyveromyces','Pichia','Brewers just call it “Brett.”']],
-f:['Which is a typical mash temperature for an all-grain beer?','152°F','120°F','180°F','212°F','Around there, enzymes turn starch into sugar the yeast can eat.']},
+['Which wild yeast is known for funky, barnyard flavors?','Brettanomyces','Saccharomyces pastorianus','Kluyveromyces','Pichia','Brewers just call it “Brett.”'],
+['Which compound gives a hefeweizen its clove aroma?','4-vinyl guaiacol','Isoamyl acetate','Diacetyl','Geraniol','The banana note comes from isoamyl acetate.'],
+['Which off-flavor smells like cooked corn?','Dimethyl sulfide','Diacetyl','Acetaldehyde','Ethyl acetate','A hard, open boil drives it off.'],
+['Which enzymes turn starch into sugar in the mash?','Amylases','Proteases','Lipases','Lactases','Alpha and beta types work best at slightly different temperatures.'],
+['Which species is lager yeast?','Saccharomyces pastorianus','Saccharomyces cerevisiae','Brettanomyces bruxellensis','Lactobacillus brevis','It is a natural hybrid that likes the cold.']],
+f:[
+['Which is a typical mash temperature for an all-grain beer?','152°F','120°F','180°F','212°F','Around there, enzymes turn starch into sugar the yeast can eat.'],
+['A beer drops from 1.060 to 1.015. What is its apparent attenuation?','75%','60%','85%','90%','The yeast used up 45 of the 60 gravity points.']]},
 {n:'SweetWater Brewery',e:[
 ['What is SweetWater’s 420 Extra Pale Ale named after?','The date it was first brewed','The brewery’s street address','Its number of test batches','The founder’s area code','That was April 20, 1997.'],
 ['Where did SweetWater get its name?','A creek near Atlanta','A founder’s dog','A Colorado ski town','A family farm','Founder Freddy Bensch kayaked down Sweetwater Creek.'],
 ['What is SweetWater’s motto?','Don’t Float the Mainstream','Drink Upstream','Go With the Flow','Keep It Reel','It is a nod to the creek the brewery is named for.'],
 ['In which year was SweetWater founded?','1997','1989','1993','2004','The first kegs went out that February.'],
 ['Where were SweetWater’s two founders college roommates?','University of Colorado','Georgia Tech','Auburn','University of Georgia','Freddy Bensch and Kevin McNerney met in Boulder.'],
-['Which event convinced the founder that Atlanta needed a new brewery?','The 1996 Olympics','The 1994 Super Bowl','The 1995 World Series','The 1988 Democratic convention','He saw room for a West Coast-style brewery in the Southeast.']],
+['Which event convinced the founder that Atlanta needed a new brewery?','The 1996 Olympics','The 1994 Super Bowl','The 1995 World Series','The 1988 Democratic convention','He saw room for a West Coast-style brewery in the Southeast.'],
+['Which fruit flavors SweetWater Blue?','Blueberry','Blackberry','Plum','Black cherry','It is a light wheat ale.'],
+['Which fruit goes into Goin’ Coastal IPA?','Pineapple','Mango','Grapefruit','Coconut','Its name fits the beachy theme.'],
+['In which month is the SweetWater 420 Fest traditionally held?','April','July','October','February','It lands on or near April 20.'],
+['Which river does Sweetwater Creek flow into?','Chattahoochee','Savannah','Flint','Ocmulgee','The creek runs through a state park west of Atlanta.'],
+['Which company became SweetWater’s parent after a 2021 merger?','Tilray','Anheuser-Busch','Constellation Brands','Heineken','Tilray is best known for cannabis.'],
+['What playful title did founder Freddy Bensch use?','Big Kahuna','Captain Hops','Top Trout','Chief Floater','He was known for wearing flip-flops to work.'],
+['Who founded SweetWater with Freddy Bensch?','Kevin McNerney','Ken Grossman','Sam Calagione','Jim Koch','He was the original brewmaster and left in 2008.'],
+['Where did the 420 Fest move in 2014?','Centennial Olympic Park','Piedmont Park','Grant Park','Chastain Park','It had outgrown Candler Park.'],
+['What is SweetWater’s G13 IPA named after?','A cannabis strain','A Georgia highway','A fishing lure','A hop variety','It launched the brewery’s 420 Strain series.']],
 h:[
 ['Which two beers did SweetWater sell first?','ESB and Blue','420 and IPA','420 and Blue','Georgia Brown and IPA','The famous 420 came along a couple of months later.'],
 ['What was SweetWater’s first building used for before it was a brewery?','A 911 dispatch center','A fire station','A carpet mill','A bus garage','It was a warehouse off Fulton Industrial Boulevard.'],
 ['Which street is SweetWater’s Atlanta brewery on?','Ottley Drive','Monroe Drive','Howell Mill Road','Peachtree Street','It moved there from Fulton Industrial in the early 2000s.'],
 ['In which Colorado city did SweetWater buy a brewery in 2021?','Fort Collins','Boulder','Denver','Durango','It bought the place from Red Truck Beer.'],
 ['Which Canadian company bought SweetWater in 2020?','Aphria','Molson','Labatt','Canopy Growth','The price was $300 million. Aphria then merged with Tilray.'],
-['Which park hosted the early SweetWater 420 Fests?','Candler Park','Piedmont Park','Grant Park','Chastain Park','It moved to Centennial Olympic Park in 2014.']],
-f:['In which year was SweetWater named Small Brewery of the Year at the Great American Beer Festival?','2002','1999','2007','2012','It was only about five years old at the time.']},
+['Which park hosted the early SweetWater 420 Fests?','Candler Park','Piedmont Park','Grant Park','Chastain Park','It moved to Centennial Olympic Park in 2014.'],
+['What is the ABV of 420 Extra Pale Ale?','5.7%','4.2%','6.8%','8%','SweetWater IPA is stronger, at a bit over 6%.'],
+['Which two hops went into the original 420 Extra Pale Ale?','Cascade and Centennial','Citra and Mosaic','Simcoe and Columbus','Saaz and Hallertau','Both come from the Pacific Northwest.'],
+['What did founder Freddy Bensch study in college?','Environmental studies','Chemistry','Marketing','Accounting','The brewery has long backed clean-water causes.'],
+['Which investment firm bought a stake in SweetWater in 2014?','TSG Consumer Partners','Bain Capital','KKR','Blackstone','It was a minority stake.']],
+f:[
+['In which year was SweetWater named Small Brewery of the Year at the Great American Beer Festival?','2002','1999','2007','2012','It was only about five years old at the time.'],
+['About how many cases of beer did thieves drive off with in SweetWater’s famous heist?','3,300','330','1,000','10,000','They simply took the trucks from the parking lot early one morning.']]},
 {n:'Spartan racing',e:[
 ['In which state was the first Spartan Race held?','Vermont','Colorado','Texas','California','It was at the Catamount Outdoor Center in Williston.'],
 ['What do you do at the Hercules Hoist?','Pull a heavy bag up by rope','Flip a giant tire','Carry a log uphill','Climb a cargo net','Leaning back and using your body weight helps.'],
 ['What do you carry in the Atlas Carry?','A heavy stone','A bucket of gravel','A sandbag','A wooden log','It weighs about 100 pounds for the men.'],
 ['Which Spartan race is the longest?','Ultra','Beast','Super','Stadion','It is roughly two laps of a Beast course.'],
 ['What helps you get up the Slip Wall?','A rope','A ladder','A cargo net','Wooden pegs','The wall is slanted and often slick with mud.'],
-['About how many obstacles are in a Spartan Beast?','30','15','20','50','A Sprint has about 20 and a Super about 25.']],
+['About how many obstacles are in a Spartan Beast?','30','15','20','50','A Sprint has about 20 and a Super about 25.'],
+['Who founded Spartan Race?','Joe De Sena','Will Dean','Dave Castro','Robert Killian','He is a former Wall Street trader.'],
+['How many burpees is the classic penalty for a failed obstacle?','30','10','15','50','Some races now use a penalty loop instead.'],
+['About how many miles is a Spartan Beast?','13','6','9','20','It is basically a half marathon with obstacles.'],
+['Which rival did Spartan buy in 2020?','Tough Mudder','Warrior Dash','Savage Race','Rugged Maniac','Tough Mudder had been forced into bankruptcy.'],
+['What is Spartan’s stadium race series called?','Stadion','Colossus','Arena','Olympiad','There is no mud, but there are a lot of stairs.'],
+['Which obstacle has you swing across hanging rings, bars and ropes?','Multi-Rig','Slip Wall','Z-Wall','A-Frame Cargo','You have to ring a bell at the end.'],
+['What do you do at the Dunk Wall?','Go under a wall in muddy water','Slam a ball through a hoop','Jump off a high platform','Climb a wall of ice','Your whole head goes under.'],
+['About how long is a Spartan Super?','10K','5K','15K','21K','That is about 6.2 miles.'],
+['Which type of heat is the most relaxed?','Open','Elite','Age Group','Championship','You can help other racers and go at your own pace.']],
 h:[
 ['In which year was the first Spartan Race?','2010','2005','2007','2013','Tough Mudder started the same year.'],
 ['Which brutal event did Spartan’s founder start before Spartan Race?','The Death Race','World’s Toughest Mudder','Eco-Challenge','Barkley Marathons','It could last 48 hours or more.'],
 ['Which brand became Spartan’s title sponsor in 2013?','Reebok','Nike','Under Armour','Adidas','The events were renamed the Reebok Spartan Race Series.'],
 ['About how long is a Spartan Ultra?','50K','42K','65K','80K','That is about 31 miles, with roughly 60 obstacles.'],
 ['What do you do at the Olympus obstacle?','Move sideways on a slanted wall','Climb a rope to ring a bell','Swim under a wall','Jump over a fire','You hang on to holes, chains and grips the whole way.'],
-['Which country hosted Spartan’s 2017 Ultra World Championship?','Iceland','Greece','Norway','Scotland','It was held in December, when there is very little daylight.']],
-f:['About how many people ran the first Spartan Race?','500','50','2,000','5,000','Spartan now runs races all over the world.']},
+['Which country hosted Spartan’s 2017 Ultra World Championship?','Iceland','Greece','Norway','Scotland','It was held in December, when there is very little daylight.'],
+['Which obstacle has you grab handles on a bar that spins as you go?','Twister','Olympus','Bender','Stairway to Sparta','It is known as one of the toughest grip tests.'],
+['What does the obstacle name O.U.T. stand for?','Over, under, through','Out, up, turn','Over, up, top','One uphill trek','You go over one wall, under the next and through a hole in the third.'],
+['About how much did Spartan pay for Tough Mudder, not counting its debts?','$700,000','$7 million','$25 million','$70 million','It also agreed to honor tickets people had already bought.'],
+['Which indoor fitness race brand does Spartan own?','DEKA','Hyrox','CrossFit','F45','It mixes running with ten workout zones.']],
+f:[
+['About how many people ran the first Spartan Race?','500','50','2,000','5,000','Spartan now runs races all over the world.'],
+['What is Spartan’s extreme endurance training event called?','Agoge','Phalanx','Thermopylae','Leonidas','It is named after the training ancient Spartan boys went through.']]},
 {n:'Global studies',e:[
 ['Which city is home to the International Court of Justice?','The Hague','Geneva','Brussels','Vienna','It is the only main UN body not based in New York.'],
 ['How many permanent members does the UN Security Council have?','Five','Three','Seven','Ten','China, France, Russia, the UK and the US can each veto a resolution.'],
 ['Which strait runs through Istanbul?','Bosporus','Hormuz','Gibraltar','Malacca','It splits the city between Europe and Asia.'],
 ['What does the S in BRICS stand for?','South Africa','Saudi Arabia','Singapore','South Korea','It joined Brazil, Russia, India and China in 2010.'],
 ['Which country was never formally colonized by a European power?','Thailand','Vietnam','Myanmar','Malaysia','It sat between British and French territory as a buffer.'],
-['Which 2015 deal set the goal of keeping warming well below 2°C?','Paris Agreement','Kyoto Protocol','Montreal Protocol','Rio Declaration','Each country sets its own targets under it.']],
+['Which 2015 deal set the goal of keeping warming well below 2°C?','Paris Agreement','Kyoto Protocol','Montreal Protocol','Rio Declaration','Each country sets its own targets under it.'],
+['In which city is the European Commission based?','Brussels','Strasbourg','Frankfurt','Luxembourg','The European Parliament also meets in Strasbourg.'],
+['What does NGO stand for?','Nongovernmental organization','National government office','New global order','Neutral governing organization','The Red Cross and Oxfam are well-known examples.'],
+['Which country hosts the headquarters of the WHO, WTO and Red Cross?','Switzerland','Belgium','Austria','Netherlands','All three are in Geneva.'],
+['Which was the only African country in the original G20?','South Africa','Nigeria','Egypt','Kenya','The African Union was added as a member in 2023.'],
+['In which year did the Berlin Wall fall?','1989','1987','1991','1993','Germany reunified the next year.'],
+['Which treaty created the European Union?','Maastricht Treaty','Treaty of Rome','Lisbon Treaty','Schengen Agreement','It took effect in 1993.'],
+['Korea was divided in 1945 along which line of latitude?','38th parallel','17th parallel','42nd parallel','49th parallel','The 17th parallel once divided Vietnam.'],
+['What is the money migrants send home to their families called?','Remittances','Tariffs','Subsidies','Dividends','For some countries, it is a bigger source of income than aid.'],
+['Which canal links the Mediterranean and the Red Sea?','Suez','Panama','Kiel','Corinth','A container ship blocked it for six days in 2021.']],
 h:[
 ['Which 1648 peace is credited with starting the modern system of sovereign states?','Peace of Westphalia','Peace of Utrecht','Congress of Vienna','Peace of Augsburg','It ended the Thirty Years’ War.'],
 ['Who coined the term “soft power”?','Joseph Nye','Henry Kissinger','Samuel Huntington','Francis Fukuyama','It means getting what you want through attraction, not force.'],
 ['Which pair of institutions came out of the 1944 Bretton Woods conference?','IMF and World Bank','UN and NATO','WTO and WHO','OECD and EU','Delegates from 44 countries met in New Hampshire.'],
 ['Which theory divides the world into core, semi-periphery and periphery?','World-systems theory','Modernization theory','Constructivism','Neorealism','It is most closely tied to Immanuel Wallerstein.'],
 ['Which conference set the rules for Europe’s carving up of Africa?','Berlin Conference','Yalta Conference','Congress of Vienna','Potsdam Conference','It ran from 1884 to 1885, with no African leaders at the table.'],
-['Which 1955 meeting in Indonesia paved the way for the Non-Aligned Movement?','Bandung Conference','Tehran Conference','Belgrade Summit','Geneva Conference','It brought together 29 Asian and African countries.']],
-f:['Which three things does the UN’s Human Development Index measure?','Health, education and income','Health, safety and freedom','Income, jobs and housing','Education, trade and democracy','It uses life expectancy, years of schooling and income per person.']}];
+['Which 1955 meeting in Indonesia paved the way for the Non-Aligned Movement?','Bandung Conference','Tehran Conference','Belgrade Summit','Geneva Conference','It brought together 29 Asian and African countries.'],
+['What does the “Thucydides Trap” warn about?','A rising power clashing with a ruling one','Small states going broke on weapons','Allies dragging each other into debt','Democracies voting themselves out of power','The name comes from the war between Athens and Sparta.'],
+['Who wrote “The Clash of Civilizations”?','Samuel Huntington','Francis Fukuyama','Joseph Nye','Kenneth Waltz','It was partly a reply to Fukuyama’s “end of history.”'],
+['Which economist is known for the idea of comparative advantage?','David Ricardo','Adam Smith','John Maynard Keynes','Milton Friedman','His classic example was English cloth and Portuguese wine.'],
+['Which secret 1916 deal split up the Ottoman Middle East?','Sykes-Picot Agreement','Balfour Declaration','Treaty of Lausanne','Treaty of Sèvres','Britain and France drew the lines.']],
+f:[
+['Which three things does the UN’s Human Development Index measure?','Health, education and income','Health, safety and freedom','Income, jobs and housing','Education, trade and democracy','It uses life expectancy, years of schooling and income per person.'],
+['In which year did UN members endorse the “Responsibility to Protect”?','2005','1994','1999','2011','It came out of that year’s World Summit.']]}];
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),NAMES=['Christopher','The group'],TOTAL=25;
 const face=(x,y,skin,shade,shirt,hair,top='')=>`<path d="M${x-42} ${y+110}c0-46 14-62 42-62s42 16 42 62z" fill="${shirt}"/><path d="M${x-10} ${y+30}h20v20q-10 9-20 0z" fill="${shade}"/><g class="head"><rect x="${x-27}" y="${y-22}" width="54" height="62" rx="26" fill="${skin}"/><path d="${hair[1].replace(/X(-?\d+)/g,(m,n)=>x+ +n).replace(/Y(-?\d+)/g,(m,n)=>y+ +n)}" fill="${hair[0]}"/><g fill="#fff"><circle cx="${x-10}" cy="${y+8}" r="5"/><circle cx="${x+10}" cy="${y+8}" r="5"/></g><g fill="#201a10"><circle cx="${x-9}" cy="${y+9}" r="2.8"/><circle cx="${x+9}" cy="${y+9}" r="2.8"/></g><g fill="none" stroke="#201a10" stroke-width="4" stroke-linecap="round"><path d="M${x-18} ${y-2}l14 7M${x+18} ${y-2}l-14 7"/><g stroke-width="2.5" stroke-linejoin="round"><path class="m-hm" fill="#7c1d18" d="M${x-10} ${y+31}q0-13 10-13t10 13q-10 4-20 0z"/><path class="m-ok" fill="#fff" d="M${x-12} ${y+20}h24q-3 13-12 13t-12-13z"/><path class="m-no" d="M${x-9} ${y+29}q9-10 18 0"/></g></g>${top}</g>`;
 const fork=(x,y,a)=>`<g transform="rotate(${a} ${x} 130)"><path d="M${x} ${y+30}V200" stroke="#7a4a1f" stroke-width="5" stroke-linecap="round"/><path d="M${x-12} ${y}v18q0 12 12 12t12-12V${y}M${x} ${y-3}v34" fill="none" stroke="#5c666e" stroke-width="4" stroke-linecap="round"/></g>`;
@@ -2601,27 +2682,28 @@ function deal(seed){
   let a=seed>>>0;const r=n=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return Math.floor(((t^t>>>14)>>>0)/4294967296*n)};
   const mix=x=>{x=[...x];for(let i=x.length-1;i>0;i--){const j=r(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
   const make=(c,q)=>{const opts=mix(q.slice(1,5));return{c,t:q[0],opts,right:opts.indexOf(q[1]),fact:q[5]}};
-  const pool=BANK.map(b=>[...mix(b.e).slice(0,3),...mix(b.h).slice(0,2)]),qs=[];
-  for(let c=0;c<5;c++)for(let k=0;k<5;k++)qs.push(make(c,pool[c][k])); // tile c*5+k: three easy, then two hard
-  for(const c of mix([0,1,2,3,4]))qs.push(make(c,BANK[c].f)); // tiebreakers
-  return qs;
+  const pool=BANK.map((b,c)=>({e:mix(b.e).map(q=>make(c,q)),h:mix(b.h).map(q=>make(c,q)),f:b.f.map(q=>make(c,q))}));
+  return{pool,order:mix([0,1,2,3,4]),length:30}; // 25 tiles and 5 tiebreakers
 }
+// version x of tile v: three easy and two hard cards per category, so five boards pass before anything repeats
+const card=(v,x)=>{const p=Q.pool[Math.floor(v/5)],j=v%5;return j<3?p.e[(j+3*x)%p.e.length]:p.h[(j-3+2*x)%p.h.length]};
 // role: 0 Christopher, 1 everyone else, 'both' on one phone, null in the lobby. ans holds each side's picks.
-const KEY='cve6',lobby=msg=>({g:4,seq:[],pk:null,role:null,seed:0,n:0,t:0,at:Date.now(),ans:[[],[]],i:0,sel:null,end:false,met:false,step:'qr',got:[],who:null,rev:false,id:rnd(1e12),claim:[null,null],go:false,msg:msg||''});
+const KEY='cve7',lobby=msg=>({g:4,seq:[],vs:[],x:0,fresh:false,pk:null,role:null,seed:0,n:0,t:0,at:Date.now(),ans:[[],[]],i:0,sel:null,end:false,met:false,step:'qr',got:[],who:null,rev:false,id:rnd(1e12),claim:[null,null],go:false,msg:msg||''});
 let S=lobby(),Q=[],room=null,roomState='wait',here=false,online=true;
 const LINK=location.href.split('#')[0],hosted=/^https?:/.test(location.protocol);
-const setQ=()=>{Q=S.seed?deal(S.seed+S.n*7919):[]};
+const setQ=()=>{Q=S.seed?deal(S.seed):[]};
 // seq holds the tile played on each turn. Sides take turns choosing: Christopher first, then the group.
-const cur=(i=S.i)=>i>=TOTAL?Q[i]:Q[S.seq[i]],free=v=>isInt(v,TOTAL-1)&&!S.seq.includes(v),picker=()=>S.i%2;
+const cur=(i=S.i)=>i>=TOTAL?Q.pool[Q.order[i-TOTAL]].f[S.n%2]:S.seq[i]==null?undefined:card(S.seq[i],S.vs[i]??S.x),free=v=>isInt(v,TOTAL-1)&&!S.seq.includes(v),picker=()=>S.i%2;
 const cash=n=>'$'+n.toLocaleString('en-US'),worth=(i=S.i)=>i>=TOTAL?500:(S.seq[i]%5+1)*100;
 const cats=on=>`<div class="cat">${BANK.map(c=>`<b>${c.n.replace('SweetWater','Sweet&shy;Water')}</b>`).join('')}${[0,1,2,3,4].map(j=>BANK.map((c,k)=>{const v=k*5+j,u=!free(v),m='$'+(j+1)*100;return`<button data-t="${v}" class="${u?'used':''}" ${u||!on?'disabled':''} aria-label="${c.n} for ${m}${u?', already played':''}">${m}</button>`}).join('')).join('')}</div>`;
+const take=v=>{S.seq[S.i]=v;S.vs[S.i]=S.x;S.fresh=false};
 const two=()=>S.role===0||S.role===1;
 function save(){S.at=Date.now();try{S.role===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}send()}
 let sent='';
 function send(){
-  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null,bc:null,sq:null,pk:null},base={s:S.seed,n:S.n,t:S.t};
+  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null,bc:null,sq:null,pk:null,vs:null,x:null},base={s:S.seed,n:S.n,t:S.t};
   const p=two()?{...none,...base,r:S.role,a:S.ans[S.role]}
-   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim,sq:S.seq,bc:S.got.filter(g=>g&&g[0]).length}
+   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim,sq:S.seq,vs:S.vs,x:S.x,bc:S.got.filter(g=>g&&g[0]).length}
    :S.role==='solo'?{...none,...base,q:1,id:S.id,w:S.who===null?-1:S.who,a:Array.from(S.ans[0],v=>v??-1),pk:S.pk}:none;
   const j=JSON.stringify(p);if(j===sent)return;sent=j;room.presence(p).catch(()=>{});
 }
@@ -2638,23 +2720,24 @@ function hearHost(){
     if(m&&!S.got[S.i])S.ans[k]=m.a.slice(0,30).map(v=>isInt(v,3)?v:null);
   }
   if(S.go&&!S.end&&S.step==='q'&&!cur()){ // the choosing side can tap a tile on its own phone
-    const p=ps.find(p=>p.id===S.claim[picker()]&&p.w===picker()&&p.n===S.n&&Array.isArray(p.pk)&&p.pk[0]===S.i&&free(p.pk[1]));if(p)S.seq[S.i]=p.pk[1]}
+    const p=ps.find(p=>p.id===S.claim[picker()]&&p.w===picker()&&p.n===S.n&&Array.isArray(p.pk)&&p.pk[0]===S.i&&free(p.pk[1]));if(p)take(p.pk[1])}
   if(S.go&&!S.end&&S.step==='q'&&cur()&&live[0]&&live[1]&&[0,1].every(k=>S.ans[k][S.i]!=null))reveal();
   if(JSON.stringify([S.claim,S.ans,S.got,live,S.seq])!==old){save();draw()}
 }
 function reveal(){S.step='rev';S.got[S.i]=[0,1].map(k=>S.ans[k][S.i]===cur().right?1:0)}
 // A scanned phone that can see the host screen follows it: same question, same reveal.
 function hearSolo(){
-  const h=room.peers().map(p=>p.presence).filter(p=>p?.h===1&&p.s===S.seed&&isInt(p.i,29)&&isInt(p.n,999)&&Array.isArray(p.c)).sort((a,b)=>b.t-a.t)[0]||null,old=JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq]);
+  const h=room.peers().map(p=>p.presence).filter(p=>p?.h===1&&p.s===S.seed&&isInt(p.i,29)&&isInt(p.n,999)&&Array.isArray(p.c)).sort((a,b)=>b.t-a.t)[0]||null,old=JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq,S.vs,S.x]);
   boss=h?{go:h.go===1,c:h.c,bc:isInt(h.bc,30)?h.bc:0}:null;
   if(h){
     if(h.n!==S.n){S.n=h.n;S.ans=[[],[]];S.sel=S.pk=null;S.seq=[];setQ()}
+    if(isInt(h.x,999))S.x=h.x;if(Array.isArray(h.vs))S.vs=h.vs.slice(0,TOTAL).map(v=>isInt(v,999)?v:null);
     if(Array.isArray(h.sq))S.seq=h.sq.slice(0,TOTAL).map(v=>isInt(v,TOTAL-1)?v:null);
     if(h.i!==S.i){S.i=h.i;S.sel=null}
     S.rev=h.v===1;S.end=h.e===1;
     if(S.who!==null&&h.c[S.who]!=null&&h.c[S.who]!==S.id){S.msg=`${NAMES[S.who]} is already taken.`;S.who=null;S.ans=[[],[]];S.sel=null}
   }
-  if(JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq])!==old){save();draw()}
+  if(JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq,S.vs,S.x])!==old){save();draw()}
 }
 const hearAll=()=>{if(room)S.role==='host'?hearHost():S.role==='solo'?hearSolo():hear()};
 function join(role){S=lobby();S.role=role;S.t=Date.now();if(role!==1)S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
@@ -2681,23 +2764,24 @@ const score=()=>log().reduce((n,r)=>[n[0]+r[1],n[1]+r[2]],[0,0]);
 // so any phone deals the same questions, and the host taps the score for a side that isn't live.
 function host(){S=lobby();S.role='host';S.seed=1+rnd(9e8);setQ();save();send();draw(1)}
 function scan(){
-  const m=/^#play-(\d{1,9})-(\d{1,3})-(\d{1,2})$/.exec(location.hash);if(!m)return false;
-  const[seed,n,i]=m.slice(1).map(Number);if(!seed||i>29)return false;
-  if(S.role==='solo'&&S.seed===seed&&S.n>=n)return true;
+  const m=/^#play-(\d{1,9})-(\d{1,3})-(\d{1,2})(?:-(\d{1,3}))?$/.exec(location.hash);if(!m)return false;
+  const[seed,n,i,x=0]=m.slice(1).map(v=>v===undefined?undefined:Number(v));if(!seed||i>29)return false;
+  if(S.role==='solo'&&S.seed===seed&&S.n>=n){if(S.x<x){S.x=x;save()}return true}
   if(S.role==='host'&&S.seed===seed)return true;
-  S=lobby();S.role='solo';S.t=Date.now();S.seed=seed;S.n=n;S.i=i;setQ();save();return true;
+  S=lobby();S.role='solo';S.t=Date.now();S.seed=seed;S.n=n;S.i=i;S.x=x;setQ();save();return true;
 }
 const mine=()=>S.ans[0].reduce((n,p,i)=>n+(p!=null&&p===cur(i)?.right?worth(i):0),0);
 function qr(){
-  const u=`${LINK}#play-${S.seed}-${S.n}-${S.i}`,el=$('qr');if(!el)return;
+  const u=`${LINK}#play-${S.seed}-${S.n}-${S.i}-${S.x}`,el=$('qr');if(!el)return;
   try{const c=qrcode(0,'M');c.addData(u);c.make();el.innerHTML=c.createSvgTag({cellSize:8,margin:16,scalable:true})}
   catch(e){el.textContent='The QR code could not load. Check your connection and reopen the page.';el.style.color='#201a10'}
 }
 const head=q=>`<p>${S.i>=TOTAL?'Sudden death':`Question ${S.i+1} of ${TOTAL}`}: ${BANK[q.c].n} for ${cash(worth())}</p>`;
+const renew=()=>`<div class="renew"><button data-new="1">New questions</button><span>${S.fresh?`Done. Every open tile has a new question.${S.role==='host'&&!(live[0]&&live[1])?' Phones that aren’t connected need to scan the QR code again.':''}`:'Swaps every tile still on the board. Scores stay.'}</span>${S.role==='host'?'<button class="quiet qrb" data-h="qr">Show the QR code</button>':''}</div>`;
 function drawHost(b){
   const q=cur(),both=live[0]&&live[1];
   if(S.step==='qr'){b.innerHTML=`<h2>Scan to play</h2><div id="qr"></div>${hosted?'':'<p><b>This copy isn’t online yet, so the code won’t work.</b> Put the file on a website first.</p>'}<p>Two phones only. One plays as Christopher, the other as the group.</p>${NAMES.map((n,k)=>S.claim[k]!==null?`<div class="tot"><span>${n}: ${live[k]?'joined':'joined, but offline'}</span><button class="quiet" data-x="${k}">Remove</button></div>`:'').join('')}<button class="go" data-h="q">${S.go?'Back to the game':'Start the game'}</button>`;qr();return}
-  if(!q){b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">${live[picker()]?'Pick on your phone, or tap an amount here.':'Call it out, then tap the amount here.'} $400 and $500 are the hard ones.</p><p class="note"><button class="quiet" data-h="qr">Show the QR code</button></p>`;return}
+  if(!q){b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">${live[picker()]?'Pick on your phone, or tap an amount here.':'Call it out, then tap the amount here.'} $400 and $500 are the hard ones.</p>${renew()}`;return}
   const v=S.step==='rev',g=S.got[S.i]||[0,0],tag=i=>v?NAMES.map((n,k)=>live[k]&&S.ans[k][S.i]===i?`<span class="tag">${n}</span>`:'').join(' '):'';
   b.innerHTML=head(q)+`<h2>${q.t}</h2><div class="ans">${q.opts.map((o,i)=>`<button disabled class="${v?(i===q.right?'right':tag(i).trim()?'wrong':''):''}"><span>${o}</span><span>${tag(i)}</span></button>`).join('')}</div>`+(v?
    `<p class="res">${q.fact}</p><p>${both?'Scored automatically. Tap a side to correct it.':'Check the phones, then tap each side that got it right.'}</p><div class="got">${NAMES.map((n,k)=>`<button data-g="${k}" aria-pressed="${!!g[k]}">${n}${g[k]?' +'+cash(worth()):''}</button>`).join('')}</div><button class="go" data-h="next">${over()?'See who won':S.i+1>=TOTAL?'Tied! Sudden death':'Next question'}</button>`
@@ -2722,7 +2806,7 @@ const mine2=()=>S.ans[0].slice(0,S.rev?S.i+1:S.i).reduce((n,p,i)=>n+(p!=null&&p=
 const over=()=>{const[x,y]=score(),n=S.i+1;return n>=Q.length||(n>=TOTAL&&x!==y)};
 function lock(){const w=turn();if(S.sel===null||w===null)return;S.ans[w][S.i]=S.sel;S.sel=null;save();send();draw(1)}
 function next(){if(!shown())return;if(over())S.end=true;else S.i++;S.sel=null;save();draw(1)}
-function again(){S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.sel=null;S.end=false;S.got=[];S.step='q';if(S.role==='both')S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
+function again(){S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.vs=[];S.x++;S.fresh=false;S.sel=null;S.end=false;S.got=[];S.step='q';setQ();save();send();hear();draw(1)}
 // Christopher's beer: a third gone per correct answer; the third one leaves an empty and brings a full glass.
 const SPOTS=[57,196,77,177,97,157,117,137,37,17];let drunk=null,pour=0;
 const right0=()=>S.role==='host'||S.role==='both'?log().filter(e=>e[1]>0).length:S.role==='solo'?(boss?boss.bc:S.who===0?S.ans[0].filter((p,i)=>p!=null&&p===cur(i)?.right&&(i<S.i||S.rev)).length:0):0;
@@ -2752,7 +2836,7 @@ function draw(top){
   if(S.role===null){b.innerHTML=`<h2>One QR code, two phones</h2>${S.msg?`<p>${S.msg}</p>`:''}<p>Two people scan it and pick a side: Christopher or the group. They take turns picking from the board, with five questions in each category, and both answer every one for the money. This screen runs the game, so use a TV, laptop or spare phone.</p><button class="go" data-r="host">Show the QR code</button><div class="more"><p><b>No extra screen?</b></p><button class="quiet" data-r="both">Play on one phone instead</button></div>`}
   else if(!play)b.innerHTML=`<h2>You’re playing as ${NAMES[S.role]}</h2><p>Waiting for the other phone. Open this page there and pick “${NAMES[1-S.role]}.” The game starts by itself.</p>`;
   else if(S.end)b.innerHTML=`<h2>${x>y?'Christopher beats the group!':x<y?'The group beats Christopher!':'It’s a tie, even after sudden death.'}</h2><p>Christopher ${cash(x)}, the group ${cash(y)}. By subject:</p>${BANK.map((c,i)=>{const l=log().filter(r=>r[0]===i),t=k=>l.reduce((n,r)=>n+r[k],0);return`<div class="tot"><span>${c.n}</span><span>${cash(t(1))} to ${cash(t(2))}</span></div>`}).join('')}<button class="go" data-go="again">Play again</button>`;
-  else if(!q)b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">$400 and $500 are the hard ones.</p>`;
+  else if(!q)b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">$400 and $500 are the hard ones.</p>${renew()}`;
   else{
     const pick=[0,1].map(k=>S.ans[k][S.i]),h=pick[0]===q.right,e=pick[1]===q.right,wait=!dn&&w===null;
     const tags=i=>NAMES.map((n,k)=>(dn||(wait&&k===S.role))&&pick[k]===i?`<span class="tag">${n}</span>`:'').join(' ');
@@ -2774,13 +2858,14 @@ $('board').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
   else if(d.x){S.claim[+d.x]=null;S.ans[+d.x]=[];live[+d.x]=false;save();draw()}
   else if(d.g){S.got[S.i][+d.g]^=1;save();draw()}
   else if(d.w){S.who=+d.w;S.msg='';save();hearAll();draw(1)}
+  else if(d.new){S.x++;S.fresh=true;save();draw()}
   else if(d.t){const v=+d.t;if(!free(v))return;
-    if(S.role==='solo'&&boss)S.pk=[S.i,v];else S.seq[S.i]=v;
+    if(S.role==='solo'&&boss)S.pk=[S.i,v];else take(v);
     save();draw(1)}
   else if(d.p){const p=d.p;
     if(p==='lock'){if(S.sel===null)return;S.ans[0][S.i]=S.sel;S.sel=null}
     else if(p==='rev')S.rev=true;
-    else if(p==='again'){const w=S.who;S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.rev=S.end=false;S.who=w;setQ()}
+    else if(p==='again'){const w=S.who;S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.vs=[];S.x++;S.rev=S.end=false;S.who=w;setQ()}
     else if(!S.end&&S.i>=TOTAL-1)S.end=true;
     else{S.i++;S.rev=S.end=false}
     save();draw(1)}
