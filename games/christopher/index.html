@@ -65,6 +65,12 @@ h1{font-size:clamp(28px,7vw,46px);text-align:center;margin-bottom:12px}
 .more{margin-top:18px;padding-top:12px;border-top:2px dashed #f6f4e640}
 @media(min-width:900px){.host h2{font-size:38px!important}.host .ans button,.host .res{font-size:22px}}
 #quit{display:block;margin:14px auto 0}
+.cat{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:8px 0;border-bottom:2px dashed #f6f4e640}
+.cat b{grid-column:1/-1;line-height:1.2}
+.cat button{background:#ffc61a;color:#201a10;font-family:"Chelsea Market",Nunito,cursive;font-size:22px;padding:4px}
+.cat button:disabled{opacity:.55}.cat button.used{background:none;color:var(--chalk);border:2px dashed #f6f4e650;opacity:.45;text-decoration:line-through}
+@media(min-width:640px){.cat{grid-template-columns:minmax(140px,1.6fr) repeat(5,1fr);align-items:center}.cat b{grid-column:auto}}
+@media(min-width:900px){.full .cat{padding:1.1vh 0;gap:12px}.full .cat b{font-size:clamp(18px,3vh,36px)}.full .cat button{font-size:clamp(24px,4.4vh,54px);min-height:8vh}}
 .tot{display:grid;align-items:center;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-bottom:2px dashed #f6f4e640;font-weight:800}
 </style>
 <section id="sides">
@@ -2533,7 +2539,7 @@ h:[
 ['Which TV network launched in Atlanta in 1980?','CNN','ESPN','MTV','Fox News','Ted Turner started it.'],
 ['What was the Atlanta BeltLine built on?','Old railroad corridors','A canal','A streetcar tunnel','A closed highway','It began as a 1999 Georgia Tech master’s thesis.']],
 f:['Atlanta was once called Marthasville. Who was Martha?','A governor’s daughter','A railroad owner’s wife','A schoolteacher','A Civil War nurse','She was the daughter of Governor Wilson Lumpkin.']}];
-const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),NAMES=['Christopher','The group'],TOTAL=20;
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),NAMES=['Christopher','The group'],TOTAL=25;
 const face=(x,y,skin,shade,shirt,hair)=>`<path d="M${x-42} ${y+110}c0-46 14-62 42-62s42 16 42 62z" fill="${shirt}"/><path d="M${x-10} ${y+30}h20v20q-10 9-20 0z" fill="${shade}"/><g class="head"><rect x="${x-27}" y="${y-22}" width="54" height="62" rx="26" fill="${skin}"/><path d="${hair[1].replace(/X(-?\d+)/g,(m,n)=>x+ +n).replace(/Y(-?\d+)/g,(m,n)=>y+ +n)}" fill="${hair[0]}"/><g fill="#201a10"><circle cx="${x-10}" cy="${y+8}" r="3.5"/><circle cx="${x+10}" cy="${y+8}" r="3.5"/></g><g fill="none" stroke="#201a10" stroke-width="3" stroke-linecap="round"><path class="m-hm" d="M${x-6} ${y+25}h12"/><path class="m-ok" fill="#fff" d="M${x-10} ${y+21}q10 13 20 0z"/><path class="m-no" d="M${x-8} ${y+27}q8-8 16 0"/></g></g>`;
 $('crowd').innerHTML=face(110,62,'#8d5a3a','#6f4329','#7a3f8c',['#221511','MX-29 Y2 CX-34 Y-46 X34 Y-46 X29 Y2 CX16 Y-14 X-16 Y-14 X-29 Y2Z'])
  +face(54,84,'#f0bd94','#d1966c','#d62d20',['#7a4a1c','MX-30 Y34 CX-42 Y-44 X40 Y-44 X30 Y34 LX24 Y0 CX6 Y-4 X-8 Y-10 X-14 Y-14 LX-24 Y4Z'])
@@ -2544,57 +2550,63 @@ function deal(seed){
   let a=seed>>>0;const r=n=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return Math.floor(((t^t>>>14)>>>0)/4294967296*n)};
   const mix=x=>{x=[...x];for(let i=x.length-1;i>0;i--){const j=r(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
   const make=(c,q)=>{const opts=mix(q.slice(1,5));return{c,t:q[0],opts,right:opts.indexOf(q[1]),fact:q[5]}};
-  const pool=BANK.map(b=>[...mix(b.e).slice(0,2),...mix(b.h).slice(0,2)]),qs=[];
-  for(let k=0;k<4;k++)for(const c of mix([0,1,2,3,4]))qs.push(make(c,pool[c][k])); // two easy rounds, two hard
+  const pool=BANK.map(b=>[...mix(b.e).slice(0,3),...mix(b.h).slice(0,2)]),qs=[];
+  for(let c=0;c<5;c++)for(let k=0;k<5;k++)qs.push(make(c,pool[c][k])); // tile c*5+k: three easy, then two hard
   for(const c of mix([0,1,2,3,4]))qs.push(make(c,BANK[c].f)); // tiebreakers
   return qs;
 }
 // role: 0 Christopher, 1 everyone else, 'both' on one phone, null in the lobby. ans holds each side's picks.
-const KEY='cve3',lobby=msg=>({g:3,role:null,seed:0,n:0,t:0,at:Date.now(),ans:[[],[]],i:0,sel:null,end:false,met:false,step:'qr',got:[],who:null,rev:false,id:rnd(1e12),claim:[null,null],go:false,msg:msg||''});
+const KEY='cve4',lobby=msg=>({g:4,seq:[],pk:null,role:null,seed:0,n:0,t:0,at:Date.now(),ans:[[],[]],i:0,sel:null,end:false,met:false,step:'qr',got:[],who:null,rev:false,id:rnd(1e12),claim:[null,null],go:false,msg:msg||''});
 let S=lobby(),Q=[],room=null,roomState='wait',here=false,online=true;
 const LINK=location.href.split('#')[0],hosted=/^https?:/.test(location.protocol);
 const setQ=()=>{Q=S.seed?deal(S.seed+S.n*7919):[]};
+// seq holds the tile played on each turn. Sides take turns choosing: Christopher first, then the group.
+const cur=(i=S.i)=>i>=TOTAL?Q[i]:Q[S.seq[i]],free=v=>isInt(v,TOTAL-1)&&!S.seq.includes(v),picker=()=>S.i%2;
+const cats=on=>BANK.map((c,k)=>`<div class="cat"><b>${c.n}</b>${[0,1,2,3,4].map(j=>{const v=k*5+j,u=!free(v);return`<button data-t="${v}" class="${u?'used':''}" ${u||!on?'disabled':''} aria-label="${c.n}, question ${j+1}${u?', already played':''}">${j+1}</button>`}).join('')}</div>`).join('');
 const two=()=>S.role===0||S.role===1;
 function save(){S.at=Date.now();try{S.role===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}send()}
 let sent='';
 function send(){
-  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null},base={s:S.seed,n:S.n,t:S.t};
+  if(!room)return;const none={r:null,s:null,n:null,t:null,a:null,h:null,q:null,i:null,v:null,e:null,go:null,c:null,w:null,id:null,sq:null,pk:null},base={s:S.seed,n:S.n,t:S.t};
   const p=two()?{...none,...base,r:S.role,a:S.ans[S.role]}
-   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim}
-   :S.role==='solo'?{...none,...base,q:1,id:S.id,w:S.who===null?-1:S.who,a:Array.from(S.ans[0],v=>v??-1)}:none;
+   :S.role==='host'?{...none,...base,h:1,i:S.i,v:S.got[S.i]?1:0,e:S.end?1:0,go:S.go?1:0,c:S.claim,sq:S.seq}
+   :S.role==='solo'?{...none,...base,q:1,id:S.id,w:S.who===null?-1:S.who,a:Array.from(S.ans[0],v=>v??-1),pk:S.pk}:none;
   const j=JSON.stringify(p);if(j===sent)return;sent=j;room.presence(p).catch(()=>{});
 }
 const isInt=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
 // Host screen: the first phone to pick a side holds it, by id, until it leaves or the host removes it.
 let live=[false,false],boss=null;
 function hearHost(){
-  const ps=room.peers().filter(p=>p.presence?.q===1&&p.presence.s===S.seed&&isInt(p.presence.id,1e12)).map(p=>p.presence),old=JSON.stringify([S.claim,S.ans,S.got,live]);
+  const ps=room.peers().filter(p=>p.presence?.q===1&&p.presence.s===S.seed&&isInt(p.presence.id,1e12)).map(p=>p.presence),old=JSON.stringify([S.claim,S.ans,S.got,live,S.seq]);
   for(const k of[0,1]){
     if(S.claim[k]!==null&&ps.some(p=>p.id===S.claim[k])&&!ps.some(p=>p.id===S.claim[k]&&p.w===k)){S.claim[k]=null;S.ans[k]=[]}
     if(S.claim[k]===null){const p=ps.find(p=>p.w===k);if(p)S.claim[k]=p.id}
     const m=ps.filter(p=>p.id===S.claim[k]&&p.w===k&&p.n===S.n&&Array.isArray(p.a)).sort((a,b)=>b.a.length-a.a.length)[0];
     live[k]=ps.some(p=>p.id===S.claim[k]&&p.w===k);
-    if(m&&!S.got[S.i])S.ans[k]=m.a.slice(0,25).map(v=>isInt(v,3)?v:null);
+    if(m&&!S.got[S.i])S.ans[k]=m.a.slice(0,30).map(v=>isInt(v,3)?v:null);
   }
-  if(S.go&&!S.end&&S.step==='q'&&live[0]&&live[1]&&[0,1].every(k=>S.ans[k][S.i]!=null))reveal();
-  if(JSON.stringify([S.claim,S.ans,S.got,live])!==old){save();draw()}
+  if(S.go&&!S.end&&S.step==='q'&&!cur()){ // the choosing side can tap a tile on its own phone
+    const p=ps.find(p=>p.id===S.claim[picker()]&&p.w===picker()&&p.n===S.n&&Array.isArray(p.pk)&&p.pk[0]===S.i&&free(p.pk[1]));if(p)S.seq[S.i]=p.pk[1]}
+  if(S.go&&!S.end&&S.step==='q'&&cur()&&live[0]&&live[1]&&[0,1].every(k=>S.ans[k][S.i]!=null))reveal();
+  if(JSON.stringify([S.claim,S.ans,S.got,live,S.seq])!==old){save();draw()}
 }
-function reveal(){S.step='rev';S.got[S.i]=[0,1].map(k=>S.ans[k][S.i]===Q[S.i].right?1:0)}
+function reveal(){S.step='rev';S.got[S.i]=[0,1].map(k=>S.ans[k][S.i]===cur().right?1:0)}
 // A scanned phone that can see the host screen follows it: same question, same reveal.
 function hearSolo(){
-  const h=room.peers().map(p=>p.presence).filter(p=>p?.h===1&&p.s===S.seed&&isInt(p.i,24)&&isInt(p.n,999)&&Array.isArray(p.c)).sort((a,b)=>b.t-a.t)[0]||null,old=JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss]);
+  const h=room.peers().map(p=>p.presence).filter(p=>p?.h===1&&p.s===S.seed&&isInt(p.i,29)&&isInt(p.n,999)&&Array.isArray(p.c)).sort((a,b)=>b.t-a.t)[0]||null,old=JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq]);
   boss=h?{go:h.go===1,c:h.c}:null;
   if(h){
-    if(h.n!==S.n){S.n=h.n;S.ans=[[],[]];S.sel=null;setQ()}
+    if(h.n!==S.n){S.n=h.n;S.ans=[[],[]];S.sel=S.pk=null;S.seq=[];setQ()}
+    if(Array.isArray(h.sq))S.seq=h.sq.slice(0,TOTAL).map(v=>isInt(v,TOTAL-1)?v:null);
     if(h.i!==S.i){S.i=h.i;S.sel=null}
     S.rev=h.v===1;S.end=h.e===1;
     if(S.who!==null&&h.c[S.who]!=null&&h.c[S.who]!==S.id){S.msg=`${NAMES[S.who]} is already taken.`;S.who=null;S.ans=[[],[]];S.sel=null}
   }
-  if(JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss])!==old){save();draw()}
+  if(JSON.stringify([S.who,S.i,S.n,S.rev,S.end,S.msg,boss,S.seq])!==old){save();draw()}
 }
 const hearAll=()=>{if(room)S.role==='host'?hearHost():S.role==='solo'?hearSolo():hear()};
 function join(role){S=lobby();S.role=role;S.t=Date.now();if(role!==1)S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
-function leave(msg){if(S.role==='solo'&&S.who!==null){S.who=null;S.ans=[[],[]];S.sel=null;S.msg='';save();return draw(1)}boss=null;live=[false,false];S=lobby(msg);save();send();draw(1)}
+function leave(msg){if(S.role==='solo'&&S.who!==null){S.who=null;S.ans=[[],[]];S.sel=S.pk=null;S.msg='';save();return draw(1)}boss=null;live=[false,false];S=lobby(msg);save();send();draw(1)}
 function hear(){
   if(!room||!two())return;
   const int=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
@@ -2604,26 +2616,26 @@ function hear(){
   here=!!o;
   if(o&&int(o.s,2e9)&&int(o.n,1e5)){
     if(S.role===1&&o.s&&o.s!==S.seed){S.seed=o.s;S.n=o.n;S.ans=[[],[]];S.i=0;S.sel=null;S.end=false;setQ();send()}
-    if(o.s===S.seed&&S.seed){S.met=true;if(o.n===S.n&&Array.isArray(o.a))S.ans[1-S.role]=o.a.slice(0,25).filter(v=>int(v,3))}
+    if(o.s===S.seed&&S.seed){S.met=true;if(o.n===S.n&&Array.isArray(o.a))S.ans[1-S.role]=o.a.slice(0,30).filter(v=>int(v,3))}
   }
   if(JSON.stringify([S.ans[1-S.role],here,S.seed,S.met])!==before){save();draw()}
 }
 const has=(k,i)=>S.ans[k][i]!==undefined,shown=()=>has(0,S.i)&&has(1,S.i);
 // Whose pick this phone is taking now; null means it is waiting for the other phone.
 const turn=()=>{if(S.role==='both'){const f=S.i%2;return has(f,S.i)?1-f:f}return has(S.role,S.i)?null:S.role};
-const log=()=>S.role==='host'?S.got.map((g,i)=>[Q[i].c,...g]):Q.slice(0,S.i+1).map((q,i)=>has(0,i)&&has(1,i)?[q.c,+(S.ans[0][i]===q.right),+(S.ans[1][i]===q.right)]:[q.c,0,0]);
+const log=()=>S.role==='host'?S.got.map((g,i)=>[cur(i).c,...g]):Array.from({length:S.i+1},(_,i)=>[cur(i),i]).filter(e=>e[0]).map(([q,i])=>has(0,i)&&has(1,i)?[q.c,+(S.ans[0][i]===q.right),+(S.ans[1][i]===q.right)]:[q.c,0,0]);
 const score=()=>log().reduce((n,r)=>[n[0]+r[1],n[1]+r[2]],[0,0]);
 // Two phones scan. Signed-in, invited phones connect live; others can't, so the QR code carries the seed, game and question number,
 // so any phone deals the same questions, and the host taps the score for a side that isn't live.
 function host(){S=lobby();S.role='host';S.seed=1+rnd(9e8);setQ();save();send();draw(1)}
 function scan(){
   const m=/^#play-(\d{1,9})-(\d{1,3})-(\d{1,2})$/.exec(location.hash);if(!m)return false;
-  const[seed,n,i]=m.slice(1).map(Number);if(!seed||i>24)return false;
+  const[seed,n,i]=m.slice(1).map(Number);if(!seed||i>29)return false;
   if(S.role==='solo'&&S.seed===seed&&S.n>=n)return true;
   if(S.role==='host'&&S.seed===seed)return true;
   S=lobby();S.role='solo';S.t=Date.now();S.seed=seed;S.n=n;S.i=i;setQ();save();return true;
 }
-const mine=()=>S.ans[0].reduce((n,p,i)=>n+(p===Q[i]?.right?1:0),0);
+const mine=()=>S.ans[0].reduce((n,p,i)=>n+(p!=null&&p===cur(i)?.right?1:0),0);
 function qr(){
   const u=`${LINK}#play-${S.seed}-${S.n}-${S.i}`,el=$('qr');if(!el)return;
   try{const c=qrcode(0,'M');c.addData(u);c.make();el.innerHTML=c.createSvgTag({cellSize:8,margin:16,scalable:true})}
@@ -2631,8 +2643,9 @@ function qr(){
 }
 const head=q=>`<p>${S.i>=TOTAL?'Sudden death':`Question ${S.i+1} of ${TOTAL}`}: ${BANK[q.c].n}</p>`;
 function drawHost(b){
-  const q=Q[S.i],both=live[0]&&live[1];
+  const q=cur(),both=live[0]&&live[1];
   if(S.step==='qr'){b.innerHTML=`<h2>Scan to play</h2><div id="qr"></div>${hosted?'':'<p><b>This copy isn’t online yet, so the code won’t work.</b> Put the file on a website first.</p>'}<p>Two phones only. One plays as Christopher, the other as the group.</p>${NAMES.map((n,k)=>S.claim[k]!==null?`<div class="tot"><span>${n}: ${live[k]?'joined':'joined, but offline'}</span><button class="quiet" data-x="${k}">Remove</button></div>`:'').join('')}<button class="go" data-h="q">${S.go?'Back to the game':'Start the game'}</button>`;qr();return}
+  if(!q){b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">${live[picker()]?'Choose on your phone, or tap a number here.':'Call it out, then tap the number here.'} 1 to 3 are easier, 4 and 5 are harder.</p><p class="note"><button class="quiet" data-h="qr">Show the QR code</button></p>`;return}
   const v=S.step==='rev',g=S.got[S.i]||[0,0],tag=i=>v?NAMES.map((n,k)=>live[k]&&S.ans[k][S.i]===i?`<span class="tag">${n}</span>`:'').join(' '):'';
   b.innerHTML=head(q)+`<h2>${q.t}</h2><div class="ans">${q.opts.map((o,i)=>`<button disabled class="${v?(i===q.right?'right':tag(i).trim()?'wrong':''):''}"><span>${o}</span><span>${tag(i)}</span></button>`).join('')}</div>`+(v?
    `<p class="res">${q.fact}</p><p>${both?'Scored automatically. Tap a side to correct it.':'Check the phones, then tap each side that got it right.'}</p><div class="got">${NAMES.map((n,k)=>`<button data-g="${k}" aria-pressed="${!!g[k]}">${n}${g[k]?' +1':''}</button>`).join('')}</div><button class="go" data-h="next">${over()?'See who won':S.i+1>=TOTAL?'Tied! Sudden death':'Next question'}</button>`
@@ -2643,21 +2656,23 @@ function drawSolo(b){
     const c=boss?.c||[null,null],tk=[0,1].map(k=>c[k]!=null&&c[k]!==S.id),wait=!LiveRoom.found()&&Date.now()-S.t<8000;if(wait)setTimeout(()=>{if(S.role==='solo'&&S.who===null)draw()},1000);
     b.innerHTML=tk[0]&&tk[1]?'<h2>This game is full</h2><p>Christopher and the group both have a phone already. Watch the big screen.</p>'
      :`<h2>Who are you playing as?</h2>${S.msg?`<p>${S.msg}</p>`:''}<p>Only two phones play: one for Christopher and one for the group.</p><div class="pickside">${NAMES.map((n,k)=>`<button class="go" data-w="${k}" ${wait||tk[k]?'disabled':''}>${n}${tk[k]?' (taken)':''}</button>`).join('')}</div>${wait?'<p class="note">Connecting…</p>':''}`;return}
-  const q=Q[S.i],p=S.ans[0][S.i],locked=p!=null,other=S.who?'Christopher':'the group';
+  const q=cur(),p=S.ans[0][S.i],locked=p!=null,other=S.who?'Christopher':'the group';
   if(boss&&!boss.go){b.innerHTML=`<h2>You’re playing as ${S.who?'the group':'Christopher'}</h2><p>The first question appears when the host starts the game.</p>`;return}
   if(S.end){b.innerHTML=`<h2>You got ${mine()} right</h2><p>Check the host screen for the final score.</p>${boss?'':`${S.i<Q.length-1?'<button class="go" data-p="next">Sudden death question</button> ':''}<p class="note"><button class="quiet" data-p="again">Host started a new game</button></p>`}`;return}
+  if(!q){const me=picker()===S.who,sent=S.pk&&S.pk[0]===S.i;
+    b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${!boss?'Tap the question on the host screen':me?(sent?'Opening your question…':'Your turn to pick'):`${NAMES[picker()]} is picking`}</h2>${cats(!boss||(me&&!sent))}<p class="note">You’re playing as ${S.who?'the group':'Christopher'}. ${mine2()} right so far.</p>`;return}
   b.innerHTML=head(q)+`<h2>${q.t}</h2><div class="ans">${q.opts.map((o,i)=>locked||S.rev?`<button disabled class="${S.rev?(i===q.right?'right':i===p?'wrong':''):''}"><span>${o}</span>${i===p?'<span class="tag">You</span>':''}</button>`:`<button data-a="${i}" aria-pressed="${S.sel===i}">${o}</button>`).join('')}</div>`
-   +(S.rev?`<p class="res"><b>${p===q.right?'You got it!':locked?'Not this time.':'No answer locked in.'}</b> ${q.fact}</p>${boss?'<p class="note">The host brings up the next question.</p>':`<button class="go" data-p="next">${S.i>=TOTAL-1?'See my score':'Next question'}</button>`}`
+   +(S.rev?`<p class="res"><b>${p===q.right?'You got it!':locked?'Not this time.':'No answer locked in.'}</b> ${q.fact}</p>${boss?'<p class="note">The host moves to the next question.</p>':`<button class="go" data-p="next">${S.i>=TOTAL-1?'See my score':'Next question'}</button>`}`
    :locked?`<p class="res"><b>Locked in.</b> ${boss?`Waiting for ${other}…`:'Wait for the host to reveal the answer.'}</p>${boss?'':'<button class="go" data-p="rev">Reveal</button>'}`
    :`<button class="go" data-p="lock" ${S.sel===null?'disabled':''}>Lock it in</button>`)+`<p class="note">You’re playing as ${S.who?'the group':'Christopher'}. ${mine2()} right so far.</p>`;
 }
-const mine2=()=>S.ans[0].slice(0,S.rev?S.i+1:S.i).reduce((n,p,i)=>n+(p===Q[i].right?1:0),0);
+const mine2=()=>S.ans[0].slice(0,S.rev?S.i+1:S.i).reduce((n,p,i)=>n+(p!=null&&p===cur(i)?.right?1:0),0);
 const over=()=>{const[x,y]=score(),n=S.i+1;return n>=Q.length||(n>=TOTAL&&x!==y)};
 function lock(){const w=turn();if(S.sel===null||w===null)return;S.ans[w][S.i]=S.sel;S.sel=null;save();send();draw(1)}
 function next(){if(!shown())return;if(over())S.end=true;else S.i++;S.sel=null;save();draw(1)}
-function again(){S.n++;S.ans=[[],[]];S.i=0;S.sel=null;S.end=false;S.got=[];S.step='q';if(S.role==='both')S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
+function again(){S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.sel=null;S.end=false;S.got=[];S.step='q';if(S.role==='both')S.seed=1+rnd(1e9);setQ();save();send();hear();draw(1)}
 function draw(top){
-  const b=$('board'),play=S.role!==null&&S.role!=='solo'&&Q.length&&(S.role==='both'||S.role==='host'||S.met),q=play?Q[S.i]:null,dn=play&&!S.end&&S.role!=='host'&&shown(),w=play&&S.role!=='host'&&!S.end&&!dn?turn():null,[x,y]=play?score():[0,0];
+  const b=$('board'),play=S.role!==null&&S.role!=='solo'&&Q.length&&(S.role==='both'||S.role==='host'||S.met),q=play?cur():null,dn=play&&q&&!S.end&&S.role!=='host'&&shown(),w=play&&S.role!=='host'&&!S.end&&!dn?(q?turn():picker()):null,[x,y]=play?score():[0,0];
   $('s0').textContent=x;$('s1').textContent=y;$('quit').hidden=S.role===null;$('score').hidden=S.role==='solo';b.classList.toggle('host',S.role==='host');
   document.querySelectorAll('.side').forEach((d,k)=>{const ask=play&&S.role!=='host'&&!S.end&&!dn;
     d.classList.toggle('on',!ask||(two()?!has(k,S.i):w===k));
@@ -2665,12 +2680,13 @@ function draw(top){
   if(S.role==='solo'||(S.role==='host'&&!S.end)){
     if(S.role==='solo')drawSolo(b);else drawHost(b);
     document.querySelectorAll('.side').forEach((d,k)=>{d.classList.toggle('on',S.role==='host'||S.who===null||S.who===k);
-      d.dataset.mood=S.role==='host'&&S.step==='rev'&&S.got[S.i]?(S.got[S.i][k]?'ok':'no'):S.role==='solo'&&S.rev&&S.who===k&&!S.end?(S.ans[0][S.i]===Q[S.i].right?'ok':'no'):'hm'});
+      d.dataset.mood=S.role==='host'&&S.step==='rev'&&S.got[S.i]?(S.got[S.i][k]?'ok':'no'):S.role==='solo'&&S.rev&&S.who===k&&!S.end?(S.ans[0][S.i]===cur()?.right?'ok':'no'):'hm'});
     if(top)scrollTo(0,0);return}
   const lost=two()&&play&&!S.end&&!(here&&online)?`<p class="note">${online?`${NAMES[1-S.role]}’s phone dropped off. The game picks up when that page is open again.`:'Your connection dropped. Trying again.'}</p>`:'';
-  if(S.role===null){b.innerHTML=`<h2>One QR code, two phones</h2>${S.msg?`<p>${S.msg}</p>`:''}<p>Two people scan it and pick a side: Christopher or the group. Both answer the same 20 questions at the same time. This screen runs the game, so use a TV, laptop or spare phone.</p><button class="go" data-r="host">Show the QR code</button><div class="more"><p><b>No extra screen?</b></p><button class="quiet" data-r="both">Play on one phone instead</button></div>`}
+  if(S.role===null){b.innerHTML=`<h2>One QR code, two phones</h2>${S.msg?`<p>${S.msg}</p>`:''}<p>Two people scan it and pick a side: Christopher or the group. They take turns picking from the board, with five questions in each category, and both answer every one. This screen runs the game, so use a TV, laptop or spare phone.</p><button class="go" data-r="host">Show the QR code</button><div class="more"><p><b>No extra screen?</b></p><button class="quiet" data-r="both">Play on one phone instead</button></div>`}
   else if(!play)b.innerHTML=`<h2>You’re playing as ${NAMES[S.role]}</h2><p>Waiting for the other phone. Open this page there and pick “${NAMES[1-S.role]}.” The game starts by itself.</p>`;
   else if(S.end)b.innerHTML=`<h2>${x>y?'Christopher beats the group!':x<y?'The group beats Christopher!':'It’s a tie, even after sudden death.'}</h2><p>Christopher ${x}, the group ${y}. By subject:</p>${BANK.map((c,i)=>{const l=log().filter(r=>r[0]===i),t=k=>l.reduce((n,r)=>n+r[k],0);return`<div class="tot"><span>${c.n}</span><span>${t(1)} to ${t(2)}</span></div>`}).join('')}<button class="go" data-go="again">Play again</button>`;
+  else if(!q)b.innerHTML=`<p>Question ${S.i+1} of ${TOTAL}</p><h2>${NAMES[picker()]}, pick a question</h2>${cats(true)}<p class="note">1 to 3 are easier, 4 and 5 are harder.</p>`;
   else{
     const pick=[0,1].map(k=>S.ans[k][S.i]),h=pick[0]===q.right,e=pick[1]===q.right,wait=!dn&&w===null;
     const tags=i=>NAMES.map((n,k)=>(dn||(wait&&k===S.role))&&pick[k]===i?`<span class="tag">${n}</span>`:'').join(' ');
@@ -2692,10 +2708,13 @@ $('board').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
   else if(d.x){S.claim[+d.x]=null;S.ans[+d.x]=[];live[+d.x]=false;save();draw()}
   else if(d.g){S.got[S.i][+d.g]^=1;save();draw()}
   else if(d.w){S.who=+d.w;S.msg='';save();hearAll();draw(1)}
+  else if(d.t){const v=+d.t;if(!free(v))return;
+    if(S.role==='solo'&&boss)S.pk=[S.i,v];else S.seq[S.i]=v;
+    save();draw(1)}
   else if(d.p){const p=d.p;
     if(p==='lock'){if(S.sel===null)return;S.ans[0][S.i]=S.sel;S.sel=null}
     else if(p==='rev')S.rev=true;
-    else if(p==='again'){const w=S.who;S.n++;S.ans=[[],[]];S.i=0;S.rev=S.end=false;S.who=w;setQ()}
+    else if(p==='again'){const w=S.who;S.n++;S.ans=[[],[]];S.i=0;S.seq=[];S.rev=S.end=false;S.who=w;setQ()}
     else if(!S.end&&S.i>=TOTAL-1)S.end=true;
     else{S.i++;S.rev=S.end=false}
     save();draw(1)}
@@ -2709,8 +2728,8 @@ $('fs').onclick=()=>{const on=!root.classList.contains('full');big(on);
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement))big(false)});
 const hot=window.claude?.hot;
 function start(d){
-  if(!d||d.g!==3)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}
-  if(d&&d.g===3&&d.role!==null&&Date.now()-d.at<3*36e5){S=Object.assign(lobby(),d);S.t=Date.now()}
+  if(!d||d.g!==4)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}
+  if(d&&d.g===4&&d.role!==null&&Date.now()-d.at<3*36e5){S=Object.assign(lobby(),d);S.t=Date.now()}
   setQ();scan();draw();connect();
   addEventListener('hashchange',()=>{if(scan())draw(1)});
 }
