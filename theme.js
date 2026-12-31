@@ -1,4 +1,4 @@
-// Light/dark toggle for The Kyle Web. Dark is the default; the choice is remembered in this browser.
+// Light/dark toggle for kylecrouch.com. Dark is the default; the choice is remembered in this browser.
 (function () {
   var KEY = "kw-theme", root = document.documentElement;
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
